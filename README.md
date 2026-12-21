@@ -38,16 +38,16 @@
 
 ### 32K context
 
-| Setup | Experts in VRAM | Decode step | Writing (BetterBench) | Against Strata | 8K prompt read | Engine VRAM |
+| Setup | Experts in VRAM | Step, | Writing, | Against Strata | 8K read, | Engine VRAM, |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Strata 0.1.85, MTP *(20 Dec)* | — | — | 145.8 tok/s | — | 526 tok/s | — |
-| Windows branch, template settings *(20 Dec)* | 9,000 | — | 210.9 tok/s | +45% | 4,465 tok/s | — |
-| **Daily setup:** DFlash2, window 6 † | 8,700 | 11.03 ms | 272 tok/s | +87% | **6,654 tok/s** *(20 Dec)* | **19,211 MiB** |
-| MTP, window 5 † | 8,700 | 9.98 ms | 272 tok/s | +87% | — | 19,509 MiB |
-| DFlash2, window 6 † | **10,240 (all)** | 10.38 ms | 297 tok/s | +104% | — | 21,719 MiB |
-| **MTP, window 5** † | **10,240 (all)** | **9.54 ms** | **303 tok/s** | **+108%** | — | 22,017 MiB |
+| Strata 0.1.85, MTP *(20 Dec)* | — | — | 145.8 | — | 526 | — |
+| Windows branch, template settings *(20 Dec)* | 9,000 | — | 210.9 | +45% | 4,465 | — |
+| **Daily setup:** DFlash2, window 6 † | 8,700 | 11.03 | 272 | +87% | **6,654** ‡ | **19,211** |
+| MTP, window 5 † | 8,700 | 9.98 | 272 | +87% | — | 19,509 |
+| DFlash2, window 6 † | **10,240 (all)** | 10.38 | 297 | +104% | — | 21,719 |
+| **MTP, window 5** † | **10,240 (all)** | **9.54** | **303** | **+108%** | — | 22,017 |
 
-*† Average of 3 fresh server starts, on a lab build: the `windows-7900xtx` code at `8efa7e9` plus optional kernel variants that were switched off. All experts in VRAM is not yet measured on the plain build. Between identical starts the step time moves by about 2% and the BetterBench median by up to 9%, so compare step time first. A dash means not measured in that round.*
+*† Average of 3 fresh server starts, on a lab build: the `windows-7900xtx` code at `8efa7e9` plus optional kernel variants that were switched off. All experts in VRAM is not yet measured on the plain build. Between identical starts the step time moves by about 2% and the BetterBench median by up to 9%, so compare step time first. A dash means not measured in that round. Writing is the BetterBench median. ‡ Measured 20 Dec on the plain build.*
 
 ### Long context, 64K and 128K
 
@@ -61,15 +61,15 @@ Writing speed by prompt size, tok/s. A range is the lower and the higher of 2 st
 | **128K, MTP, all experts** | 234–238 | 300–308 | **281–299** | 253–259 | 242–244 |
 | 128K, MTP, all experts, KV on the card | **236–240** | **313–315** | 274–289 | **256–283** | **252–257** |
 
-Reading, first token and memory with the largest prompt (about 58,900 tokens at 64K, about 122,200 at 128K).
+Reading, first token and memory with the largest prompt (about 58,900 tokens at 64K, about 122,200 at 128K). The recall test hides three facts in it.
 
-| Setup † | Prompt read | First token, cold | First token, repeated | Card used at the peak | Card free | Hidden facts found |
+| Setup † | Read, tok/s | First token, s | Same prompt again, s | Card peak, MiB | Card free, MiB | Facts found |
 | --- | ---: | ---: | ---: | ---: | ---: | :---: |
-| 64K, daily setup | 7,336–7,382 tok/s | 8.0 s | 0.07–0.09 s | 20,605 MiB | 3,955 MiB | **3 / 3** |
-| 64K, MTP, all experts | 7,309 tok/s | 8.1 s | **0.04–0.05 s** | 23,388 MiB | 1,172 MiB | **3 / 3** |
-| 128K, daily setup | 7,019 tok/s | 17.7 s | 0.07 s | **20,723 MiB** | **3,837 MiB** | **3 / 3** |
-| 128K, MTP, all experts | 6,991–7,039 tok/s | 17.7–17.9 s | 0.06–0.08 s | 23,542 MiB | 1,018 MiB | **3 / 3** |
-| 128K, MTP, all experts, KV on the card | **7,063–7,105 tok/s** | **17.5–17.6 s** | 0.06–0.08 s | 23,965 MiB | 595 MiB | **3 / 3** |
+| 64K, daily setup | 7,336–7,382 | 8.0 | 0.07–0.09 | 20,605 | 3,955 | **3 / 3** |
+| 64K, MTP, all experts | 7,309 | 8.1 | **0.04–0.05** | 23,388 | 1,172 | **3 / 3** |
+| 128K, daily setup | 7,019 | 17.7 | 0.07 | **20,723** | **3,837** | **3 / 3** |
+| 128K, MTP, all experts | 6,991–7,039 | 17.7–17.9 | 0.06–0.08 | 23,542 | 1,018 | **3 / 3** |
+| 128K, MTP, all experts, KV on the card | **7,063–7,105** | **17.5–17.6** | 0.06–0.08 | 23,965 | 595 | **3 / 3** |
 
 ### The daily server, 32K against 128K
 
@@ -116,7 +116,7 @@ The plain `8efa7e9` build with normal desktop apps open. Only `--max-context` ch
 
 </details>
 
-**Output checks:** the check flagged 0 of 22 answers in both runs of DFlash2 with all experts, and 2 of 22 in each run of MTP with all experts and of the 64K and 128K setups, the daily one included. The flagged answers were read: a story without the one word the check looks for, and correct maths cut off by the token limit. Tool calls passed 6 of 6 in every 64K and 128K run.
+**Output checks:** the check flagged 0 of 22 answers in both runs of DFlash2 with all experts, and 2 of 22 in each run of MTP with all experts. At 64K and 128K it flagged 2 of 22 for the daily setup too. The flagged answers were read: a story without the one word the check looks for, and correct maths cut off by the token limit. Tool calls passed 6 of 6 in every 64K and 128K run.
 
 ---
 
