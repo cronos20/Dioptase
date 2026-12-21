@@ -46,10 +46,10 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Strata 0.1.85, MTP *(20 Dec)* | — | — | 145.8 | — | 526 | — |
 | Windows branch, template settings *(20 Dec)* | 9,000 | — | 210.9 | +45% | 4,465 | — |
-| **Daily setup:** DFlash2, window 6 † | 8,700 | 11.03 | 272 | +87% | 🟢 **6,654** ‡ | 🟢 **19,211** |
+| **Daily setup:** DFlash2, window 6 † | 8,700 | 11.03 | 272 | +87% | 🟢&nbsp;**6,654** ‡ | 🟢&nbsp;**19,211** |
 | MTP, window 5 † | 8,700 | 9.98 | 272 | +87% | — | 19,509 |
 | DFlash2, window 6 † | 10,240 (all) | 10.38 | 297 | +104% | — | 21,719 |
-| **MTP, window 5** † | 10,240 (all) | 🟢 **9.54** | 🟢 **303** | 🟢 **+108%** | — | 22,017 |
+| **MTP, window 5** † | 10,240 (all) | 🟢&nbsp;**9.54** | 🟢&nbsp;**303** | 🟢&nbsp;**+108%** | — | 22,017 |
 
 *† Average of 3 fresh server starts, on a lab build: the `windows-7900xtx` code at `8efa7e9` plus optional kernel variants that were switched off. All experts in VRAM is not yet measured on the plain build. Between identical starts the step time moves by about 2% and the BetterBench median by up to 9%, so compare step time first. A dash means not measured in that round. Writing is the BetterBench median. ‡ Measured 20 Dec on the plain build.*
 
@@ -60,16 +60,16 @@
 | Daily setup: DFlash2, 8,700 experts | 11.05 | 11.09 | 10.94 | 269.0 | 270.2 | 276.9 |
 | MTP, 8,700 experts | 10.09 | 10.00 | 9.84 | 268.8 | 274.9 | 273.3 |
 | DFlash2, all experts | 10.51 | 10.34 | 10.30 | 297.4 | 295.2 | 298.3 |
-| **MTP, all experts** | 🟢 **9.53** | 🟢 **9.59** | 🟢 **9.49** | 🟢 **299.7** | 🟢 **298.3** | 🟢 **311.8** |
+| **MTP, all experts** | 🟢&nbsp;**9.53** | 🟢&nbsp;**9.59** | 🟢&nbsp;**9.49** | 🟢&nbsp;**299.7** | 🟢&nbsp;**298.3** | 🟢&nbsp;**311.8** |
 
 **Tokens per step and time for a 1,500-token answer**
 
 | Setup † | Tokens per step | ms per token | After a long prompt | After a short prompt |
 | --- | ---: | ---: | ---: | ---: |
-| Daily setup: DFlash2, 8,700 experts | 🟢 **2.76** | 4.00 | 5.52 s | 6.87 s |
+| Daily setup: DFlash2, 8,700 experts | 🟢&nbsp;**2.76** | 4.00 | 5.52 s | 6.87 s |
 | MTP, 8,700 experts | 2.54 | 3.93 | 5.25 s | 6.59 s |
 | DFlash2, all experts | 2.75 | 3.77 | 5.38 s | 6.53 s |
-| **MTP, all experts** | 2.65 | 🟢 **3.60** | 🟢 **5.01 s** | 🟢 **5.94 s** |
+| **MTP, all experts** | 2.65 | 🟢&nbsp;**3.60** | 🟢&nbsp;**5.01 s** | 🟢&nbsp;**5.94 s** |
 
 ### Experts on the card
 
@@ -77,17 +77,17 @@ MTP at 32K. 500 experts cost about 815 MiB, and most of the gain arrives only wi
 
 | Experts in VRAM | Starts | Step, ms | ms per token | Long / short answer, s | Engine VRAM, MiB |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 8,700 | 3 | 9.98 | 3.93 | 5.25 / 6.59 | 🟢 **19,509** |
+| 8,700 | 3 | 9.98 | 3.93 | 5.25 / 6.59 | 🟢&nbsp;**19,509** |
 | 9,200 | 1 | 9.83 | 3.92 | 5.11 / 6.78 | 20,323 |
 | 9,700 | 1 | 10.06 | 3.78 | 5.13 / 6.36 | 21,137 |
-| **10,240 (all)** | 3 | 🟢 **9.54** | 🟢 **3.60** | 🟢 **5.01 / 5.94** | 22,017 |
+| **10,240 (all)** | 3 | 🟢&nbsp;**9.54** | 🟢&nbsp;**3.60** | 🟢&nbsp;**5.01 / 5.94** | 22,017 |
 
 **What happens when they do not fit** (20 Dec, DFlash2)
 
 | Run | Over the card's 24,560 MiB | Step, ms | Control, ms | Slower by |
 | --- | ---: | ---: | ---: | ---: |
-| 9,599 of 10,240 experts loaded | about 1,140 MiB | 17.73 | 🟢 **11.78** | 51% |
-| All 10,240 loaded | about 1,200 MiB | 16.44 | 🟢 **11.76 / 11.81** | about 40% |
+| 9,599 of 10,240 experts loaded | about 1,140 MiB | 17.73 | 🟢&nbsp;**11.78** | 51% |
+| All 10,240 loaded | about 1,200 MiB | 16.44 | 🟢&nbsp;**11.76 / 11.81** | about 40% |
 
 ### What a drafter adds
 
@@ -96,8 +96,8 @@ All experts on the card, 32K, 1 start each. The engine's own suffix lookup staye
 | Setup † | Short prompt, tok/s | ~3.9K | ~28.6K | Tokens per step | Gain |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | No draft model | 160 | 181 | 177 | 1.02 / 1.26 / 1.31 | — |
-| DFlash2 Q8 | 217 | 265 | 273 | 🟢 **2.13** / 2.95 / 2.96 | +36 / +46 / +54% |
-| **MTP** | 🟢 **239** | 🟢 **298** | 🟢 **292** | 2.11 / 🟢 **2.96** / 🟢 **3.15** | 🟢 **+49 / +65 / +65%** |
+| DFlash2 Q8 | 217 | 265 | 273 | 🟢&nbsp;**2.13** / 2.95 / 2.96 | +36 / +46 / +54% |
+| **MTP** | 🟢&nbsp;**239** | 🟢&nbsp;**298** | 🟢&nbsp;**292** | 2.11 / 🟢&nbsp;**2.96** / 🟢&nbsp;**3.15** | 🟢&nbsp;**+49 / +65 / +65%** |
 
 ### Long context, 64K and 128K
 
@@ -107,42 +107,42 @@ Writing speed by prompt size, tok/s. A range is the lower and the higher of 2 st
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 64K, daily setup | 205–213 | 244–256 | 248–251 | 233 | — |
 | 64K, MTP, all experts | 235–238 | 281–296 | 286–287 | 242–249 | — |
-| **64K, MTP, all experts, KV on the card** ◇ | 🟢 **243** | 🟢 **309** | 🟢 **294** | 🟢 **267** | — |
+| **64K, MTP, all experts, KV on the card** ◇ | 🟢&nbsp;**243** | 🟢&nbsp;**309** | 🟢&nbsp;**294** | 🟢&nbsp;**267** | — |
 | 128K, daily setup | 208–211 | 245–251 | 230–260 | 245–252 | 221–223 |
-| 128K, DFlash2, all experts ◇ | 220 | 253 | 262 | 🟢 **273** | 228 |
-| 128K, MTP, all experts | 234–238 | 300–308 | 🟢 **281–299** | 253–259 | 242–244 |
-| **128K, MTP, all experts, KV on the card** | 🟢 **236–240** | 🟢 **313–315** | 274–289 | 256–283 | 🟢 **252–257** |
+| 128K, DFlash2, all experts ◇ | 220 | 253 | 262 | 🟢&nbsp;**273** | 228 |
+| 128K, MTP, all experts | 234–238 | 300–308 | 🟢&nbsp;**281–299** | 253–259 | 242–244 |
+| **128K, MTP, all experts, KV on the card** | 🟢&nbsp;**236–240** | 🟢&nbsp;**313–315** | 274–289 | 256–283 | 🟢&nbsp;**252–257** |
 
 Reading, first token and memory with the largest prompt (about 58,900 tokens at 64K, about 122,200 at 128K). The recall test hides three facts in it.
 
 | Setup † | Read, tok/s | First token, s | Same prompt again, s | Card peak, MiB | Card free, MiB | Facts found |
 | --- | ---: | ---: | ---: | ---: | ---: | :---: |
-| 64K, daily setup | 7,336–7,382 | 🟢 **8.0** | 0.07–0.09 | 🟢 **20,605** | 🟢 **3,955** | 🟢 **3 / 3** |
-| 64K, MTP, all experts | 7,309 | 8.1 | 0.04–0.05 | 23,388 | 1,172 | 🟢 **3 / 3** |
-| 64K, MTP, all experts, KV on the card ◇ | 🟢 **7,408** | 🟢 **8.0** | 🟢 **0.04** | 23,743 | 817 | 🟢 **3 / 3** |
-| 128K, daily setup | 7,019 | 17.7 | 🟢 **0.07** | 🟢 **20,723** | 🟢 **3,837** | 🟢 **3 / 3** |
-| 128K, DFlash2, all experts ◇ | 7,068 | 17.6 | 🟢 **0.07** | 23,286 | 1,274 | 🟢 **3 / 3** |
-| 128K, MTP, all experts | 6,991–7,039 | 17.7–17.9 | 🟢 **0.06–0.08** | 23,542 | 1,018 | 🟢 **3 / 3** |
-| 128K, MTP, all experts, KV on the card | 🟢 **7,063–7,105** | 🟢 **17.5–17.6** | 🟢 **0.06–0.08** | 23,965 | 595 | 🟢 **3 / 3** |
+| 64K, daily setup | 7,336–7,382 | 🟢&nbsp;**8.0** | 0.07–0.09 | 🟢&nbsp;**20,605** | 🟢&nbsp;**3,955** | 🟢&nbsp;**3 / 3** |
+| 64K, MTP, all experts | 7,309 | 8.1 | 0.04–0.05 | 23,388 | 1,172 | 🟢&nbsp;**3 / 3** |
+| 64K, MTP, all experts, KV on the card ◇ | 🟢&nbsp;**7,408** | 🟢&nbsp;**8.0** | 🟢&nbsp;**0.04** | 23,743 | 817 | 🟢&nbsp;**3 / 3** |
+| 128K, daily setup | 7,019 | 17.7 | 🟢&nbsp;**0.07** | 🟢&nbsp;**20,723** | 🟢&nbsp;**3,837** | 🟢&nbsp;**3 / 3** |
+| 128K, DFlash2, all experts ◇ | 7,068 | 17.6 | 🟢&nbsp;**0.07** | 23,286 | 1,274 | 🟢&nbsp;**3 / 3** |
+| 128K, MTP, all experts | 6,991–7,039 | 17.7–17.9 | 🟢&nbsp;**0.06–0.08** | 23,542 | 1,018 | 🟢&nbsp;**3 / 3** |
+| 128K, MTP, all experts, KV on the card | 🟢&nbsp;**7,063–7,105** | 🟢&nbsp;**17.5–17.6** | 🟢&nbsp;**0.06–0.08** | 23,965 | 595 | 🟢&nbsp;**3 / 3** |
 
 **Memory**
 
 | Setup † | Engine VRAM, MiB | Engine RAM, GiB | Free RAM of 63.7 GiB |
 | --- | ---: | ---: | ---: |
-| 64K, daily setup | 🟢 **19,267** | 🟢 **38.2** | 13.3–13.7 |
+| 64K, daily setup | 🟢&nbsp;**19,267** | 🟢&nbsp;**38.2** | 13.3–13.7 |
 | 64K, MTP, all experts | 22,064 | 40.9 | 13.1–13.3 |
-| 64K, MTP, all experts, KV on the card | 22,392 | 40.3 | 🟢 **13.7** |
-| 128K, daily setup | 🟢 **19,366** | 🟢 **39.7–39.8** | 11.7–12.2 |
+| 64K, MTP, all experts, KV on the card | 22,392 | 40.3 | 🟢&nbsp;**13.7** |
+| 128K, daily setup | 🟢&nbsp;**19,366** | 🟢&nbsp;**39.7–39.8** | 11.7–12.2 |
 | 128K, DFlash2, all experts | 21,873 | 42.2 | 11.8 |
 | 128K, MTP, all experts | 22,163 | 42.5 | 11.9 |
-| 128K, MTP, all experts, KV on the card | 22,640 | 41.3 | 🟢 **12.9** |
+| 128K, MTP, all experts, KV on the card | 22,640 | 41.3 | 🟢&nbsp;**12.9** |
 
 **Step time against prompt size** (128K, MTP, all experts, 1 start)
 
 | Prompt | ~66 tokens | ~3.9K | ~31.5K | ~58.9K | ~122.2K |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Step, ms | 🟢 **9.23** | 10.26 | 11.28 | 11.17 | 11.62 |
-| Tokens per step | 2.17 | 3.06 | 🟢 **3.28** | 2.79 | 2.79 |
+| Step, ms | 🟢&nbsp;**9.23** | 10.26 | 11.28 | 11.17 | 11.62 |
+| Tokens per step | 2.17 | 3.06 | 🟢&nbsp;**3.28** | 2.79 | 2.79 |
 
 ### 30 minutes at 128K
 
@@ -150,9 +150,9 @@ MTP with all experts, 1 start. Three coding tasks repeat, which suits a drafter,
 
 | Item | Result |
 | --- | ---: |
-| Requests completed / failed | 🟢 **598 / 0** |
+| Requests completed / failed | 🟢&nbsp;**598 / 0** |
 | Tokens written | 507,035 |
-| Writing, first 5 min / last 5 min | 312 / 🟢 **339** tok/s |
+| Writing, first 5 min / last 5 min | 312 / 🟢&nbsp;**339** tok/s |
 | Tool-call cases correct | 298 of 300 |
 | Coding jobs with tests passed | 79 of 100 |
 | Card peak | 23,520 of 24,560 MiB |
@@ -164,11 +164,11 @@ The plain `8efa7e9` build with normal desktop apps open. Only `--max-context` ch
 
 | Reading | 32K | 128K |
 | --- | ---: | ---: |
-| Decode step, 3 readings | 🟢 **10.39 / 10.16 / 10.18 ms** | 10.29 / 10.18 / 10.40 ms |
-| Writing (BetterBench) | 262.4 tok/s | 🟢 **274.7 tok/s** |
-| 8K prompt read | 6,640 tok/s | 🟢 **6,909 tok/s** |
-| Engine VRAM | 🟢 **19,215 MiB** | 19,362 MiB |
-| Lowest free RAM | 🟢 **9.8 GiB** | 8.1 GiB |
+| Decode step, 3 readings | 🟢&nbsp;**10.39 / 10.16 / 10.18 ms** | 10.29 / 10.18 / 10.40 ms |
+| Writing (BetterBench) | 262.4 tok/s | 🟢&nbsp;**274.7 tok/s** |
+| 8K prompt read | 6,640 tok/s | 🟢&nbsp;**6,909 tok/s** |
+| Engine VRAM | 🟢&nbsp;**19,215 MiB** | 19,362 MiB |
+| Lowest free RAM | 🟢&nbsp;**9.8 GiB** | 8.1 GiB |
 
 *These steps come from a short fixed prompt, so do not compare them with the 32K table. The differences in step time, writing and reading are within what one start can move. On this server a 121,163-token prompt was read at 7,156 tok/s and answered at 183 tok/s.*
 
@@ -176,11 +176,11 @@ The plain `8efa7e9` build with normal desktop apps open. Only `--max-context` ch
 
 | Setup † | Runs | Answers flagged, of 22 per run | Tool cases |
 | --- | ---: | ---: | ---: |
-| 32K, DFlash2, all experts | 2 | 🟢 **0 / 0** | 🟢 **none flagged** |
-| 32K, MTP, 8,700 experts | 2 | 1 / 0 | 🟢 **none flagged** |
-| 32K, MTP, all experts | 2 | 2 / 2 | 🟢 **none flagged** |
-| 64K and 128K, daily setup | 1 each | 2 / 2 | 🟢 **6 of 6** each |
-| 64K and 128K, MTP, all experts | 1 each | 2 / 2 | 🟢 **6 of 6** each |
+| 32K, DFlash2, all experts | 2 | 🟢&nbsp;**0 / 0** | 🟢&nbsp;**none flagged** |
+| 32K, MTP, 8,700 experts | 2 | 1 / 0 | 🟢&nbsp;**none flagged** |
+| 32K, MTP, all experts | 2 | 2 / 2 | 🟢&nbsp;**none flagged** |
+| 64K and 128K, daily setup | 1 each | 2 / 2 | 🟢&nbsp;**6 of 6** each |
+| 64K and 128K, MTP, all experts | 1 each | 2 / 2 | 🟢&nbsp;**6 of 6** each |
 
 *The flagged answers were read. One kind is a story without the exact word the check looks for, the other is correct maths cut off by the 300-token limit.*
 
@@ -190,13 +190,13 @@ The plain `8efa7e9` build with normal desktop apps open. Only `--max-context` ch
 
 | Setup | Writing, tok/s | Step, ms | Tokens per step | 8K read, tok/s | Long job, s | Short job, s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Fast, DFlash2, cap 8,700** | 🟢 **275.9 ± 6.3** | 10.99 | 2.75 | 6,654 | 🟢 **8.7** | 🟢 **7.1** |
+| **Fast, DFlash2, cap 8,700** | 🟢&nbsp;**275.9 ± 6.3** | 10.99 | 2.75 | 6,654 | 🟢&nbsp;**8.7** | 🟢&nbsp;**7.1** |
 | Fast, DFlash2, no cap | 254.6 ± 7.0 | 12.11 | 2.75 | 2,445 | 11.9 | 7.9 |
 | Fast, MTP, min-p 0.3, no CPU share | 243.3 ± 10.8 | 11.78 | 2.64 | 1,761 | 14.4 | 7.7 |
-| Exact, DFlash2 | 242.7 ± 4.8 | 12.57 | 🟢 **2.77** | 6,648 | 9.5 | 7.9 |
+| Exact, DFlash2 | 242.7 ± 4.8 | 12.57 | 🟢&nbsp;**2.77** | 6,648 | 9.5 | 7.9 |
 | Fast, MTP, min-p 0.5 | 240.2 ± 6.0 | 11.96 | 2.65 | 1,688 | 14.5 | 7.9 |
 | Fast, MTP, min-p 0.3 | 237.2 ± 7.1 | 11.94 | 2.62 | 1,679 | 14.7 | 8.0 |
-| Exact, MTP, min-p 0.5 | 232.4 ± 2.5 | 🟢 **10.12** | 2.22 | 🟢 **6,727** | 9.3 | 7.8 |
+| Exact, MTP, min-p 0.5 | 232.4 ± 2.5 | 🟢&nbsp;**10.12** | 2.22 | 🟢&nbsp;**6,727** | 9.3 | 7.8 |
 
 *Exact and Fast are the Windows branch's two modes. Exact Mode gives the same words on every run, Fast Mode can word two identical requests differently. The Fast rows with MTP ran without the cap.*
 
@@ -204,17 +204,17 @@ The plain `8efa7e9` build with normal desktop apps open. Only `--max-context` ch
 
 | Change | Starts | Result | Control |
 | --- | ---: | ---: | ---: |
-| DFlash2 window 5 | 3 | 265.4–273.6 tok/s | 🟢 **273.2–287.4** |
-| DFlash2 window 8 | 3 | 261.8–265.3 tok/s | 🟢 **273.2–287.4** |
-| Merged expert launches † | 1 | 296.1 tok/s | 🟢 **295.2–298.3** |
-| MTP window 4 † | 1 | 3.68 ms per token | 🟢 **3.58–3.62** |
-| MTP min-p 0.3 † | 1 | 3.72 ms per token | 🟢 **3.58–3.62** |
-| MTP min-p 0.7 † | 1 | 3.67 ms per token | 🟢 **3.58–3.62** |
-| VRAM reserve 768 MiB | 1 | 230.0 tok/s | 🟢 **237.1** |
-| Embeddings in VRAM | 1 | 240.0 tok/s | 🟢 **251.0** |
-| Speculation cost rule off | 2 | 233.2 / 226.5 tok/s | 🟢 **251.0** |
-| Queue flush at 50 or 200 µs | 1 each | 171–180 tok/s | 🟢 **251.0** |
-| 8-bit hyper-connection link | 1 | 142.9 tok/s | 🟢 **251.0** |
+| DFlash2 window 5 | 3 | 265.4–273.6 tok/s | 🟢&nbsp;**273.2–287.4** |
+| DFlash2 window 8 | 3 | 261.8–265.3 tok/s | 🟢&nbsp;**273.2–287.4** |
+| Merged expert launches † | 1 | 296.1 tok/s | 🟢&nbsp;**295.2–298.3** |
+| MTP window 4 † | 1 | 3.68 ms per token | 🟢&nbsp;**3.58–3.62** |
+| MTP min-p 0.3 † | 1 | 3.72 ms per token | 🟢&nbsp;**3.58–3.62** |
+| MTP min-p 0.7 † | 1 | 3.67 ms per token | 🟢&nbsp;**3.58–3.62** |
+| VRAM reserve 768 MiB | 1 | 230.0 tok/s | 🟢&nbsp;**237.1** |
+| Embeddings in VRAM | 1 | 240.0 tok/s | 🟢&nbsp;**251.0** |
+| Speculation cost rule off | 2 | 233.2 / 226.5 tok/s | 🟢&nbsp;**251.0** |
+| Queue flush at 50 or 200 µs | 1 each | 171–180 tok/s | 🟢&nbsp;**251.0** |
+| 8-bit hyper-connection link | 1 | 142.9 tok/s | 🟢&nbsp;**251.0** |
 
 *MTP window 6 is the one open lead: 3.53 ms per token in one start, not confirmed.*
 
