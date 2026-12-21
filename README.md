@@ -38,7 +38,7 @@
 
 ### 32K context
 
-| Setup | Experts in VRAM | Step, | Writing, | Against Strata | 8K read, | Engine VRAM, |
+| Setup | Experts in VRAM | Step, ms | Writing, tok/s | Against Strata | 8K read, tok/s | Engine VRAM, MiB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Strata 0.1.85, MTP *(20 Dec)* | — | — | 145.8 | — | 526 | — |
 | Windows branch, template settings *(20 Dec)* | 9,000 | — | 210.9 | +45% | 4,465 | — |
