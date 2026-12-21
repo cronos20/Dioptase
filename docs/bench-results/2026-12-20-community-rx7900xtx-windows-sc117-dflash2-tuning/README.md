@@ -35,8 +35,11 @@ Three things worth sharing:
 
 ## Configuration (chosen arm)
 
-Start from `config-template-256k-bf16.json` and the guide's "Using DFlash2 instead of MTP" and "Switching to Fast Mode"
-steps (`WINDOWS_GUIDE.md`, section 7). The chosen arm differs from that result in these settings:
+The file as run is [`config.json`](config.json) in this folder. Only the folder paths were moved to the guide's
+`C:\AI` layout. Every flag and value is the one the server ran with.
+
+It is `config-template-256k-bf16.json` after the guide's "Using DFlash2 instead of MTP" and "Switching to Fast Mode"
+steps (`WINDOWS_GUIDE.md`, section 7), with these differences:
 
 | Setting | Chosen value | Note |
 |---|---|---|
@@ -50,9 +53,47 @@ steps (`WINDOWS_GUIDE.md`, section 7). The chosen arm differs from that result i
 | Draft vocabulary | Full (`draft_vocab.bin`) | 251.0 against 241.7 tok/s in single runs |
 | `reasoning_effort` | high (the default when absent) | Measured thinking tokens on one prompt: none 0, low 38, high 134 |
 
-The engine also turns on switches by itself for this card that are not in the config file. The startup log of the
-chosen arm showed, among others, `STRATA_GDN_SPLIT` on, `STRATA_KV_HOST_DMA=1`, `STRATA_KV_STAGE_FIT=1` and the
-256-thread attention kernel. Read the startup log for the effective set.
+Against the template itself, the whole difference is:
+
+| Part | Removed | Added | Changed |
+|---|---|---|---|
+| `args` | `--mtp`, `--mtp-q4`, `--pcie-frac 0`, `--adapt-swaps 0` | `--draft dflash2`, `--draft-model`, `--draft-tap block-input`, `--draft-fallback none`, `--draft-cap 6`, `--draft-conf 0.2` | `--max-context` 262144 to 32768, `--spec` 5 to 6, `--spec-min-p` 0.5 to 0, `--vram-reserve-mib` 512 to 1024, `--prefill` auto:32768 to auto:16384, draft vocabulary `draft_vocab_en.bin` to `draft_vocab.bin` |
+| `env` | `STRATA_IQ_MT_MIN`, `STRATA_SPEC_FIXED`, `STRATA_PREFILL_HOST_PLAN` | none | `STRATA_EXPERT_SLOTS_MAX` 9000 to 8700, `STRATA_XTX_FUSE` 169225858 to 169225346 |
+
+The cap of 8,700 fits this PC, where desktop programs hold about 5 to 6 GB of VRAM. A PC with more free VRAM may
+want a higher cap.
+
+### Launch
+
+The guide's start command (section 8) with this config:
+
+```powershell
+cd C:\AI\Carnelian\terminal
+python serve\server.py --engine strata --config <path to config.json> --host 127.0.0.1 --port 8080
+```
+
+The server is ready when `http://127.0.0.1:8080/v1/status` reports `loaded` as true. The start script on the test PC
+then times one short reply and restarts the server once if a decode step takes more than 13.5 ms (see "Limits" for
+why). It also sets `PYTHONDONTWRITEBYTECODE=1` and points `LOCALAPPDATA` at its own state folder for that start.
+
+### Engine defaults that are not in the config file
+
+The engine turns on more switches by itself for a discrete RDNA3 card. They do not appear in `config.json`, so read
+the startup log for the effective set. The source is `engine/include/strata/core/gfx11_extra.hpp`. The startup log of
+the chosen arm listed these (every name has the prefix `STRATA_`, except `GPU_ENABLE_PAL_SDMA`):
+
+- 37 exact switches (`STRATA_GFX11_DEFAULTS=0` turns them off, and a switch you set yourself is kept):
+  `GDN_HEAD=1` `GDN_PP=2` `GDN_CONVL2=1` `GDN_NOY=1` `CVEC_FUSE=1` `PF_PAD=1` `TOPK_REG_MIN_BLOCKS=4096`
+  `SELECT_TWO_PASS=1` `TOPK_SAMPLE=1` `Q8_PACKED=1` `Q6_PACKED=1` `SELECT_LONG=1` `ATTN_MERGE_V2=1` `EXPERT_V2=1`
+  `EXPERT_V2K=1` `EXPDEC=1` `TSUM=1` `LFUSE=1` `GDN_SPLIT=1` `QFUSE=1` `PLE_BATCH=1` `HEAD_MIX_MULTI=1` `SMALL_UNR=3`
+  `GR_Q32_G=2` `GR_Q8_PFS=0` `GR_Q8_DOWN_MODE=1` `QFUSE_HC_LOCAL=0` `GRUP_WIDE_G=2` `EXP_MODE=8` `MMVQ_IL_PLAIN=1`
+  `VERIFY_QDEDUP=1` `ATTN_PRE75=1` `DF_PLE=1` `PF_LEAN_ISSUE=1` `IQ_NT=2` `DF2_NT=1` `GPU_ENABLE_PAL_SDMA=1`
+- 12 matrix-core switches (`STRATA_GFX11_WMMA_DEFAULTS=0` turns them off):
+  `HIP_WMMA=1` `PA_FAST=1` `SELECT_WMMA=1` `PF_GEMM=1` `PF_F16=2` `NH_IQD=1` `PF_DM16=1` `PF_P1A=1` `PF_P1A_L2=1`
+  `DFLASH_WMMA=1` `HIP_FAST_DEC=1` `Q6_RDNA_WIDE=1`
+
+So settings such as `STRATA_GDN_SPLIT` and the 256-thread attention kernel (`STRATA_ATTN_PRE75`) were already on in
+every arm of this sweep.
 
 ## Method
 
@@ -152,8 +193,8 @@ Share of one decode step on a DFlash2 arm, measured with the engine's timers on 
 
 1. Build this branch from source as in `WINDOWS_GUIDE.md`.
 2. Download and pack the DFlash2 drafter (`docs/AGENT_SETUP.md`, sections 3b and 4).
-3. Copy `config-template-256k-bf16.json`, apply the guide's DFlash2 and Fast Mode steps, then apply the table under
-   "Configuration". Use a port other than the one your daily server uses.
+3. Copy [`config.json`](config.json) from this folder and set its paths to your folders. For a test, use a port other
+   than the one your daily server uses.
 4. For each arm, start the server fresh 3 times. On each start run BetterBench once, then the long and the short job
    with `max_tokens` 1500 and `reasoning_effort` high. Note ms per step and tokens per step from the engine log.
 5. Run a control arm in the same round and compare step time, tokens per step and job seconds before tok/s.
