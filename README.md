@@ -5,6 +5,8 @@
 <p align="center">
   <a href="#windows-benchmarks">Benchmarks</a> ·
   <a href="#long-context-64k-and-128k">128K Context</a> ·
+  <a href="#where-a-step-goes">Bottlenecks</a> ·
+  <a href="#windows-settings">Settings</a> ·
   <a href="#progress">Progress</a> ·
   <a href="#run-it-on-windows">Run It</a> ·
   <a href="https://github.com/cronos20/Dioptase/blob/windows-7900xtx/WINDOWS_GUIDE.md">Windows Guide</a> ·
@@ -49,27 +51,110 @@
 
 *† Average of 3 fresh server starts, on a lab build: the `windows-7900xtx` code at `8efa7e9` plus optional kernel variants that were switched off. All experts in VRAM is not yet measured on the plain build. Between identical starts the step time moves by about 2% and the BetterBench median by up to 9%, so compare step time first. A dash means not measured in that round. Writing is the BetterBench median. ‡ Measured 20 Dec on the plain build.*
 
+**Every start**
+
+| Setup † | Step ms, start 1 | Start 2 | Start 3 | tok/s, start 1 | Start 2 | Start 3 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Daily setup: DFlash2, 8,700 experts | 11.05 | 11.09 | 10.94 | 269.0 | 270.2 | 276.9 |
+| MTP, 8,700 experts | 10.09 | 10.00 | 9.84 | 268.8 | 274.9 | 273.3 |
+| DFlash2, all experts | 10.51 | 10.34 | 10.30 | 297.4 | 295.2 | 298.3 |
+| **MTP, all experts** | **9.53** | **9.59** | **9.49** | **299.7** | **298.3** | **311.8** |
+
+**Tokens per step and time for a 1,500-token answer**
+
+| Setup † | Tokens per step | ms per token | After a long prompt | After a short prompt |
+| --- | ---: | ---: | ---: | ---: |
+| Daily setup: DFlash2, 8,700 experts | **2.76** | 4.00 | 5.52 s | 6.87 s |
+| MTP, 8,700 experts | 2.54 | 3.93 | 5.25 s | 6.59 s |
+| DFlash2, all experts | 2.75 | 3.77 | 5.38 s | 6.53 s |
+| **MTP, all experts** | 2.65 | **3.60** | **5.01 s** | **5.94 s** |
+
+### Experts on the card
+
+MTP at 32K. 500 experts cost about 815 MiB, and most of the gain arrives only with all of them on the card.
+
+| Experts in VRAM | Starts | Step, ms | ms per token | Long / short answer, s | Engine VRAM, MiB |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 8,700 | 3 | 9.98 | 3.93 | 5.25 / 6.59 | **19,509** |
+| 9,200 | 1 | 9.83 | 3.92 | 5.11 / 6.78 | 20,323 |
+| 9,700 | 1 | 10.06 | 3.78 | 5.13 / 6.36 | 21,137 |
+| **10,240 (all)** | 3 | **9.54** | **3.60** | **5.01 / 5.94** | 22,017 |
+
+**What happens when they do not fit** (20 Dec, DFlash2)
+
+| Run | Over the card's 24,560 MiB | Step, ms | Control, ms | Slower by |
+| --- | ---: | ---: | ---: | ---: |
+| 9,599 of 10,240 experts loaded | about 1,140 MiB | 17.73 | 11.78 | **51%** |
+| All 10,240 loaded | about 1,200 MiB | 16.44 | 11.76 / 11.81 | **about 40%** |
+
+### What a drafter adds
+
+All experts on the card, 32K, 1 start each. The engine's own suffix lookup stayed on in the first row.
+
+| Setup † | Short prompt, tok/s | ~3.9K | ~28.6K | Tokens per step | Gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| No draft model | 160 | 181 | 177 | 1.02 / 1.26 / 1.31 | — |
+| DFlash2 Q8 | 217 | 265 | 273 | 2.13 / 2.95 / 2.96 | +36 / +46 / +54% |
+| **MTP** | **239** | **298** | **292** | 2.11 / 2.96 / 3.15 | **+49 / +65 / +65%** |
+
 ### Long context, 64K and 128K
 
-Writing speed by prompt size, tok/s. A range is the lower and the higher of 2 starts.
+Writing speed by prompt size, tok/s. A range is the lower and the higher of 2 starts. ◇ marks 1 start.
 
 | Setup † | ~66 tokens | ~3.9K | ~31.5K | ~58.9K | ~122.2K |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 64K, daily setup | 205–213 | 244–256 | 248–251 | 233 | — |
-| **64K, MTP, all experts** | **235–238** | **281–296** | **286–287** | **242–249** | — |
+| 64K, MTP, all experts | 235–238 | 281–296 | 286–287 | 242–249 | — |
+| **64K, MTP, all experts, KV on the card** ◇ | **243** | **309** | **294** | **267** | — |
 | 128K, daily setup | 208–211 | 245–251 | 230–260 | 245–252 | 221–223 |
-| **128K, MTP, all experts** | 234–238 | 300–308 | **281–299** | 253–259 | 242–244 |
-| 128K, MTP, all experts, KV on the card | **236–240** | **313–315** | 274–289 | **256–283** | **252–257** |
+| 128K, DFlash2, all experts ◇ | 220 | 253 | 262 | 273 | 228 |
+| 128K, MTP, all experts | 234–238 | 300–308 | **281–299** | 253–259 | 242–244 |
+| **128K, MTP, all experts, KV on the card** | **236–240** | **313–315** | 274–289 | **256–283** | **252–257** |
 
 Reading, first token and memory with the largest prompt (about 58,900 tokens at 64K, about 122,200 at 128K). The recall test hides three facts in it.
 
 | Setup † | Read, tok/s | First token, s | Same prompt again, s | Card peak, MiB | Card free, MiB | Facts found |
 | --- | ---: | ---: | ---: | ---: | ---: | :---: |
 | 64K, daily setup | 7,336–7,382 | 8.0 | 0.07–0.09 | 20,605 | 3,955 | **3 / 3** |
-| 64K, MTP, all experts | 7,309 | 8.1 | **0.04–0.05** | 23,388 | 1,172 | **3 / 3** |
+| 64K, MTP, all experts | 7,309 | 8.1 | 0.04–0.05 | 23,388 | 1,172 | **3 / 3** |
+| 64K, MTP, all experts, KV on the card ◇ | **7,408** | 8.0 | **0.04** | 23,743 | 817 | **3 / 3** |
 | 128K, daily setup | 7,019 | 17.7 | 0.07 | **20,723** | **3,837** | **3 / 3** |
+| 128K, DFlash2, all experts ◇ | 7,068 | 17.6 | 0.07 | 23,286 | 1,274 | **3 / 3** |
 | 128K, MTP, all experts | 6,991–7,039 | 17.7–17.9 | 0.06–0.08 | 23,542 | 1,018 | **3 / 3** |
 | 128K, MTP, all experts, KV on the card | **7,063–7,105** | **17.5–17.6** | 0.06–0.08 | 23,965 | 595 | **3 / 3** |
+
+**Memory**
+
+| Setup † | Engine VRAM, MiB | Engine RAM, GiB | Free RAM of 63.7 GiB |
+| --- | ---: | ---: | ---: |
+| 64K, daily setup | **19,267** | **38.2** | 13.3–13.7 |
+| 64K, MTP, all experts | 22,064 | 40.9 | 13.1–13.3 |
+| 64K, MTP, all experts, KV on the card | 22,392 | 40.3 | 13.7 |
+| 128K, daily setup | 19,366 | 39.7–39.8 | 11.7–12.2 |
+| 128K, DFlash2, all experts | 21,873 | 42.2 | 11.8 |
+| 128K, MTP, all experts | 22,163 | 42.5 | 11.9 |
+| 128K, MTP, all experts, KV on the card | 22,640 | 41.3 | 12.9 |
+
+**Step time against prompt size** (128K, MTP, all experts, 1 start)
+
+| Prompt | ~66 tokens | ~3.9K | ~31.5K | ~58.9K | ~122.2K |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Step, ms | **9.23** | 10.26 | 11.28 | 11.17 | 11.62 |
+| Tokens per step | 2.17 | 3.06 | **3.28** | 2.79 | 2.79 |
+
+### 30 minutes at 128K
+
+MTP with all experts, 1 start. Three coding tasks repeat, which suits a drafter, so these are not normal writing speeds.
+
+| Item | Result |
+| --- | ---: |
+| Requests completed / failed | **598 / 0** |
+| Tokens written | 507,035 |
+| Writing, first 5 min / last 5 min | 312 / 339 tok/s |
+| Tool-call cases correct | 298 of 300 |
+| Coding jobs with tests passed | 79 of 100 |
+| Card peak | 23,520 of 24,560 MiB |
+| Temperature peaks, GPU / hotspot / memory | 51 / 76 / 78 °C |
 
 ### The daily server, 32K against 128K
 
@@ -85,38 +170,93 @@ The plain `8efa7e9` build with normal desktop apps open. Only `--max-context` ch
 
 *These steps come from a short fixed prompt, so do not compare them with the 32K table. The differences in writing and reading are within what one start can move. On this server a 121,163-token prompt was read at 7,156 tok/s and answered at 183 tok/s.*
 
-<details>
-<summary><b>Drafters, card overflow and the 30-minute run</b></summary>
+### Output checks
 
-**What a drafter adds** (32K, all experts, 1 start each)
+| Setup † | Runs | Answers flagged, of 22 per run | Tool cases |
+| --- | ---: | ---: | ---: |
+| 32K, DFlash2, all experts | 2 | **0 / 0** | none flagged |
+| 32K, MTP, 8,700 experts | 2 | 1 / 0 | none flagged |
+| 32K, MTP, all experts | 2 | 2 / 2 | none flagged |
+| 64K and 128K, daily setup | 1 each | 2 / 2 | **6 of 6** each |
+| 64K and 128K, MTP, all experts | 1 each | 2 / 2 | **6 of 6** each |
 
-| Setup † | Short prompt | ~3.9K | ~28.6K | Gain |
-| --- | ---: | ---: | ---: | ---: |
-| No draft model | 160 tok/s | 181 tok/s | 177 tok/s | — |
-| DFlash2 Q8 | 217 tok/s | 265 tok/s | 273 tok/s | +36 / +46 / +54% |
-| **MTP** | **239 tok/s** | **298 tok/s** | **292 tok/s** | **+49 / +65 / +65%** |
+*The flagged answers were read. One kind is a story without the exact word the check looks for, the other is correct maths cut off by the 300-token limit.*
 
-**What happens when the experts do not fit** (20 Dec, 32K, DFlash2)
+### How the daily setup was chosen
 
-| Run | Over the card's 24,560 MiB | Decode step | Control | Slower by |
-| --- | ---: | ---: | ---: | ---: |
-| 9,599 of 10,240 experts loaded | about 1,140 MiB | 17.73 ms | 11.78 ms | **51%** |
-| All 10,240 loaded | about 1,200 MiB | 16.44 ms | 11.76 / 11.81 ms | **about 40%** |
+20 December, 32K, 3 starts per row, plain build, desktop apps open. These rows are not comparable with the 21 December tables.
 
-**30 minutes at 128K** (MTP, all experts, 1 start)
+| Setup | Writing, tok/s | Step, ms | Tokens per step | 8K read, tok/s | Long job, s | Short job, s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Fast, DFlash2, cap 8,700** | **275.9 ± 6.3** | 10.99 | 2.75 | 6,654 | **8.7** | **7.1** |
+| Fast, DFlash2, no cap | 254.6 ± 7.0 | 12.11 | 2.75 | 2,445 | 11.9 | 7.9 |
+| Fast, MTP, min-p 0.3, no CPU share | 243.3 ± 10.8 | 11.78 | 2.64 | 1,761 | 14.4 | 7.7 |
+| Exact, DFlash2 | 242.7 ± 4.8 | 12.57 | **2.77** | 6,648 | 9.5 | 7.9 |
+| Fast, MTP, min-p 0.5 | 240.2 ± 6.0 | 11.96 | 2.65 | 1,688 | 14.5 | 7.9 |
+| Fast, MTP, min-p 0.3 | 237.2 ± 7.1 | 11.94 | 2.62 | 1,679 | 14.7 | 8.0 |
+| Exact, MTP, min-p 0.5 | 232.4 ± 2.5 | **10.12** | 2.22 | **6,727** | 9.3 | 7.8 |
 
-| Item | Result |
-| --- | ---: |
-| Requests completed / failed | **598 / 0** |
-| Tokens written | 507,035 |
-| Tool-call cases correct | 298 of 300 |
-| Coding jobs with tests passed | 79 of 100 |
-| Card peak | 23,520 of 24,560 MiB |
-| Temperature peaks, GPU / hotspot / memory | 51 / 76 / 78 °C |
+*Exact and Fast are the Windows branch's two modes. Exact Mode gives the same words on every run, Fast Mode can word two identical requests differently. The Fast rows with MTP ran without the cap.*
 
-</details>
+### Tried without a gain
 
-**Output checks:** the check flagged 0 of 22 answers in both runs of DFlash2 with all experts, and 2 of 22 in each run of MTP with all experts. At 64K and 128K it flagged 2 of 22 for the daily setup too. The flagged answers were read: a story without the one word the check looks for, and correct maths cut off by the token limit. Tool calls passed 6 of 6 in every 64K and 128K run.
+| Change | Starts | Result | Control |
+| --- | ---: | ---: | ---: |
+| DFlash2 window 5 | 3 | 265.4–273.6 tok/s | 273.2–287.4 |
+| DFlash2 window 8 | 3 | 261.8–265.3 tok/s | 273.2–287.4 |
+| Merged expert launches † | 1 | 296.1 tok/s | 295.2–298.3 |
+| MTP window 4 † | 1 | 3.68 ms per token | 3.58–3.62 |
+| MTP min-p 0.3 † | 1 | 3.72 ms per token | 3.58–3.62 |
+| MTP min-p 0.7 † | 1 | 3.67 ms per token | 3.58–3.62 |
+| VRAM reserve 768 MiB | 1 | 230.0 tok/s | 237.1 |
+| Embeddings in VRAM | 1 | 240.0 tok/s | 251.0 |
+| Speculation cost rule off | 2 | 233.2 / 226.5 tok/s | 251.0 |
+| Queue flush at 50 or 200 µs | 1 each | 171–180 tok/s | 251.0 |
+| 8-bit hyper-connection link | 1 | 142.9 tok/s | 251.0 |
+
+*MTP window 6 is the one open lead: 3.53 ms per token in one start, not confirmed.*
+
+---
+
+## Where a Step Goes
+
+<p align="center">
+  <img src="docs/assets/dioptase-inside-the-numbers.svg" alt="Where a decode step goes, what a drafter adds, experts on the card and how the daily setup was chosen" width="100%" />
+</p>
+
+One decode step with DFlash2, measured with the engine's timers on (12.8 ms with timers, 20 December).
+
+| Part | Share | |
+| --- | ---: | --- |
+| **Expert matmuls and combine** | 28% | ████████████████████████████ |
+| Recurrent attention (GDN) | 18% | ██████████████████ |
+| Hyper-connection link | 14% | ██████████████ |
+| DFlash2 drafting | 11% | ███████████ |
+| Sparse attention and KV | 9% | █████████ |
+| Shared expert | 5% | █████ |
+| Output head | 4% | ████ |
+| Router | 3% | ███ |
+| Waits | 3% | ███ |
+| Rest | 5% | █████ |
+
+---
+
+## Windows Settings
+
+| Setting | Daily setup | MTP, all experts | Why |
+| --- | --- | --- | --- |
+| Drafter | `--draft dflash2`, Q8 pack | `--mtp`, `--mtp-q4 head` | MTP has shorter steps, DFlash2 takes slightly more tokens per step |
+| Draft window | `--spec 6` | `--spec 5` | Best confirmed window for each |
+| Draft filter | `--draft-conf 0.2`, `--spec-min-p 0` | `--spec-min-p 0.5` | MTP at 0.3 and 0.7 was slower |
+| `STRATA_EXPERT_SLOTS_MAX` | `8700` | not set | The cap protects a desktop in use. All experts need a clean one |
+| `STRATA_XTX_FUSE` | `169225346` | `169225858` | The Windows guide's value for each drafter |
+| `STRATA_PREFILL_CPU_SHARE` | `0` | `0` | Keeps the CPU out of prompt reading |
+| `--max-context` | `131072` | `131072` | 128K at the speed of 32K |
+| `--kv-resident` | `32768` | `32768` | The rest of the KV cache is staged from RAM |
+| `--vram-reserve-mib` | `1024` | `1024` | 768 was slower in one run |
+| `--prefill` | `auto:16384` | `auto:16384` | Plain `auto` is the fallback |
+
+*Full files and flags: [20 December](https://github.com/cronos20/Dioptase/blob/de11d4a92027f47bb770b26847064d2f2c0dbd89/docs/bench-results/2026-12-20-community-rx7900xtx-windows-sc117-dflash2-tuning/README.md) and [21 December](https://github.com/cronos20/Dioptase/blob/de11d4a92027f47bb770b26847064d2f2c0dbd89/docs/bench-results/2026-12-21-community-rx7900xtx-windows-sc117-all-experts-mtp-128k/README.md#configuration).*
 
 ---
 
