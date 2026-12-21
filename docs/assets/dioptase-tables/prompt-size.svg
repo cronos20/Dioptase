@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 207" width="960" height="207" role="img" aria-label="Step time against prompt size. 128K, MTP, all experts, 1 start. The same table follows as text.">
+<defs>
+  <style>.f { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; } .m { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-ligatures: none; }</style>
+  <clipPath id="rc"><rect width="960" height="207" rx="14"/></clipPath>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111622"/></linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b6634"/><stop offset=".55" stop-color="#22b060"/><stop offset="1" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="best" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22b060"/><stop offset="1" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="df2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+  <linearGradient id="mtp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  <linearGradient id="ref" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+  <radialGradient id="gl" cx=".14" cy="0" r=".7"><stop offset="0" stop-color="#22b060" stop-opacity=".2"/><stop offset="1" stop-color="#22b060" stop-opacity="0"/></radialGradient>
+</defs>
+<g clip-path="url(#rc)">
+<rect x="0.0" y="0.0" width="960.0" height="207.0" rx="0" fill="url(#bg)" />
+<rect x="0.0" y="0.0" width="960.0" height="207.0" rx="0" fill="url(#gl)" />
+<rect x="0.0" y="0.0" width="960.0" height="3.5" rx="0" fill="url(#line)" />
+</g>
+<rect x="0.6" y="0.6" width="958.8" height="205.8" rx="13.5" fill="none" stroke="#2a3241" stroke-width="1.2"/>
+<text x="24.0" y="36.0" class="f" font-size="18" font-weight="800" fill="#f0f6fc">Step time against prompt size</text>
+<text x="24.0" y="56.0" class="f" font-size="12.5" fill="#8b949e">128K, MTP, all experts, 1 start</text>
+<rect x="886.6" y="21.0" width="49.4" height="21.0" rx="10.5" fill="#0d2f20" stroke="#22b060"/>
+<text x="911.3" y="35.5" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#7cf5a8">best</text>
+<rect x="14.0" y="74.0" width="932.0" height="29.0" rx="8" fill="#141c24" />
+<text x="30.0" y="92.8" class="f" font-size="12" font-weight="700" fill="#9fb3a8">Prompt</text>
+<text x="328.0" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">~66 tokens</text>
+<text x="475.7" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">~3.9K</text>
+<text x="623.4" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">~31.5K</text>
+<text x="771.1" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">~58.9K</text>
+<text x="924.0" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">~122.2K</text>
+<text x="30.0" y="128.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Step, ms</text>
+<rect x="198.0" y="108.0" width="138.0" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="328.0" y="125.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">9.23</text>
+<rect x="206.0" y="132.5" width="122.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="206.0" y="132.5" width="96.9" height="3.5" rx="1.75" fill="url(#best)" />
+<text x="475.7" y="125.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">10.26</text>
+<rect x="352.0" y="132.5" width="123.7" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="352.0" y="132.5" width="109.2" height="3.5" rx="1.75" fill="url(#ref)" />
+<text x="623.4" y="125.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">11.28</text>
+<rect x="499.7" y="132.5" width="123.7" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="499.7" y="132.5" width="120.1" height="3.5" rx="1.75" fill="url(#ref)" />
+<text x="771.1" y="125.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">11.17</text>
+<rect x="647.4" y="132.5" width="123.7" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="647.4" y="132.5" width="118.9" height="3.5" rx="1.75" fill="url(#ref)" />
+<text x="924.0" y="125.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">11.62</text>
+<rect x="795.1" y="132.5" width="128.9" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="795.1" y="132.5" width="128.9" height="3.5" rx="1.75" fill="url(#ref)" />
+<line x1="24" y1="145.0" x2="936" y2="145.0" stroke="#1f2633"/>
+<text x="30.0" y="170.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Tokens per step</text>
+<text x="328.0" y="167.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">2.17</text>
+<rect x="206.0" y="174.5" width="122.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="206.0" y="174.5" width="80.7" height="3.5" rx="1.75" fill="url(#ref)" />
+<text x="475.7" y="167.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">3.06</text>
+<rect x="352.0" y="174.5" width="123.7" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="352.0" y="174.5" width="115.4" height="3.5" rx="1.75" fill="url(#ref)" />
+<rect x="491.7" y="150.0" width="139.7" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="623.4" y="167.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3.28</text>
+<rect x="499.7" y="174.5" width="123.7" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="499.7" y="174.5" width="123.7" height="3.5" rx="1.75" fill="url(#best)" />
+<text x="771.1" y="167.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">2.79</text>
+<rect x="647.4" y="174.5" width="123.7" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="647.4" y="174.5" width="105.2" height="3.5" rx="1.75" fill="url(#ref)" />
+<text x="924.0" y="167.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">2.79</text>
+<rect x="795.1" y="174.5" width="128.9" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="795.1" y="174.5" width="109.6" height="3.5" rx="1.75" fill="url(#ref)" />
+</svg>

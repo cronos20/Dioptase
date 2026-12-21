@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 481" width="960" height="481" role="img" aria-label="Reading, first token and memory. Largest prompt: about 58,900 tokens at 64K, about 122,200 at 128K. The same table follows as text.">
+<defs>
+  <style>.f { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; } .m { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-ligatures: none; }</style>
+  <clipPath id="rc"><rect width="960" height="481" rx="14"/></clipPath>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111622"/></linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b6634"/><stop offset=".55" stop-color="#22b060"/><stop offset="1" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="best" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22b060"/><stop offset="1" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="df2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+  <linearGradient id="mtp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  <linearGradient id="ref" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+  <radialGradient id="gl" cx=".14" cy="0" r=".7"><stop offset="0" stop-color="#22b060" stop-opacity=".2"/><stop offset="1" stop-color="#22b060" stop-opacity="0"/></radialGradient>
+</defs>
+<g clip-path="url(#rc)">
+<rect x="0.0" y="0.0" width="960.0" height="481.0" rx="0" fill="url(#bg)" />
+<rect x="0.0" y="0.0" width="960.0" height="481.0" rx="0" fill="url(#gl)" />
+<rect x="0.0" y="0.0" width="960.0" height="3.5" rx="0" fill="url(#line)" />
+</g>
+<rect x="0.6" y="0.6" width="958.8" height="479.8" rx="13.5" fill="none" stroke="#2a3241" stroke-width="1.2"/>
+<text x="24.0" y="36.0" class="f" font-size="18" font-weight="800" fill="#f0f6fc">Reading, first token and memory</text>
+<text x="24.0" y="56.0" class="f" font-size="12.5" fill="#8b949e">Largest prompt: about 58,900 tokens at 64K, about 122,200 at 128K</text>
+<rect x="886.6" y="21.0" width="49.4" height="21.0" rx="10.5" fill="#0d2f20" stroke="#22b060"/>
+<text x="911.3" y="35.5" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#7cf5a8">best</text>
+<text x="848.1" y="35.0" class="f" font-size="12" fill="#c9d1d9">MTP</text>
+<rect x="832.1" y="25.5" width="11.0" height="11.0" rx="3" fill="#38bdf8" />
+<text x="768.2" y="35.0" class="f" font-size="12" fill="#c9d1d9">DFlash2</text>
+<rect x="752.2" y="25.5" width="11.0" height="11.0" rx="3" fill="#34d399" />
+<rect x="14.0" y="74.0" width="932.0" height="59.0" rx="8" fill="#141c24" />
+<text x="30.0" y="107.8" class="f" font-size="12" font-weight="700" fill="#9fb3a8">Setup †</text>
+<text x="468.9" y="107.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">Read, tok/s</text>
+<text x="578.7" y="100.3" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">First token,</text>
+<text x="578.7" y="115.3" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">s</text>
+<text x="688.5" y="100.3" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">Same prompt</text>
+<text x="688.5" y="115.3" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">again, s</text>
+<text x="772.7" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">Card</text>
+<text x="772.7" y="107.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">peak,</text>
+<text x="772.7" y="122.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">MiB</text>
+<text x="848.4" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">Card</text>
+<text x="848.4" y="107.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">free,</text>
+<text x="848.4" y="122.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">MiB</text>
+<text x="924.0" y="100.3" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">Facts</text>
+<text x="924.0" y="115.3" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">found</text>
+<rect x="30.0" y="145.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="158.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">64K, daily setup</text>
+<text x="468.9" y="155.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">7,336–7,382</text>
+<rect x="366.0" y="162.5" width="102.9" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="162.5" width="102.2" height="3.5" rx="1.75" fill="url(#df2)" />
+<rect x="484.9" y="138.0" width="101.8" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="578.7" y="155.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">8.0</text>
+<rect x="492.9" y="162.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="492.9" y="162.5" width="38.6" height="3.5" rx="1.75" fill="url(#best)" />
+<text x="688.5" y="155.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">0.07–0.09</text>
+<rect x="602.7" y="162.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="602.7" y="162.5" width="85.8" height="3.5" rx="1.75" fill="url(#df2)" />
+<rect x="704.5" y="138.0" width="76.2" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="772.7" y="155.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">20,605</text>
+<rect x="712.5" y="162.5" width="60.2" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="712.5" y="162.5" width="51.8" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="788.7" y="138.0" width="67.6" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="848.4" y="155.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3,955</text>
+<rect x="796.7" y="162.5" width="51.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="796.7" y="162.5" width="51.6" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="864.4" y="138.0" width="67.6" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="158.8" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3 / 3</text>
+<line x1="24" y1="175.0" x2="936" y2="175.0" stroke="#1f2633"/>
+<rect x="30.0" y="187.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="200.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">64K, MTP, all experts</text>
+<text x="468.9" y="197.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">7,309</text>
+<rect x="366.0" y="204.5" width="102.9" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="204.5" width="101.5" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="578.7" y="197.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">8.1</text>
+<rect x="492.9" y="204.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="492.9" y="204.5" width="39.0" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="688.5" y="197.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">0.04–0.05</text>
+<rect x="602.7" y="204.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="602.7" y="204.5" width="48.3" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="772.7" y="197.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">23,388</text>
+<rect x="712.5" y="204.5" width="60.2" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="712.5" y="204.5" width="58.7" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="848.4" y="197.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1,172</text>
+<rect x="796.7" y="204.5" width="51.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="796.7" y="204.5" width="15.3" height="3.5" rx="1.75" fill="url(#mtp)" />
+<rect x="864.4" y="180.0" width="67.6" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="200.8" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3 / 3</text>
+<line x1="24" y1="217.0" x2="936" y2="217.0" stroke="#1f2633"/>
+<rect x="30.0" y="234.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="238.3" class="f" font-size="14" font-weight="500" fill="#c9d1d9">64K, MTP, all experts, KV on the</text>
+<text x="44.0" y="257.3" class="f" font-size="14" font-weight="500" fill="#c9d1d9">card ◇</text>
+<rect x="358.0" y="222.0" width="118.9" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="468.9" y="244.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">7,408</text>
+<rect x="366.0" y="256.5" width="102.9" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="256.5" width="102.9" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="484.9" y="222.0" width="101.8" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="578.7" y="244.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">8.0</text>
+<rect x="492.9" y="256.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="492.9" y="256.5" width="38.6" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="594.7" y="222.0" width="101.8" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="688.5" y="244.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">0.04</text>
+<rect x="602.7" y="256.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="602.7" y="256.5" width="42.9" height="3.5" rx="1.75" fill="url(#best)" />
+<text x="772.7" y="244.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">23,743</text>
+<rect x="712.5" y="256.5" width="60.2" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="712.5" y="256.5" width="59.6" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="848.4" y="244.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">817</text>
+<rect x="796.7" y="256.5" width="51.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="796.7" y="256.5" width="10.7" height="3.5" rx="1.75" fill="url(#mtp)" />
+<rect x="864.4" y="222.0" width="67.6" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="247.8" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3 / 3</text>
+<line x1="24" y1="276.0" x2="936" y2="276.0" stroke="#22b060" stroke-opacity=".55" stroke-dasharray="2 5" stroke-linecap="round" stroke-width="2"/>
+<rect x="30.0" y="295.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="308.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">128K, daily setup</text>
+<text x="468.9" y="305.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">7,019</text>
+<rect x="366.0" y="312.5" width="102.9" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="312.5" width="97.5" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="578.7" y="305.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">17.7</text>
+<rect x="492.9" y="312.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="492.9" y="312.5" width="85.3" height="3.5" rx="1.75" fill="url(#df2)" />
+<rect x="594.7" y="288.0" width="101.8" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="688.5" y="305.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">0.07</text>
+<rect x="602.7" y="312.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="602.7" y="312.5" width="75.1" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="704.5" y="288.0" width="76.2" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="772.7" y="305.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">20,723</text>
+<rect x="712.5" y="312.5" width="60.2" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="712.5" y="312.5" width="52.0" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="788.7" y="288.0" width="67.6" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="848.4" y="305.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3,837</text>
+<rect x="796.7" y="312.5" width="51.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="796.7" y="312.5" width="50.1" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="864.4" y="288.0" width="67.6" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="308.8" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3 / 3</text>
+<line x1="24" y1="325.0" x2="936" y2="325.0" stroke="#1f2633"/>
+<rect x="30.0" y="337.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="350.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">128K, DFlash2, all experts ◇</text>
+<text x="468.9" y="347.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">7,068</text>
+<rect x="366.0" y="354.5" width="102.9" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="354.5" width="98.2" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="578.7" y="347.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">17.6</text>
+<rect x="492.9" y="354.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="492.9" y="354.5" width="84.8" height="3.5" rx="1.75" fill="url(#df2)" />
+<rect x="594.7" y="330.0" width="101.8" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="688.5" y="347.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">0.07</text>
+<rect x="602.7" y="354.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="602.7" y="354.5" width="75.1" height="3.5" rx="1.75" fill="url(#best)" />
+<text x="772.7" y="347.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">23,286</text>
+<rect x="712.5" y="354.5" width="60.2" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="712.5" y="354.5" width="58.5" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="848.4" y="347.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1,274</text>
+<rect x="796.7" y="354.5" width="51.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="796.7" y="354.5" width="16.6" height="3.5" rx="1.75" fill="url(#df2)" />
+<rect x="864.4" y="330.0" width="67.6" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="350.8" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3 / 3</text>
+<line x1="24" y1="367.0" x2="936" y2="367.0" stroke="#1f2633"/>
+<rect x="30.0" y="379.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="392.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">128K, MTP, all experts</text>
+<text x="468.9" y="389.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">6,991–7,039</text>
+<rect x="366.0" y="396.5" width="102.9" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="396.5" width="97.4" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="578.7" y="389.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">17.7–17.9</text>
+<rect x="492.9" y="396.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="492.9" y="396.5" width="85.8" height="3.5" rx="1.75" fill="url(#mtp)" />
+<rect x="594.7" y="372.0" width="101.8" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="688.5" y="389.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">0.06–0.08</text>
+<rect x="602.7" y="396.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="602.7" y="396.5" width="75.1" height="3.5" rx="1.75" fill="url(#best)" />
+<text x="772.7" y="389.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">23,542</text>
+<rect x="712.5" y="396.5" width="60.2" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="712.5" y="396.5" width="59.1" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="848.4" y="389.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1,018</text>
+<rect x="796.7" y="396.5" width="51.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="796.7" y="396.5" width="13.3" height="3.5" rx="1.75" fill="url(#mtp)" />
+<rect x="864.4" y="372.0" width="67.6" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="392.8" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3 / 3</text>
+<line x1="24" y1="409.0" x2="936" y2="409.0" stroke="#1f2633"/>
+<rect x="30.0" y="426.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="430.3" class="f" font-size="14" font-weight="500" fill="#c9d1d9">128K, MTP, all experts, KV on the</text>
+<text x="44.0" y="449.3" class="f" font-size="14" font-weight="500" fill="#c9d1d9">card</text>
+<rect x="358.0" y="414.0" width="118.9" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="468.9" y="436.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">7,063–7,105</text>
+<rect x="366.0" y="448.5" width="102.9" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="448.5" width="98.4" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="484.9" y="414.0" width="101.8" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="578.7" y="436.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">17.5–17.6</text>
+<rect x="492.9" y="448.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="492.9" y="448.5" width="84.6" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="594.7" y="414.0" width="101.8" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="688.5" y="436.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">0.06–0.08</text>
+<rect x="602.7" y="448.5" width="85.8" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="602.7" y="448.5" width="75.1" height="3.5" rx="1.75" fill="url(#best)" />
+<text x="772.7" y="436.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">23,965</text>
+<rect x="712.5" y="448.5" width="60.2" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="712.5" y="448.5" width="60.2" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="848.4" y="436.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">595</text>
+<rect x="796.7" y="448.5" width="51.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="796.7" y="448.5" width="7.8" height="3.5" rx="1.75" fill="url(#mtp)" />
+<rect x="864.4" y="414.0" width="67.6" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="439.8" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3 / 3</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 543" width="960" height="543" role="img" aria-label="Progress. 21 December 2026. The same table follows as text.">
+<defs>
+  <style>.f { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; } .m { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-ligatures: none; }</style>
+  <clipPath id="rc"><rect width="960" height="543" rx="14"/></clipPath>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111622"/></linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b6634"/><stop offset=".55" stop-color="#22b060"/><stop offset="1" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="best" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22b060"/><stop offset="1" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="df2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+  <linearGradient id="mtp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  <linearGradient id="ref" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+  <radialGradient id="gl" cx=".14" cy="0" r=".7"><stop offset="0" stop-color="#22b060" stop-opacity=".2"/><stop offset="1" stop-color="#22b060" stop-opacity="0"/></radialGradient>
+</defs>
+<g clip-path="url(#rc)">
+<rect x="0.0" y="0.0" width="960.0" height="543.0" rx="0" fill="url(#bg)" />
+<rect x="0.0" y="0.0" width="960.0" height="543.0" rx="0" fill="url(#gl)" />
+<rect x="0.0" y="0.0" width="960.0" height="3.5" rx="0" fill="url(#line)" />
+</g>
+<rect x="0.6" y="0.6" width="958.8" height="541.8" rx="13.5" fill="none" stroke="#2a3241" stroke-width="1.2"/>
+<text x="24.0" y="36.0" class="f" font-size="18" font-weight="800" fill="#f0f6fc">Progress</text>
+<text x="24.0" y="56.0" class="f" font-size="12.5" fill="#8b949e">21 December 2026</text>
+<rect x="14.0" y="74.0" width="932.0" height="29.0" rx="8" fill="#141c24" />
+<text x="30.0" y="92.8" class="f" font-size="12" font-weight="700" fill="#9fb3a8">Step</text>
+<text x="425.0" y="92.8" class="f" font-size="12" font-weight="700" fill="#9fb3a8">State</text>
+<text x="515.0" y="92.8" class="f" font-size="12" font-weight="700" fill="#9fb3a8">Result</text>
+<text x="30.0" y="128.8" class="f" font-size="13" font-weight="600" fill="#f0f6fc">Baseline on this PC with Strata 0.1.85</text>
+<rect x="425.0" y="113.0" width="56.0" height="22.0" rx="11" fill="#0d2f20" stroke="#22b060"/>
+<text x="453.0" y="128.2" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#7cf5a8">done</text>
+<text x="515.0" y="128.6" class="f" font-size="13" fill="#aeb8c2">145.8 tok/s, 8K read 526 tok/s</text>
+<line x1="24" y1="145.0" x2="936" y2="145.0" stroke="#1f2633"/>
+<text x="30.0" y="168.3" class="f" font-size="13" font-weight="600" fill="#f0f6fc">Tune the daily setup (DFlash2, window 6, 8,700</text>
+<text x="30.0" y="187.3" class="f" font-size="13" font-weight="600" fill="#f0f6fc">experts)</text>
+<rect x="425.0" y="162.0" width="56.0" height="22.0" rx="11" fill="#0d2f20" stroke="#22b060"/>
+<text x="453.0" y="177.2" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#7cf5a8">done</text>
+<text x="515.0" y="177.6" class="f" font-size="13" fill="#aeb8c2">272 to 276 tok/s, 8K read 6,654 tok/s</text>
+<line x1="24" y1="201.0" x2="936" y2="201.0" stroke="#1f2633"/>
+<text x="30.0" y="226.8" class="f" font-size="13" font-weight="600" fill="#f0f6fc">All experts in VRAM</text>
+<rect x="425.0" y="211.0" width="56.0" height="22.0" rx="11" fill="#0d2f20" stroke="#22b060"/>
+<text x="453.0" y="226.2" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#7cf5a8">done</text>
+<text x="515.0" y="226.6" class="f" font-size="13" fill="#aeb8c2">6% shorter steps, needs a clean desktop</text>
+<line x1="24" y1="243.0" x2="936" y2="243.0" stroke="#1f2633"/>
+<text x="30.0" y="268.8" class="f" font-size="13" font-weight="600" fill="#f0f6fc">MTP against DFlash2</text>
+<rect x="425.0" y="253.0" width="56.0" height="22.0" rx="11" fill="#0d2f20" stroke="#22b060"/>
+<text x="453.0" y="268.2" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#7cf5a8">done</text>
+<text x="515.0" y="268.6" class="f" font-size="13" fill="#aeb8c2">MTP is faster per step: 9.54 against 10.38 ms</text>
+<line x1="24" y1="285.0" x2="936" y2="285.0" stroke="#1f2633"/>
+<text x="30.0" y="310.8" class="f" font-size="13" font-weight="600" fill="#f0f6fc">64K and 128K context</text>
+<rect x="425.0" y="295.0" width="56.0" height="22.0" rx="11" fill="#0d2f20" stroke="#22b060"/>
+<text x="453.0" y="310.2" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#7cf5a8">done</text>
+<text x="515.0" y="310.6" class="f" font-size="13" fill="#aeb8c2">221 to 257 tok/s after a prompt of about 122K tokens</text>
+<line x1="24" y1="327.0" x2="936" y2="327.0" stroke="#1f2633"/>
+<text x="30.0" y="352.8" class="f" font-size="13" font-weight="600" fill="#f0f6fc">Daily server on 128K</text>
+<rect x="425.0" y="337.0" width="56.0" height="22.0" rx="11" fill="#0d2f20" stroke="#22b060"/>
+<text x="453.0" y="352.2" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#7cf5a8">done</text>
+<text x="515.0" y="352.6" class="f" font-size="13" fill="#aeb8c2">Same speed as at 32K</text>
+<line x1="24" y1="369.0" x2="936" y2="369.0" stroke="#1f2633"/>
+<text x="30.0" y="401.8" class="f" font-size="13" font-weight="600" fill="#f0f6fc">Tried without a gain</text>
+<rect x="425.0" y="386.0" width="56.0" height="22.0" rx="11" fill="#0d2f20" stroke="#22b060"/>
+<text x="453.0" y="401.2" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#7cf5a8">done</text>
+<text x="515.0" y="392.1" class="f" font-size="13" fill="#aeb8c2">Merged expert launches, DFlash2 windows 5 and 8, MTP</text>
+<text x="515.0" y="411.1" class="f" font-size="13" fill="#aeb8c2">window 4, MTP min-p 0.3 and 0.7</text>
+<line x1="24" y1="425.0" x2="936" y2="425.0" stroke="#1f2633"/>
+<text x="30.0" y="450.8" class="f" font-size="13" font-weight="600" fill="#f0f6fc">32K, 256K and 512K on the daily setup</text>
+<rect x="425.0" y="435.0" width="56.0" height="22.0" rx="11" fill="#2a190d" stroke="#ea580c"/>
+<text x="453.0" y="450.2" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#fdba74">next</text>
+<text x="515.0" y="450.6" class="f" font-size="13" fill="#aeb8c2">Next</text>
+<line x1="24" y1="467.0" x2="936" y2="467.0" stroke="#1f2633"/>
+<text x="30.0" y="490.3" class="f" font-size="13" font-weight="600" fill="#f0f6fc">All experts on the plain build with desktop apps</text>
+<text x="30.0" y="509.3" class="f" font-size="13" font-weight="600" fill="#f0f6fc">open</text>
+<rect x="425.0" y="484.0" width="56.0" height="22.0" rx="11" fill="#2a190d" stroke="#ea580c"/>
+<text x="453.0" y="499.2" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#fdba74">next</text>
+<text x="515.0" y="499.6" class="f" font-size="13" fill="#aeb8c2">Not measured</text>
+</svg>

@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 451" width="960" height="451" role="img" aria-label="Writing speed by prompt size. tok/s, 64K and 128K ranked separately. The same table follows as text.">
+<defs>
+  <style>.f { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; } .m { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-ligatures: none; }</style>
+  <clipPath id="rc"><rect width="960" height="451" rx="14"/></clipPath>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111622"/></linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b6634"/><stop offset=".55" stop-color="#22b060"/><stop offset="1" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="best" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22b060"/><stop offset="1" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="df2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+  <linearGradient id="mtp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  <linearGradient id="ref" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+  <radialGradient id="gl" cx=".14" cy="0" r=".7"><stop offset="0" stop-color="#22b060" stop-opacity=".2"/><stop offset="1" stop-color="#22b060" stop-opacity="0"/></radialGradient>
+</defs>
+<g clip-path="url(#rc)">
+<rect x="0.0" y="0.0" width="960.0" height="451.0" rx="0" fill="url(#bg)" />
+<rect x="0.0" y="0.0" width="960.0" height="451.0" rx="0" fill="url(#gl)" />
+<rect x="0.0" y="0.0" width="960.0" height="3.5" rx="0" fill="url(#line)" />
+</g>
+<rect x="0.6" y="0.6" width="958.8" height="449.8" rx="13.5" fill="none" stroke="#2a3241" stroke-width="1.2"/>
+<text x="24.0" y="36.0" class="f" font-size="18" font-weight="800" fill="#f0f6fc">Writing speed by prompt size</text>
+<text x="24.0" y="56.0" class="f" font-size="12.5" fill="#8b949e">tok/s, 64K and 128K ranked separately</text>
+<rect x="886.6" y="21.0" width="49.4" height="21.0" rx="10.5" fill="#0d2f20" stroke="#22b060"/>
+<text x="911.3" y="35.5" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#7cf5a8">best</text>
+<text x="848.1" y="35.0" class="f" font-size="12" fill="#c9d1d9">MTP</text>
+<rect x="832.1" y="25.5" width="11.0" height="11.0" rx="3" fill="#38bdf8" />
+<text x="768.2" y="35.0" class="f" font-size="12" fill="#c9d1d9">DFlash2</text>
+<rect x="752.2" y="25.5" width="11.0" height="11.0" rx="3" fill="#34d399" />
+<rect x="14.0" y="74.0" width="932.0" height="29.0" rx="8" fill="#141c24" />
+<text x="30.0" y="92.8" class="f" font-size="12" font-weight="700" fill="#9fb3a8">Setup †</text>
+<text x="458.4" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">~66 tokens</text>
+<text x="574.8" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">~3.9K</text>
+<text x="691.2" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">~31.5K</text>
+<text x="807.6" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">~58.9K</text>
+<text x="924.0" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">~122.2K</text>
+<rect x="30.0" y="115.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="128.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">64K, daily setup</text>
+<text x="458.4" y="125.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">205–213</text>
+<rect x="366.0" y="132.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="132.5" width="79.5" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="574.8" y="125.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">244–256</text>
+<rect x="482.4" y="132.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="482.4" y="132.5" width="73.6" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="691.2" y="125.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">248–251</text>
+<rect x="598.8" y="132.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="598.8" y="132.5" width="78.4" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="807.6" y="125.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">233</text>
+<rect x="715.2" y="132.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="715.2" y="132.5" width="78.9" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="924.0" y="128.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#586270">—</text>
+<line x1="24" y1="145.0" x2="936" y2="145.0" stroke="#1f2633"/>
+<rect x="30.0" y="157.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="170.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">64K, MTP, all experts</text>
+<text x="458.4" y="167.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">235–238</text>
+<rect x="366.0" y="174.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="174.5" width="89.9" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="574.8" y="167.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">281–296</text>
+<rect x="482.4" y="174.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="482.4" y="174.5" width="84.9" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="691.2" y="167.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">286–287</text>
+<rect x="598.8" y="174.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="598.8" y="174.5" width="90.0" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="807.6" y="167.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">242–249</text>
+<rect x="715.2" y="174.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="715.2" y="174.5" width="83.1" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="924.0" y="170.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#586270">—</text>
+<line x1="24" y1="187.0" x2="936" y2="187.0" stroke="#1f2633"/>
+<rect x="14.0" y="189.0" width="932.0" height="48.0" rx="8" fill="#22b060" fill-opacity=".07"/>
+<rect x="30.0" y="204.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="208.3" class="f" font-size="14" font-weight="700" fill="#f0f6fc">64K, MTP, all experts, KV on the</text>
+<text x="44.0" y="227.3" class="f" font-size="14" font-weight="700" fill="#f0f6fc">card ◇</text>
+<rect x="358.0" y="192.0" width="108.4" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="458.4" y="214.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">243</text>
+<rect x="366.0" y="226.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="226.5" width="92.4" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="474.4" y="192.0" width="108.4" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="574.8" y="214.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">309</text>
+<rect x="482.4" y="226.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="482.4" y="226.5" width="90.9" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="590.8" y="192.0" width="108.4" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="691.2" y="214.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">294</text>
+<rect x="598.8" y="226.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="598.8" y="226.5" width="92.4" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="707.2" y="192.0" width="108.4" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="807.6" y="214.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">267</text>
+<rect x="715.2" y="226.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="715.2" y="226.5" width="90.4" height="3.5" rx="1.75" fill="url(#best)" />
+<text x="924.0" y="217.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#586270">—</text>
+<line x1="24" y1="246.0" x2="936" y2="246.0" stroke="#22b060" stroke-opacity=".55" stroke-dasharray="2 5" stroke-linecap="round" stroke-width="2"/>
+<rect x="30.0" y="265.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="278.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">128K, daily setup</text>
+<text x="458.4" y="275.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">208–211</text>
+<rect x="366.0" y="282.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="282.5" width="79.7" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="574.8" y="275.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">245–251</text>
+<rect x="482.4" y="282.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="482.4" y="282.5" width="73.0" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="691.2" y="275.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">230–260</text>
+<rect x="598.8" y="282.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="598.8" y="282.5" width="77.0" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="807.6" y="275.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">245–252</text>
+<rect x="715.2" y="282.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="715.2" y="282.5" width="84.1" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="924.0" y="275.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">221–223</text>
+<rect x="831.6" y="282.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="831.6" y="282.5" width="80.6" height="3.5" rx="1.75" fill="url(#df2)" />
+<line x1="24" y1="295.0" x2="936" y2="295.0" stroke="#1f2633"/>
+<rect x="30.0" y="307.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="320.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">128K, DFlash2, all experts ◇</text>
+<text x="458.4" y="317.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">220</text>
+<rect x="366.0" y="324.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="324.5" width="83.7" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="574.8" y="317.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">253</text>
+<rect x="482.4" y="324.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="482.4" y="324.5" width="74.4" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="691.2" y="317.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">262</text>
+<rect x="598.8" y="324.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="598.8" y="324.5" width="82.3" height="3.5" rx="1.75" fill="url(#df2)" />
+<rect x="707.2" y="300.0" width="108.4" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="807.6" y="317.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">273</text>
+<rect x="715.2" y="324.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="715.2" y="324.5" width="92.4" height="3.5" rx="1.75" fill="url(#best)" />
+<text x="924.0" y="317.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">228</text>
+<rect x="831.6" y="324.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="831.6" y="324.5" width="82.8" height="3.5" rx="1.75" fill="url(#df2)" />
+<line x1="24" y1="337.0" x2="936" y2="337.0" stroke="#1f2633"/>
+<rect x="30.0" y="349.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="362.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">128K, MTP, all experts</text>
+<text x="458.4" y="359.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">234–238</text>
+<rect x="366.0" y="366.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="366.5" width="89.7" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="574.8" y="359.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">300–308</text>
+<rect x="482.4" y="366.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="482.4" y="366.5" width="89.5" height="3.5" rx="1.75" fill="url(#mtp)" />
+<rect x="590.8" y="342.0" width="108.4" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="691.2" y="359.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">281–299</text>
+<rect x="598.8" y="366.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="598.8" y="366.5" width="91.1" height="3.5" rx="1.75" fill="url(#best)" />
+<text x="807.6" y="359.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">253–259</text>
+<rect x="715.2" y="366.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="715.2" y="366.5" width="86.6" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="924.0" y="359.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">242–244</text>
+<rect x="831.6" y="366.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="831.6" y="366.5" width="88.2" height="3.5" rx="1.75" fill="url(#mtp)" />
+<line x1="24" y1="379.0" x2="936" y2="379.0" stroke="#1f2633"/>
+<rect x="14.0" y="381.0" width="932.0" height="48.0" rx="8" fill="#22b060" fill-opacity=".07"/>
+<rect x="30.0" y="396.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="400.3" class="f" font-size="14" font-weight="700" fill="#f0f6fc">128K, MTP, all experts, KV on the</text>
+<text x="44.0" y="419.3" class="f" font-size="14" font-weight="700" fill="#f0f6fc">card</text>
+<rect x="358.0" y="384.0" width="108.4" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="458.4" y="406.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">236–240</text>
+<rect x="366.0" y="418.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="366.0" y="418.5" width="90.5" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="474.4" y="384.0" width="108.4" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="574.8" y="406.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">313–315</text>
+<rect x="482.4" y="418.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="482.4" y="418.5" width="92.4" height="3.5" rx="1.75" fill="url(#best)" />
+<text x="691.2" y="406.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">274–289</text>
+<rect x="598.8" y="418.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="598.8" y="418.5" width="88.5" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="807.6" y="406.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">256–283</text>
+<rect x="715.2" y="418.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="715.2" y="418.5" width="91.2" height="3.5" rx="1.75" fill="url(#mtp)" />
+<rect x="823.6" y="384.0" width="108.4" height="42.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="406.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">252–257</text>
+<rect x="831.6" y="418.5" width="92.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="831.6" y="418.5" width="92.4" height="3.5" rx="1.75" fill="url(#best)" />
+</svg>
