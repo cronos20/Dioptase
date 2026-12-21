@@ -209,6 +209,7 @@ This page is built by `python tools/bench_results_index.py` (`--check` fails whe
 | [2026-12-06-standard-gtx-1080-ti-plus-quadro-p6000-9147f80d](2026-12-06-standard-gtx-1080-ti-plus-quadro-p6000-9147f80d/) | Strata standard benchmark: NVIDIA GeForce GTX 1080 Ti, Quadro P6000 | 7 |
 | [2026-12-06-standard-rtx-3090-qwen4-ultra](2026-12-06-standard-rtx-3090-qwen4-ultra/) | [Benchmark] Qwen4-35B-A3B Ultra on RTX 3090 (Ampere, sm_86): standard results + Loop silently off when model_name is changed | 1 |
 | [2026-12-06-standard-rtx-4070-ti-20261206T084831Z-8a415bcd](2026-12-06-standard-rtx-4070-ti-20261206T084831Z-8a415bcd/) | Strata standard benchmark: NVIDIA GeForce RTX 4070 Ti | 9 |
+| [2026-12-20-community-rx7900xtx-windows-sc117-dflash2-tuning](2026-12-20-community-rx7900xtx-windows-sc117-dflash2-tuning/) | [Benchmark] RX 7900 XTX (gfx1100, Windows, 64 GB RAM) / Qwen4-35B-A3B SC117 UD-IQ4_XS / Community — DFlash2 window 6 plus an expert-slot cap of 8,700 | 1 |
 
 ## Loose files
 
