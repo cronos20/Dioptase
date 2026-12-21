@@ -42,7 +42,7 @@
 <rect x="698.0" y="174.5" width="226.0" height="3.5" rx="1.75" fill="#1f2937" />
 <rect x="698.0" y="174.5" width="226.0" height="3.5" rx="1.75" fill="url(#best)" />
 <line x1="24" y1="187.0" x2="936" y2="187.0" stroke="#1f2633"/>
-<text x="30.0" y="212.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">8K prompt read</text>
+<text x="30.0" y="212.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">8K prefill</text>
 <text x="674.0" y="209.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">6,640 tok/s</text>
 <rect x="448.0" y="216.5" width="226.0" height="3.5" rx="1.75" fill="#1f2937" />
 <rect x="448.0" y="216.5" width="217.2" height="3.5" rx="1.75" fill="url(#ref)" />

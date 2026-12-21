@@ -23,11 +23,14 @@ TABLES = [
     ("32k", "| Setup | Experts in VRAM | Step", "32K context", "BetterBench median and decode step", "col", (1, 2, 3, 5, 6), ()),
     ("every-start", "| Setup † | Step ms, start 1", "Every start", "32K context, three fresh server starts per setup", "col", (1, 2, 3, 4, 5, 6), ()),
     ("tokens", "| Setup † | Tokens per step | ms", "Tokens per step and a 1,500-token answer", "32K context, average of 3 starts", "col", (1, 2, 3, 4), ()),
+    ("prefill-8k", "| Setup, 8K prompt", "Prefill, 8K prompt", "32K context unless named", "col", (2, 3), ()),
+    ("prefill-size", "| Prompt, tokens", "Prefill by prompt size", "The daily setup, 8,700 experts", "col", (2, 3), ()),
+    ("prefill-long", "| Setup † | Prefill, short", "Prefill and first token at 64K and 128K", "Short prompt: about 66 tokens. Largest prompt: about 58,900 tokens at 64K, about 122,200 at 128K", "col", (1, 2, 3, 4, 5, 6), (3,)),
     ("expert-cap", "| Experts in VRAM | Starts", "Experts on the card", "MTP at 32K", "col", (2, 3, 5), ()),
     ("overflow", "| Run | Over the card", "What happens when they do not fit", "20 December, DFlash2, 32K", "row", (2, 3), ()),
-    ("drafter", "| Setup † | Short prompt", "What a drafter adds", "All experts on the card, 32K, 1 start each, writing in tok/s", "col", (1, 2, 3), ()),
+    ("drafter", "| Setup † | Short prompt, tok", "What a drafter adds", "All experts on the card, 32K, 1 start each, writing in tok/s", "col", (1, 2, 3), ()),
     ("long-writing", "| Setup † | ~66 tokens", "Writing speed by prompt size", "tok/s, 64K and 128K ranked separately", "col", (1, 2, 3, 4, 5), (3,)),
-    ("long-reading", "| Setup † | Read, tok/s", "Reading, first token and memory", "Largest prompt: about 58,900 tokens at 64K, about 122,200 at 128K", "col", (1, 2, 3, 4, 5), (3,)),
+    ("long-reading", "| Setup † | Card peak", "Card memory and recall", "Largest prompt: about 58,900 tokens at 64K, about 122,200 at 128K", "col", (1, 2), (3,)),
     ("memory", "| Setup † | Engine VRAM", "Memory", "64K and 128K ranked separately", "col", (1, 2, 3), (3,)),
     ("prompt-size", "| Prompt | ~66 tokens", "Step time against prompt size", "128K, MTP, all experts, 1 start", "row", (1, 2, 3, 4, 5), ()),
     ("soak", "| Item | Result", "30 minutes at 128K", "MTP, all experts, 1 start, three repeating coding tasks", None, (), ()),
@@ -101,6 +104,8 @@ def draw(name, head, rows, title, sub, bars, barcols, breaks):
     else:
         first = min(330, max(170, max(width(x, FS, bold=True) for x in lab + [plain(head[0])]) + 44))
         need = [max([width(clean(r[c]), FS, True) for r in rows] + [width(w, 12, bold=True) for w in clean(head[c]).split()]) + 30 for c in range(1, n)]
+        if first + sum(need) > inner:
+            first = max(230, inner - sum(need))
         spare = max(0, inner - first - sum(need))
         cap = 250 if n <= 3 else 10 ** 6
         cw = [first] + [min(cap, x + spare / (n - 1)) for x in need]

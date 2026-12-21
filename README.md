@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="#windows-benchmarks">Benchmarks</a> ·
+  <a href="#prefill">Prefill</a> ·
   <a href="#long-context-64k-and-128k">128K Context</a> ·
   <a href="#where-a-step-goes">Bottlenecks</a> ·
   <a href="#windows-settings">Settings</a> ·
@@ -49,7 +50,7 @@
 <details>
 <summary>32K context as text</summary>
 
-| Setup | Experts in VRAM | Step, ms | Writing, tok/s | Against Strata | 8K read, tok/s | Engine VRAM, MiB |
+| Setup | Experts in VRAM | Step, ms | Writing, tok/s | Against Strata | 8K prefill, tok/s | Engine VRAM, MiB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Strata 0.1.85, MTP *(20 Dec)* | — | — | 145.8 | — | 526 | — |
 | Windows branch, template settings *(20 Dec)* | 9,000 | — | 210.9 | +45% | 4,465 | — |
@@ -93,6 +94,79 @@
 | **MTP, all experts** | 2.65 | 🟢&nbsp;**3.60** | 🟢&nbsp;**5.01 s** | 🟢&nbsp;**5.94 s** |
 
 </details>
+
+### Prefill
+
+Prefill is how fast the prompt is read before the first token appears. The daily server reads an 8K prompt at **6,909 tok/s**, 13 times as fast as Strata 0.1.85 on the same PC.
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/prefill-8k.svg" alt="Prefill, 8K prompt. 32K context unless named. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>Prefill, 8K prompt as text</summary>
+
+| Setup, 8K prompt | Run | Prefill, tok/s | Against Strata |
+| --- | --- | ---: | ---: |
+| Strata 0.1.85, MTP | 20 Dec | 526 | 1.0× |
+| Windows branch, template settings | 20 Dec | 4,465 | 8.5× |
+| Fast, MTP, min-p 0.3 | 20 Dec | 1,679 | 3.2× |
+| Fast, MTP, min-p 0.5 | 20 Dec | 1,688 | 3.2× |
+| Fast, MTP, min-p 0.3, no CPU share | 20 Dec | 1,761 | 3.3× |
+| Fast, DFlash2, no cap | 20 Dec | 2,445 | 4.6× |
+| Exact, DFlash2 | 20 Dec | 6,648 | 12.6× |
+| Exact, MTP, min-p 0.5 | 20 Dec | 6,727 | 12.8× |
+| **Daily setup:** Fast, DFlash2, cap 8,700 | 20 Dec | 6,654 | 12.7× |
+| Daily server, DFlash2, 32K context | 21 Dec | 6,640 | 12.6× |
+| **Daily server, DFlash2, 128K context** | 21 Dec | 🟢&nbsp;**6,909** | 🟢&nbsp;**13.1×** |
+
+</details>
+
+*Fast Mode without a cap on the experts loses most of the prefill speed on this card. The cap of 8,700 experts brings it back. The arms with all experts in VRAM have no 8K reading.*
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/prefill-size.svg" alt="Prefill by prompt size. The daily setup, 8,700 experts. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>Prefill by prompt size as text</summary>
+
+| Prompt, tokens | Context | Prefill, tok/s | First token, s |
+| --- | --- | ---: | ---: |
+| ~66 | 64K † | 367–406 | 0.16–0.18 |
+| ~4K | 32K | ~6,300 | 0.6 |
+| ~8K | 128K | 6,909 | — |
+| ~16K | 32K | ~7,200 | 2.2 |
+| ~30K | 32K | ~7,400 | 4.0 |
+| ~58.9K | 64K † | 7,336–7,382 | 8.0 |
+| ~77.0K | 128K | 🟢&nbsp;**7,448** | — |
+| ~121.2K | 128K | 7,156 | — |
+| ~122.2K | 128K † | 7,019 | 17.7 |
+
+</details>
+
+*Rows without † ran on the plain build and come from different runs, so small differences between rows mean little. A very short prompt shows a low rate, but its first token still arrives in under 0.2 s.*
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/prefill-long.svg" alt="Prefill and first token at 64K and 128K. Short prompt: about 66 tokens. Largest prompt: about 58,900 tokens at 64K, about 122,200 at 128K. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>Prefill and first token at 64K and 128K as text</summary>
+
+| Setup † | Prefill, short, tok/s | Prefill, largest, tok/s | First token, short, ms | First token, largest, s | Same prompt again, s | Follow-up, s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64K, daily setup | 367–406 | 7,336–7,382 | 160–180 | 🟢&nbsp;**8.0** | 0.07–0.09 | 0.26–0.28 |
+| 64K, MTP, all experts | 412–433 | 7,309 | 150–160 | 8.1 | 0.04–0.05 | 0.24–0.26 |
+| **64K, MTP, all experts, KV on the card** ◇ | 🟢&nbsp;**464** | 🟢&nbsp;**7,408** | 🟢&nbsp;**140** | 🟢&nbsp;**8.0** | 🟢&nbsp;**0.04** | 🟢&nbsp;**0.21** |
+| 128K, daily setup | 347–388 | 7,019 | 170–190 | 17.7 | 🟢&nbsp;**0.07** | 0.31–0.32 |
+| 128K, DFlash2, all experts ◇ | 388 | 7,068 | 170 | 17.6 | 🟢&nbsp;**0.07** | 0.32 |
+| 128K, MTP, all experts | 🟢&nbsp;**412–433** | 6,991–7,039 | 🟢&nbsp;**150–160** | 17.7–17.9 | 🟢&nbsp;**0.06–0.08** | 0.29–0.32 |
+| **128K, MTP, all experts, KV on the card** | 388 | 🟢&nbsp;**7,063–7,105** | 170 | 🟢&nbsp;**17.5–17.6** | 🟢&nbsp;**0.06–0.08** | 🟢&nbsp;**0.24–0.25** |
+
+</details>
+
+*A range is the lower and the higher of 2 starts, ◇ marks 1 start. "Same prompt again" and the follow-up are fast because the engine keeps the conversation in its cache.*
 
 ### Experts on the card
 
@@ -170,24 +244,24 @@ Writing speed by prompt size, tok/s. A range is the lower and the higher of 2 st
 
 </details>
 
-Reading, first token and memory with the largest prompt (about 58,900 tokens at 64K, about 122,200 at 128K). The recall test hides three facts in it.
+Card memory and recall with the largest prompt. The recall test hides three facts in it. Reading speed and first token are under [Prefill](#prefill).
 
 <p align="center">
-  <img src="docs/assets/dioptase-tables/long-reading.svg" alt="Reading, first token and memory. Largest prompt: about 58,900 tokens at 64K, about 122,200 at 128K. The same table follows as text." width="100%" />
+  <img src="docs/assets/dioptase-tables/long-reading.svg" alt="Card memory and recall. Largest prompt: about 58,900 tokens at 64K, about 122,200 at 128K. The same table follows as text." width="100%" />
 </p>
 
 <details>
-<summary>Reading, first token and memory as text</summary>
+<summary>Card memory and recall as text</summary>
 
-| Setup † | Read, tok/s | First token, s | Same prompt again, s | Card peak, MiB | Card free, MiB | Facts found |
-| --- | ---: | ---: | ---: | ---: | ---: | :---: |
-| 64K, daily setup | 7,336–7,382 | 🟢&nbsp;**8.0** | 0.07–0.09 | 🟢&nbsp;**20,605** | 🟢&nbsp;**3,955** | 🟢&nbsp;**3 / 3** |
-| 64K, MTP, all experts | 7,309 | 8.1 | 0.04–0.05 | 23,388 | 1,172 | 🟢&nbsp;**3 / 3** |
-| 64K, MTP, all experts, KV on the card ◇ | 🟢&nbsp;**7,408** | 🟢&nbsp;**8.0** | 🟢&nbsp;**0.04** | 23,743 | 817 | 🟢&nbsp;**3 / 3** |
-| 128K, daily setup | 7,019 | 17.7 | 🟢&nbsp;**0.07** | 🟢&nbsp;**20,723** | 🟢&nbsp;**3,837** | 🟢&nbsp;**3 / 3** |
-| 128K, DFlash2, all experts ◇ | 7,068 | 17.6 | 🟢&nbsp;**0.07** | 23,286 | 1,274 | 🟢&nbsp;**3 / 3** |
-| 128K, MTP, all experts | 6,991–7,039 | 17.7–17.9 | 🟢&nbsp;**0.06–0.08** | 23,542 | 1,018 | 🟢&nbsp;**3 / 3** |
-| 128K, MTP, all experts, KV on the card | 🟢&nbsp;**7,063–7,105** | 🟢&nbsp;**17.5–17.6** | 🟢&nbsp;**0.06–0.08** | 23,965 | 595 | 🟢&nbsp;**3 / 3** |
+| Setup † | Card peak, MiB | Card free, MiB | Facts found |
+| --- | ---: | ---: | :---: |
+| 64K, daily setup | 🟢&nbsp;**20,605** | 🟢&nbsp;**3,955** | 🟢&nbsp;**3 / 3** |
+| 64K, MTP, all experts | 23,388 | 1,172 | 🟢&nbsp;**3 / 3** |
+| 64K, MTP, all experts, KV on the card ◇ | 23,743 | 817 | 🟢&nbsp;**3 / 3** |
+| 128K, daily setup | 🟢&nbsp;**20,723** | 🟢&nbsp;**3,837** | 🟢&nbsp;**3 / 3** |
+| 128K, DFlash2, all experts ◇ | 23,286 | 1,274 | 🟢&nbsp;**3 / 3** |
+| 128K, MTP, all experts | 23,542 | 1,018 | 🟢&nbsp;**3 / 3** |
+| 128K, MTP, all experts, KV on the card | 23,965 | 595 | 🟢&nbsp;**3 / 3** |
 
 </details>
 
@@ -262,7 +336,7 @@ The plain `8efa7e9` build with normal desktop apps open. Only `--max-context` ch
 | --- | ---: | ---: |
 | Decode step, 3 readings | 🟢&nbsp;**10.39 / 10.16 / 10.18 ms** | 10.29 / 10.18 / 10.40 ms |
 | Writing (BetterBench) | 262.4 tok/s | 🟢&nbsp;**274.7 tok/s** |
-| 8K prompt read | 6,640 tok/s | 🟢&nbsp;**6,909 tok/s** |
+| 8K prefill | 6,640 tok/s | 🟢&nbsp;**6,909 tok/s** |
 | Engine VRAM | 🟢&nbsp;**19,215 MiB** | 19,362 MiB |
 | Lowest free RAM | 🟢&nbsp;**9.8 GiB** | 8.1 GiB |
 
@@ -302,7 +376,7 @@ The plain `8efa7e9` build with normal desktop apps open. Only `--max-context` ch
 <details>
 <summary>How the daily setup was chosen as text</summary>
 
-| Setup | Writing, tok/s | Step, ms | Tokens per step | 8K read, tok/s | Long job, s | Short job, s |
+| Setup | Writing, tok/s | Step, ms | Tokens per step | 8K prefill, tok/s | Long job, s | Short job, s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Fast, DFlash2, cap 8,700** | 🟢&nbsp;**275.9 ± 6.3** | 10.99 | 2.75 | 6,654 | 🟢&nbsp;**8.7** | 🟢&nbsp;**7.1** |
 | Fast, DFlash2, no cap | 254.6 ± 7.0 | 12.11 | 2.75 | 2,445 | 11.9 | 7.9 |
@@ -412,8 +486,8 @@ One decode step with DFlash2, measured with the engine's timers on (12.8 ms with
 
 | Step | State | Result |
 | --- | :---: | --- |
-| Baseline on this PC with Strata 0.1.85 | ✅ | 145.8 tok/s, 8K read 526 tok/s |
-| Tune the daily setup (DFlash2, window 6, 8,700 experts) | ✅ | 272 to 276 tok/s, 8K read 6,654 tok/s |
+| Baseline on this PC with Strata 0.1.85 | ✅ | 145.8 tok/s, 8K prefill 526 tok/s |
+| Tune the daily setup (DFlash2, window 6, 8,700 experts) | ✅ | 272 to 276 tok/s, 8K prefill 6,654 tok/s |
 | All experts in VRAM | ✅ | 6% shorter steps, needs a clean desktop |
 | MTP against DFlash2 | ✅ | MTP is faster per step: 9.54 against 10.38 ms |
 | 64K and 128K context | ✅ | 221 to 257 tok/s after a prompt of about 122K tokens |
