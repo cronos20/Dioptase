@@ -23,8 +23,10 @@ Three things worth sharing:
 - GPU: RX 7900 XTX 24 GB (gfx1100), Adrenalin 26.10.1
 - CPU: Ryzen 9 7950X · RAM: 64 GB · model and packs on NVMe
 - OS: Windows (build not recorded)
-- Engine: this repository, branch `windows-7900xtx`, commit `8efa7e9`, source-built (engine 0.1.77) with the ROCm wheels
-  the build script pins (`10.2.0a20260930`)
+- Engine: this repository, branch `windows-7900xtx`, commit `8efa7e9`, source-built (engine 0.1.77) with
+  `build-windows-template.bat`. Only `REPO` was changed in it. ROCm `10.2.0a20260930` came from the script's own
+  install, Visual Studio 2026 Build Tools were picked with `STRATA_VS`, and `CMAKE_BUILD_PARALLEL_LEVEL=6` limited the
+  compile jobs
 - Model: Qwen4-35B-A3B SC117 abliterated, UD-IQ4_XS, expert profile 40x256, served as
   `qwen4-35b-a3b-custom-sc117-abliterated-ud-iq4-xs`
 - Reference model: stock Unsloth Qwen4-35B-A3B UD-IQ4_XS, same pack layout
