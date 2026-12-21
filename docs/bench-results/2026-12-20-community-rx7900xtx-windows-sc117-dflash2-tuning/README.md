@@ -5,6 +5,8 @@ Qwen4-35B-A3B **UD-IQ4_XS** (the SC117 abliterated community fine-tune, with the
 source-built at commit `8efa7e9` (engine 0.1.77). Measured 2026-12-20 as a tuning sweep for a daily-driver server with
 a 32K context and `reasoning_effort` high.
 
+A [December 21 follow-up](../2026-12-21-community-rx7900xtx-windows-sc117-all-experts-mtp-128k/) adds all experts in VRAM, MTP against DFlash2 and 64K / 128K context.
+
 Three things worth sharing:
 
 1. **Tuned result**: **275.9 ± 6.3 tok/s** over 3 server starts, **282.6 tok/s** on the final BetterBench run, 8K prompt
