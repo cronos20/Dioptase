@@ -1,4 +1,162 @@
 <p align="center">
+  <img src="docs/assets/dioptase-hero.svg" alt="Dioptase — Carnelian on Windows, tuned and measured on one AMD RX 7900 XTX" width="100%" />
+</p>
+
+<p align="center">
+  <a href="#windows-benchmarks">Benchmarks</a> ·
+  <a href="#long-context-64k-and-128k">128K Context</a> ·
+  <a href="#progress">Progress</a> ·
+  <a href="#run-it-on-windows">Run It</a> ·
+  <a href="https://github.com/cronos20/Dioptase/blob/windows-7900xtx/WINDOWS_GUIDE.md">Windows Guide</a> ·
+  <a href="#carnelian">Carnelian README</a>
+</p>
+
+> **Dioptase** is a fork of [Carnelian](https://github.com/android-imdad/Carnelian), which is itself a fork of [Strata](https://github.com/Niko1221/Strata). It records how far one **AMD Radeon RX 7900 XTX** (`gfx1100`, 24 GB) on **Windows 11** can be pushed with **Qwen4-35B-A3B**: every number below was measured on one PC, with its settings and limits next to it. The engine work is Carnelian's and Strata's. This page adds the Windows tuning and the measurements.
+
+<details>
+<summary><b>What's New</b> — 21 December 2026: all experts in VRAM, MTP against DFlash2, 128K context</summary>
+
+- **21 Dec 2026, all experts in VRAM and 128K context:**
+  - All 10,240 experts plus a drafter fit on 24 GB on a clean desktop. Decode steps get **6% shorter** with DFlash2 and **14% shorter** with MTP.
+  - The daily server moved from 32K to **128K context** at the same speed.
+  - A 30-minute run at 128K finished **598 of 598** requests. ([Details](https://github.com/cronos20/Dioptase/blob/de11d4a92027f47bb770b26847064d2f2c0dbd89/docs/bench-results/2026-12-21-community-rx7900xtx-windows-sc117-all-experts-mtp-128k/README.md))
+- **20 Dec 2026, tuning sweep:**
+  - DFlash2 window 6 with Fast Mode and a cap of 8,700 experts: **275.9 ± 6.3 tok/s** against 145.8 with Strata 0.1.85 on the same PC.
+  - Keeping `STRATA_EXPERT_SLOTS_MAX=8700` in Fast Mode made the 8K prompt read **2.7× faster** (6,654 instead of 2,445 tok/s). ([Details](https://github.com/cronos20/Dioptase/blob/de11d4a92027f47bb770b26847064d2f2c0dbd89/docs/bench-results/2026-12-20-community-rx7900xtx-windows-sc117-dflash2-tuning/README.md))
+
+</details>
+
+---
+
+## Windows Benchmarks
+
+<p align="center">
+  <img src="docs/assets/dioptase-windows-benchmarks.svg" alt="Dioptase benchmark dashboard: writing speed, step time, speed by prompt size and video memory on one RX 7900 XTX" width="100%" />
+</p>
+
+*RX 7900 XTX 24 GB (power limit +12%, memory 2,598 MHz, not stock) · Ryzen 9 7950X · 64 GB DDR5-6000 · Windows 11 · Adrenalin 26.10.1 · Qwen4-35B-A3B SC117 (abliterated community fine-tune) `UD-IQ4_XS` · BetterBench 26.12.1.1, thinking high, Fast Mode, desktop apps closed.*
+
+### 32K context
+
+| Setup | Experts in VRAM | Decode step | Writing (BetterBench) | Against Strata | 8K prompt read | Engine VRAM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strata 0.1.85, MTP *(20 Dec)* | — | — | 145.8 tok/s | — | 526 tok/s | — |
+| Windows branch, template settings *(20 Dec)* | 9,000 | — | 210.9 tok/s | +45% | 4,465 tok/s | — |
+| **Daily setup:** DFlash2, window 6 † | 8,700 | 11.03 ms | 272 tok/s | +87% | **6,654 tok/s** *(20 Dec)* | **19,211 MiB** |
+| MTP, window 5 † | 8,700 | 9.98 ms | 272 tok/s | +87% | — | 19,509 MiB |
+| DFlash2, window 6 † | **10,240 (all)** | 10.38 ms | 297 tok/s | +104% | — | 21,719 MiB |
+| **MTP, window 5** † | **10,240 (all)** | **9.54 ms** | **303 tok/s** | **+108%** | — | 22,017 MiB |
+
+*† Average of 3 fresh server starts, on a lab build: the `windows-7900xtx` code at `8efa7e9` plus optional kernel variants that were switched off. All experts in VRAM is not yet measured on the plain build. Between identical starts the step time moves by about 2% and the BetterBench median by up to 9%, so compare step time first. A dash means not measured in that round.*
+
+### Long context, 64K and 128K
+
+Writing speed by prompt size, tok/s. A range is the lower and the higher of 2 starts.
+
+| Setup † | ~66 tokens | ~3.9K | ~31.5K | ~58.9K | ~122.2K |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 64K, daily setup | 205–213 | 244–256 | 248–251 | 233 | — |
+| **64K, MTP, all experts** | **235–238** | **281–296** | **286–287** | **242–249** | — |
+| 128K, daily setup | 208–211 | 245–251 | 230–260 | 245–252 | 221–223 |
+| **128K, MTP, all experts** | 234–238 | 300–308 | **281–299** | 253–259 | 242–244 |
+| 128K, MTP, all experts, KV on the card | **236–240** | **313–315** | 274–289 | **256–283** | **252–257** |
+
+Reading, first token and memory with the largest prompt (about 58,900 tokens at 64K, about 122,200 at 128K).
+
+| Setup † | Prompt read | First token, cold | First token, repeated | Card used at the peak | Card free | Hidden facts found |
+| --- | ---: | ---: | ---: | ---: | ---: | :---: |
+| 64K, daily setup | 7,336–7,382 tok/s | 8.0 s | 0.07–0.09 s | 20,605 MiB | 3,955 MiB | **3 / 3** |
+| 64K, MTP, all experts | 7,309 tok/s | 8.1 s | **0.04–0.05 s** | 23,388 MiB | 1,172 MiB | **3 / 3** |
+| 128K, daily setup | 7,019 tok/s | 17.7 s | 0.07 s | **20,723 MiB** | **3,837 MiB** | **3 / 3** |
+| 128K, MTP, all experts | 6,991–7,039 tok/s | 17.7–17.9 s | 0.06–0.08 s | 23,542 MiB | 1,018 MiB | **3 / 3** |
+| 128K, MTP, all experts, KV on the card | **7,063–7,105 tok/s** | **17.5–17.6 s** | 0.06–0.08 s | 23,965 MiB | 595 MiB | **3 / 3** |
+
+### The daily server, 32K against 128K
+
+The plain `8efa7e9` build with normal desktop apps open. Only `--max-context` changed. One start each.
+
+| Reading | 32K | 128K |
+| --- | ---: | ---: |
+| Decode step, 3 readings | 10.39 / 10.16 / 10.18 ms | 10.29 / 10.18 / 10.40 ms |
+| Writing (BetterBench) | 262.4 tok/s | **274.7 tok/s** |
+| 8K prompt read | 6,640 tok/s | **6,909 tok/s** |
+| Engine VRAM | **19,215 MiB** | 19,362 MiB |
+| Lowest free RAM | **9.8 GiB** | 8.1 GiB |
+
+*These steps come from a short fixed prompt, so do not compare them with the 32K table. The differences in writing and reading are within what one start can move. On this server a 121,163-token prompt was read at 7,156 tok/s and answered at 183 tok/s.*
+
+<details>
+<summary><b>Drafters, card overflow and the 30-minute run</b></summary>
+
+**What a drafter adds** (32K, all experts, 1 start each)
+
+| Setup † | Short prompt | ~3.9K | ~28.6K | Gain |
+| --- | ---: | ---: | ---: | ---: |
+| No draft model | 160 tok/s | 181 tok/s | 177 tok/s | — |
+| DFlash2 Q8 | 217 tok/s | 265 tok/s | 273 tok/s | +36 / +46 / +54% |
+| **MTP** | **239 tok/s** | **298 tok/s** | **292 tok/s** | **+49 / +65 / +65%** |
+
+**What happens when the experts do not fit** (20 Dec, 32K, DFlash2)
+
+| Run | Over the card's 24,560 MiB | Decode step | Control | Slower by |
+| --- | ---: | ---: | ---: | ---: |
+| 9,599 of 10,240 experts loaded | about 1,140 MiB | 17.73 ms | 11.78 ms | **51%** |
+| All 10,240 loaded | about 1,200 MiB | 16.44 ms | 11.76 / 11.81 ms | **about 40%** |
+
+**30 minutes at 128K** (MTP, all experts, 1 start)
+
+| Item | Result |
+| --- | ---: |
+| Requests completed / failed | **598 / 0** |
+| Tokens written | 507,035 |
+| Tool-call cases correct | 298 of 300 |
+| Coding jobs with tests passed | 79 of 100 |
+| Card peak | 23,520 of 24,560 MiB |
+| Temperature peaks, GPU / hotspot / memory | 51 / 76 / 78 °C |
+
+</details>
+
+**Output checks:** the check flagged 0 of 22 answers in both runs of DFlash2 with all experts, and 2 of 22 in each run of MTP with all experts and of the 64K and 128K setups, the daily one included. The flagged answers were read: a story without the one word the check looks for, and correct maths cut off by the token limit. Tool calls passed 6 of 6 in every 64K and 128K run.
+
+---
+
+## Progress
+
+| Step | State | Result |
+| --- | :---: | --- |
+| Baseline on this PC with Strata 0.1.85 | ✅ | 145.8 tok/s, 8K read 526 tok/s |
+| Tune the daily setup (DFlash2, window 6, 8,700 experts) | ✅ | 272 to 276 tok/s, 8K read 6,654 tok/s |
+| All experts in VRAM | ✅ | 6% shorter steps, needs a clean desktop |
+| MTP against DFlash2 | ✅ | MTP is faster per step: 9.54 against 10.38 ms |
+| 64K and 128K context | ✅ | 221 to 257 tok/s after a prompt of about 122K tokens |
+| Daily server on 128K | ✅ | Same speed as at 32K |
+| Tried without a gain | ✅ | Merged expert launches, DFlash2 windows 5 and 8, MTP window 4, MTP min-p 0.3 and 0.7 |
+| 32K, 256K and 512K on the daily setup | ⏳ | Next |
+| All experts on the plain build with desktop apps open | ⏳ | Not measured |
+
+---
+
+## Run It on Windows
+
+| Step | Where |
+| --- | --- |
+| 1. Use the Windows code | Branch [`windows-7900xtx`](https://github.com/cronos20/Dioptase/tree/windows-7900xtx). The branch you are reading follows Carnelian's Linux line |
+| 2. Build and set up | [`WINDOWS_GUIDE.md`](https://github.com/cronos20/Dioptase/blob/windows-7900xtx/WINDOWS_GUIDE.md) |
+| 3. Apply the daily setup | [`config.json`](https://github.com/cronos20/Dioptase/blob/de11d4a92027f47bb770b26847064d2f2c0dbd89/docs/bench-results/2026-12-20-community-rx7900xtx-windows-sc117-dflash2-tuning/config.json), with `--max-context 131072` for 128K |
+| 4. Try the faster arms | [Configuration table](https://github.com/cronos20/Dioptase/blob/de11d4a92027f47bb770b26847064d2f2c0dbd89/docs/bench-results/2026-12-21-community-rx7900xtx-windows-sc117-all-experts-mtp-128k/README.md#configuration) on the results page |
+
+> [!TIP]
+> Keep `STRATA_EXPERT_SLOTS_MAX=8700` on a desktop that is in use. Remove it only when the startup log shows all 10,240 experts loaded and the whole card stays below 24,560 MiB.
+
+**Limits:** one PC, one model file and an overclocked card. The 64K and 128K rows rest on 1 or 2 starts. Settings and per-start numbers are on the [results pages](https://github.com/cronos20/Dioptase/pull/1).
+
+---
+
+## Carnelian
+
+The rest of this page is Carnelian's own README, unchanged. Its numbers are from Carnelian's Linux test machine.
+
+<p align="center">
   <img src="docs/assets/carnelian-hero-v0.2.32.svg" alt="Carnelian — AMD RX 7900 XTX (gfx1100) fork of Strata synced to v0.2.33" width="100%" />
 </p>
 

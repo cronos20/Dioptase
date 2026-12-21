@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 284" width="1120" height="284" role="img" aria-label="Dioptase, Windows results for one RX 7900 XTX on top of Carnelian and Strata">
+<defs>
+  <style>
+    .f { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-ligatures: none; }
+  </style>
+  <clipPath id="rc"><rect width="1120" height="284" rx="16"/></clipPath>
+  <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#111622"/></linearGradient>
+  <linearGradient id="line" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0b6634"/><stop offset="55%" stop-color="#22b060"/><stop offset="100%" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="df2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+  <linearGradient id="mtp" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+  <radialGradient id="gl" cx="14%" cy="15%" r="55%"><stop offset="0%" stop-color="#22b060" stop-opacity="0.18"/><stop offset="100%" stop-color="#22b060" stop-opacity="0"/></radialGradient>
+</defs>
+<g clip-path="url(#rc)"><rect width="1120" height="284" fill="url(#bg)"/><rect width="1120" height="284" fill="url(#gl)"/><rect width="1120" height="4" fill="url(#line)"/></g>
+<rect x="0.6" y="0.6" width="1118.8" height="282.8" rx="15.5" fill="none" stroke="#2a3241" stroke-width="1.2"/>
+<g transform="translate(34,34)"><rect x="0" y="0" width="62" height="62" rx="14" fill="#0f1f18" stroke="#22b060" stroke-width="1" stroke-opacity="0.6"/>
+<g transform="translate(0.5,1) scale(0.238)">
+<polygon points="128,28 104,82 64,70" fill="#7CF5A8"/>
+<polygon points="128,28 104,82 152,82" fill="#B8FFD0"/>
+<polygon points="128,28 152,82 192,70" fill="#4EDC86"/>
+<polygon points="64,70 104,82 104,160 64,172" fill="#22B060"/>
+<polygon points="104,82 152,82 152,160 104,160" fill="#3FD07A"/>
+<polygon points="192,70 152,82 152,160 192,172" fill="#0E7A3E"/>
+<polygon points="64,172 104,160 128,226" fill="#0B6634"/>
+<polygon points="104,160 152,160 128,226" fill="#138A47"/>
+<polygon points="152,160 192,172 128,226" fill="#064A26"/>
+</g></g>
+<text x="114" y="64" class="f" font-size="34" font-weight="800" fill="#f0f6fc">Dioptase</text>
+<text x="114" y="88" class="f" font-size="14.5" fill="#c9d1d9">Carnelian on Windows, tuned and measured on one AMD RX 7900 XTX (<tspan class="m" font-size="13" fill="#7cf5a8">gfx1100</tspan>, 24 GB)</text>
+<rect x="708" y="42" width="118" height="26" rx="13.0" fill="#0d2820" stroke="#059669" stroke-width="1" />
+<text x="767.0" y="58.6" class="m" font-size="10.4" font-weight="600" text-anchor="middle" fill="#6ee7b7">WINDOWS 11</text>
+<rect x="836" y="42" width="118" height="26" rx="13.0" fill="#0b2232" stroke="#0284c7" stroke-width="1" />
+<text x="895.0" y="58.6" class="m" font-size="10.4" font-weight="600" text-anchor="middle" fill="#7dd3fc">128K CONTEXT</text>
+<rect x="964" y="42" width="122" height="26" rx="13.0" fill="#1d1431" stroke="#7c3aed" stroke-width="1" />
+<text x="1025.0" y="58.6" class="m" font-size="10.4" font-weight="600" text-anchor="middle" fill="#c4b5fd">21 DEC 2026</text>
+<text x="1086" y="89" class="m" font-size="10.8" text-anchor="end" fill="#8b949e">Qwen4-35B-A3B · UD-IQ4_XS · Ryzen 9 7950X · 64 GB</text>
+<line x1="34" y1="118" x2="1086" y2="118" stroke="#2a3241" stroke-width="1"/>
+<clipPath id="k0"><rect x="34" y="138" width="250" height="114" rx="12"/></clipPath><g clip-path="url(#k0)"><rect x="34" y="138" width="250" height="114" fill="#141922" />
+<rect x="34" y="138" width="250" height="3" fill="#38bdf8" />
+</g>
+<rect x="34" y="138" width="250" height="114" rx="12" fill="none" stroke="#2a3241" stroke-width="1" />
+<text x="50" y="168" class="f" font-size="11.6" font-weight="600" fill="#8b949e">Writing · 32K context</text>
+<rect x="212" y="155.5" width="60" height="17" rx="8.5" fill="#0b2232" stroke="#0284c7" stroke-width="1" />
+<text x="242.0" y="166.8" class="m" font-size="8" font-weight="600" text-anchor="middle" fill="#7dd3fc">3 starts</text>
+<text x="50" y="207" class="m" font-size="32" font-weight="800" fill="#f0f6fc">303<tspan dx="6" font-size="13.5" font-weight="600" fill="#38bdf8">tok/s</tspan></text>
+<rect x="48" y="220" width="222" height="21" rx="6" fill="#0b2232" stroke="#0284c7" stroke-width="1" stroke-opacity="0.45"/>
+<text x="159" y="234.2" class="m" font-size="9.7" text-anchor="middle" fill="#38bdf8">2.1x Strata 0.1.85 (145.8)</text>
+<clipPath id="k1"><rect x="301.3" y="138" width="250" height="114" rx="12"/></clipPath><g clip-path="url(#k1)"><rect x="301.3" y="138" width="250" height="114" fill="#141922" />
+<rect x="301.3" y="138" width="250" height="3" fill="#34d399" />
+</g>
+<rect x="301.3" y="138" width="250" height="114" rx="12" fill="none" stroke="#2a3241" stroke-width="1" />
+<text x="317.3" y="168" class="f" font-size="11.6" font-weight="600" fill="#8b949e">Writing · 122K prompt</text>
+<rect x="479.3" y="155.5" width="60" height="17" rx="8.5" fill="#0a251e" stroke="#059669" stroke-width="1" />
+<text x="509.3" y="166.8" class="m" font-size="8" font-weight="600" text-anchor="middle" fill="#6ee7b7">2 starts</text>
+<text x="317.3" y="207" class="m" font-size="32" font-weight="800" fill="#f0f6fc">242-244<tspan dx="6" font-size="13.5" font-weight="600" fill="#34d399">tok/s</tspan></text>
+<rect x="315.3" y="220" width="222" height="21" rx="6" fill="#0a251e" stroke="#059669" stroke-width="1" stroke-opacity="0.45"/>
+<text x="426.3" y="234.2" class="m" font-size="9.7" text-anchor="middle" fill="#34d399">daily setup: 221-223</text>
+<clipPath id="k2"><rect x="568.7" y="138" width="250" height="114" rx="12"/></clipPath><g clip-path="url(#k2)"><rect x="568.7" y="138" width="250" height="114" fill="#141922" />
+<rect x="568.7" y="138" width="250" height="3" fill="#fb923c" />
+</g>
+<rect x="568.7" y="138" width="250" height="114" rx="12" fill="none" stroke="#2a3241" stroke-width="1" />
+<text x="584.7" y="168" class="f" font-size="11.6" font-weight="600" fill="#8b949e">Reading · 8K prompt</text>
+<rect x="746.7" y="155.5" width="60" height="17" rx="8.5" fill="#2a190d" stroke="#ea580c" stroke-width="1" />
+<text x="776.7" y="166.8" class="m" font-size="8" font-weight="600" text-anchor="middle" fill="#fdba74">Dec 20</text>
+<text x="584.7" y="207" class="m" font-size="32" font-weight="800" fill="#f0f6fc">6,654<tspan dx="6" font-size="13.5" font-weight="600" fill="#fb923c">tok/s</tspan></text>
+<rect x="582.7" y="220" width="222" height="21" rx="6" fill="#2a190d" stroke="#ea580c" stroke-width="1" stroke-opacity="0.45"/>
+<text x="693.7" y="234.2" class="m" font-size="9.7" text-anchor="middle" fill="#fb923c">12.7x Strata 0.1.85 (526)</text>
+<clipPath id="k3"><rect x="836" y="138" width="250" height="114" rx="12"/></clipPath><g clip-path="url(#k3)"><rect x="836" y="138" width="250" height="114" fill="#141922" />
+<rect x="836" y="138" width="250" height="3" fill="#a78bfa" />
+</g>
+<rect x="836" y="138" width="250" height="114" rx="12" fill="none" stroke="#2a3241" stroke-width="1" />
+<text x="852" y="168" class="f" font-size="11.6" font-weight="600" fill="#8b949e">30 minutes · 128K context</text>
+<rect x="1014" y="155.5" width="60" height="17" rx="8.5" fill="#1d1431" stroke="#7c3aed" stroke-width="1" />
+<text x="1044.0" y="166.8" class="m" font-size="8" font-weight="600" text-anchor="middle" fill="#c4b5fd">1 start</text>
+<text x="852" y="207" class="m" font-size="28" font-weight="800" fill="#f0f6fc">598 / 598<tspan dx="6" font-size="13.5" font-weight="600" fill="#a78bfa">ok</tspan></text>
+<rect x="850" y="220" width="222" height="21" rx="6" fill="#1d1431" stroke="#7c3aed" stroke-width="1" stroke-opacity="0.45"/>
+<text x="961" y="234.2" class="m" font-size="9.7" text-anchor="middle" fill="#a78bfa">507,035 tokens, 0 failed</text>
+<text x="560" y="271" class="m" font-size="9.6" text-anchor="middle" fill="#8b949e">303 and 242-244: MTP, all experts in VRAM, lab build · 6,654: daily setup, plain build · 598: MTP, all experts, lab build</text>
+</svg>

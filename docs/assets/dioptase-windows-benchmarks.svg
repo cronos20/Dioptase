@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" role="img" aria-label="Dioptase benchmark dashboard for one RX 7900 XTX on Windows">
+<defs>
+  <style>
+    .f { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-ligatures: none; }
+  </style>
+  <clipPath id="rc"><rect width="1120" height="720" rx="16"/></clipPath>
+  <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#111622"/></linearGradient>
+  <linearGradient id="line" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0b6634"/><stop offset="55%" stop-color="#22b060"/><stop offset="100%" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="df2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+  <linearGradient id="mtp" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+  <radialGradient id="gl" cx="14%" cy="15%" r="55%"><stop offset="0%" stop-color="#22b060" stop-opacity="0.18"/><stop offset="100%" stop-color="#22b060" stop-opacity="0"/></radialGradient>
+</defs>
+<g clip-path="url(#rc)"><rect width="1120" height="720" fill="url(#bg)"/><rect width="1120" height="720" fill="url(#gl)"/><rect width="1120" height="3.5" fill="url(#line)"/></g>
+<rect x="0.6" y="0.6" width="1118.8" height="718.8" rx="15.5" fill="none" stroke="#2a3241" stroke-width="1.2"/>
+<text x="28" y="37" class="f" font-size="18.5" font-weight="800" fill="#f0f6fc">RX 7900 XTX on Windows · December 2026 dashboard</text>
+<text x="28" y="55" class="f" font-size="11.6" fill="#8b949e">Qwen4-35B-A3B SC117 UD-IQ4_XS · BetterBench 26.12.1.1 · thinking high · Fast Mode</text>
+<rect x="830" y="29" width="11" height="11" rx="3" fill="#64748b" />
+<text x="846" y="38.5" class="f" font-size="10.8" fill="#c9d1d9">Reference</text>
+<rect x="912" y="29" width="11" height="11" rx="3" fill="#34d399" />
+<text x="928" y="38.5" class="f" font-size="10.8" fill="#c9d1d9">DFlash2</text>
+<rect x="986" y="29" width="11" height="11" rx="3" fill="#38bdf8" />
+<text x="1002" y="38.5" class="f" font-size="10.8" fill="#c9d1d9">MTP</text>
+<rect x="1040" y="29" width="11" height="11" rx="3" fill="#1c222e" stroke="#475569" stroke-width="1" />
+<text x="1056" y="38.5" class="f" font-size="10.8" fill="#c9d1d9">Free</text>
+<rect x="28" y="74" width="524" height="290" rx="12" fill="#141922" stroke="#2a3241" stroke-width="1" />
+<text x="46" y="100" class="f" font-size="13.8" font-weight="700" fill="#f0f6fc">Writing speed at 32K context (tok/s)</text>
+<text x="46" y="117" class="f" font-size="10.7" fill="#8b949e">BetterBench median · higher is better · change against Strata</text>
+<line x1="46" y1="127" x2="534" y2="127" stroke="#1f2633" stroke-width="1"/>
+<text x="46" y="158.0" class="f" font-size="11" fill="#c9d1d9">Strata 0.1.85, Dec 20</text>
+<rect x="196" y="144" width="230" height="20" rx="4" fill="#1c222e" />
+<rect x="196" y="144" width="104.8" height="20" rx="4" fill="#64748b" />
+<text x="434" y="158.0" class="m" font-size="11" font-weight="700" fill="#f0f6fc">145.8</text>
+<text x="46" y="192.0" class="f" font-size="11" fill="#c9d1d9">Template settings, Dec 20</text>
+<rect x="196" y="178" width="230" height="20" rx="4" fill="#1c222e" />
+<rect x="196" y="178" width="151.6" height="20" rx="4" fill="#64748b" />
+<text x="434" y="192.0" class="m" font-size="11" font-weight="700" fill="#f0f6fc">210.9</text>
+<text x="534" y="192.0" class="m" font-size="9.8" font-weight="600" text-anchor="end" fill="#8b949e">+45%</text>
+<text x="46" y="226.0" class="f" font-size="11" fill="#c9d1d9">Daily setup (DFlash2)</text>
+<rect x="196" y="212" width="230" height="20" rx="4" fill="#1c222e" />
+<rect x="196" y="212" width="195.5" height="20" rx="4" fill="url(#df2)" />
+<text x="434" y="226.0" class="m" font-size="11" font-weight="700" fill="#f0f6fc">272</text>
+<text x="534" y="226.0" class="m" font-size="9.8" font-weight="600" text-anchor="end" fill="#34d399">+87%</text>
+<text x="46" y="260.0" class="f" font-size="11" fill="#c9d1d9">DFlash2, all experts</text>
+<rect x="196" y="246" width="230" height="20" rx="4" fill="#1c222e" />
+<rect x="196" y="246" width="213.5" height="20" rx="4" fill="url(#df2)" />
+<text x="434" y="260.0" class="m" font-size="11" font-weight="700" fill="#f0f6fc">297</text>
+<text x="534" y="260.0" class="m" font-size="9.8" font-weight="600" text-anchor="end" fill="#34d399">+104%</text>
+<text x="46" y="294.0" class="f" font-size="11" fill="#c9d1d9">MTP, all experts</text>
+<rect x="196" y="280" width="230" height="20" rx="4" fill="#1c222e" />
+<rect x="196" y="280" width="217.8" height="20" rx="4" fill="url(#mtp)" />
+<text x="434" y="294.0" class="m" font-size="11" font-weight="700" fill="#f0f6fc">303</text>
+<text x="534" y="294.0" class="m" font-size="9.8" font-weight="600" text-anchor="end" fill="#38bdf8">+108%</text>
+<text x="46" y="340" class="f" font-size="10" fill="#8b949e">Last three rows: 3 fresh starts each, lab build. Daily setup = 8,700 experts in VRAM.</text>
+<rect x="568" y="74" width="524" height="290" rx="12" fill="#141922" stroke="#2a3241" stroke-width="1" />
+<text x="586" y="100" class="f" font-size="13.8" font-weight="700" fill="#f0f6fc">Time per decode step at 32K (ms)</text>
+<text x="586" y="117" class="f" font-size="10.7" fill="#8b949e">Average of 3 fresh starts · lower is better · bars start at 0</text>
+<line x1="586" y1="127" x2="1074" y2="127" stroke="#1f2633" stroke-width="1"/>
+<text x="586" y="158.0" class="f" font-size="11" fill="#c9d1d9">Daily setup (DFlash2)</text>
+<rect x="736" y="144" width="230" height="20" rx="4" fill="#1c222e" />
+<rect x="736" y="144" width="211.4" height="20" rx="4" fill="url(#df2)" />
+<text x="974" y="158.0" class="m" font-size="11" font-weight="700" fill="#f0f6fc">11.03</text>
+<text x="586" y="192.0" class="f" font-size="11" fill="#c9d1d9">DFlash2, all experts</text>
+<rect x="736" y="178" width="230" height="20" rx="4" fill="#1c222e" />
+<rect x="736" y="178" width="199.0" height="20" rx="4" fill="url(#df2)" />
+<text x="974" y="192.0" class="m" font-size="11" font-weight="700" fill="#f0f6fc">10.38</text>
+<text x="1074" y="192.0" class="m" font-size="9.8" font-weight="600" text-anchor="end" fill="#34d399">-6%</text>
+<text x="586" y="226.0" class="f" font-size="11" fill="#c9d1d9">MTP, 8,700 experts</text>
+<rect x="736" y="212" width="230" height="20" rx="4" fill="#1c222e" />
+<rect x="736" y="212" width="191.3" height="20" rx="4" fill="url(#mtp)" />
+<text x="974" y="226.0" class="m" font-size="11" font-weight="700" fill="#f0f6fc">9.98</text>
+<text x="1074" y="226.0" class="m" font-size="9.8" font-weight="600" text-anchor="end" fill="#38bdf8">-10%</text>
+<text x="586" y="260.0" class="f" font-size="11" fill="#c9d1d9">MTP, all experts</text>
+<rect x="736" y="246" width="230" height="20" rx="4" fill="#1c222e" />
+<rect x="736" y="246" width="182.8" height="20" rx="4" fill="url(#mtp)" />
+<text x="974" y="260.0" class="m" font-size="11" font-weight="700" fill="#f0f6fc">9.54</text>
+<text x="1074" y="260.0" class="m" font-size="9.8" font-weight="600" text-anchor="end" fill="#38bdf8">-14%</text>
+<text x="586" y="300" class="f" font-size="10.7" font-weight="600" fill="#fdba74">If the experts do not fit on the card, a step takes 40% to 52% longer.</text>
+<text x="586" y="318" class="f" font-size="10" fill="#8b949e">Measured Dec 20 with about 1,140 to 1,200 MiB too much on the card.</text>
+<text x="586" y="340" class="f" font-size="10" fill="#8b949e">Step time moves about 2% between starts, the BetterBench median up to 9%.</text>
+<rect x="28" y="382" width="524" height="298" rx="12" fill="#141922" stroke="#2a3241" stroke-width="1" />
+<text x="46" y="408" class="f" font-size="13.8" font-weight="700" fill="#f0f6fc">Writing speed by prompt size at 128K context (tok/s)</text>
+<text x="46" y="425" class="f" font-size="10.7" fill="#8b949e">2 starts each · bar = middle of the two, label = both</text>
+<line x1="46" y1="435" x2="534" y2="435" stroke="#1f2633" stroke-width="1"/>
+<text x="46" y="468" class="f" font-size="11" fill="#c9d1d9">~66 tokens</text>
+<rect x="136" y="446" width="300" height="14" rx="4" fill="#1c222e" />
+<rect x="136" y="446" width="196.4" height="14" rx="4" fill="url(#df2)" />
+<text x="444" y="457" class="m" font-size="10.6" font-weight="700" fill="#f0f6fc">208-211</text>
+<rect x="136" y="463" width="300" height="14" rx="4" fill="#1c222e" />
+<rect x="136" y="463" width="221.2" height="14" rx="4" fill="url(#mtp)" />
+<text x="444" y="474" class="m" font-size="10.6" font-weight="700" fill="#f0f6fc">234-238</text>
+<text x="46" y="509" class="f" font-size="11" fill="#c9d1d9">~3.9K</text>
+<rect x="136" y="487" width="300" height="14" rx="4" fill="#1c222e" />
+<rect x="136" y="487" width="232.5" height="14" rx="4" fill="url(#df2)" />
+<text x="444" y="498" class="m" font-size="10.6" font-weight="700" fill="#f0f6fc">245-251</text>
+<rect x="136" y="504" width="300" height="14" rx="4" fill="#1c222e" />
+<rect x="136" y="504" width="285.0" height="14" rx="4" fill="url(#mtp)" />
+<text x="444" y="515" class="m" font-size="10.6" font-weight="700" fill="#f0f6fc">300-308</text>
+<text x="46" y="550" class="f" font-size="11" fill="#c9d1d9">~31.5K</text>
+<rect x="136" y="528" width="300" height="14" rx="4" fill="#1c222e" />
+<rect x="136" y="528" width="229.7" height="14" rx="4" fill="url(#df2)" />
+<text x="444" y="539" class="m" font-size="10.6" font-weight="700" fill="#f0f6fc">230-260</text>
+<rect x="136" y="545" width="300" height="14" rx="4" fill="#1c222e" />
+<rect x="136" y="545" width="271.9" height="14" rx="4" fill="url(#mtp)" />
+<text x="444" y="556" class="m" font-size="10.6" font-weight="700" fill="#f0f6fc">281-299</text>
+<text x="46" y="591" class="f" font-size="11" fill="#c9d1d9">~58.9K</text>
+<rect x="136" y="569" width="300" height="14" rx="4" fill="#1c222e" />
+<rect x="136" y="569" width="233.0" height="14" rx="4" fill="url(#df2)" />
+<text x="444" y="580" class="m" font-size="10.6" font-weight="700" fill="#f0f6fc">245-252</text>
+<rect x="136" y="586" width="300" height="14" rx="4" fill="#1c222e" />
+<rect x="136" y="586" width="240.0" height="14" rx="4" fill="url(#mtp)" />
+<text x="444" y="597" class="m" font-size="10.6" font-weight="700" fill="#f0f6fc">253-259</text>
+<text x="46" y="632" class="f" font-size="11" fill="#c9d1d9">~122.2K</text>
+<rect x="136" y="610" width="300" height="14" rx="4" fill="#1c222e" />
+<rect x="136" y="610" width="208.1" height="14" rx="4" fill="url(#df2)" />
+<text x="444" y="621" class="m" font-size="10.6" font-weight="700" fill="#f0f6fc">221-223</text>
+<rect x="136" y="627" width="300" height="14" rx="4" fill="#1c222e" />
+<rect x="136" y="627" width="227.8" height="14" rx="4" fill="url(#mtp)" />
+<text x="444" y="638" class="m" font-size="10.6" font-weight="700" fill="#f0f6fc">242-244</text>
+<text x="46" y="666" class="f" font-size="10" fill="#8b949e">Green: daily setup (DFlash2, 8,700 experts). Blue: MTP, all experts. KV rest staged from RAM.</text>
+<rect x="568" y="382" width="524" height="298" rx="12" fill="#141922" stroke="#2a3241" stroke-width="1" />
+<text x="586" y="408" class="f" font-size="13.8" font-weight="700" fill="#f0f6fc">Video memory at the peak (24,560 MiB card)</text>
+<text x="586" y="425" class="f" font-size="10.7" fill="#8b949e">Whole card, desktop apps closed · the desktop itself holds about 1.0 to 1.4 GB</text>
+<line x1="586" y1="435" x2="1074" y2="435" stroke="#1f2633" stroke-width="1"/>
+<text x="586" y="462" class="f" font-size="11" fill="#c9d1d9">64K, daily setup</text>
+<rect x="744" y="448" width="212" height="20" rx="4" fill="#1c222e" stroke="#2a3241" stroke-width="1" />
+<rect x="744" y="448" width="177.9" height="20" rx="4" fill="url(#df2)" />
+<text x="752" y="462" class="m" font-size="10.4" font-weight="700" fill="#06281b">20,605</text>
+<text x="1074" y="462" class="m" font-size="10.6" font-weight="700" text-anchor="end" fill="#f0f6fc">3,955 free</text>
+<text x="586" y="495" class="f" font-size="11" fill="#c9d1d9">64K, MTP, all experts</text>
+<rect x="744" y="481" width="212" height="20" rx="4" fill="#1c222e" stroke="#2a3241" stroke-width="1" />
+<rect x="744" y="481" width="201.9" height="20" rx="4" fill="url(#mtp)" />
+<text x="752" y="495" class="m" font-size="10.4" font-weight="700" fill="#062033">23,388</text>
+<text x="1074" y="495" class="m" font-size="10.6" font-weight="700" text-anchor="end" fill="#f0f6fc">1,172 free</text>
+<text x="586" y="528" class="f" font-size="11" fill="#c9d1d9">128K, daily setup</text>
+<rect x="744" y="514" width="212" height="20" rx="4" fill="#1c222e" stroke="#2a3241" stroke-width="1" />
+<rect x="744" y="514" width="178.9" height="20" rx="4" fill="url(#df2)" />
+<text x="752" y="528" class="m" font-size="10.4" font-weight="700" fill="#06281b">20,723</text>
+<text x="1074" y="528" class="m" font-size="10.6" font-weight="700" text-anchor="end" fill="#f0f6fc">3,837 free</text>
+<text x="586" y="561" class="f" font-size="11" fill="#c9d1d9">128K, DFlash2, all experts</text>
+<rect x="744" y="547" width="212" height="20" rx="4" fill="#1c222e" stroke="#2a3241" stroke-width="1" />
+<rect x="744" y="547" width="201.0" height="20" rx="4" fill="url(#df2)" />
+<text x="752" y="561" class="m" font-size="10.4" font-weight="700" fill="#06281b">23,286</text>
+<text x="1074" y="561" class="m" font-size="10.6" font-weight="700" text-anchor="end" fill="#f0f6fc">1,274 free</text>
+<text x="586" y="594" class="f" font-size="11" fill="#c9d1d9">128K, MTP, all experts</text>
+<rect x="744" y="580" width="212" height="20" rx="4" fill="#1c222e" stroke="#2a3241" stroke-width="1" />
+<rect x="744" y="580" width="203.2" height="20" rx="4" fill="url(#mtp)" />
+<text x="752" y="594" class="m" font-size="10.4" font-weight="700" fill="#062033">23,542</text>
+<text x="1074" y="594" class="m" font-size="10.6" font-weight="700" text-anchor="end" fill="#fdba74">1,018 free</text>
+<text x="586" y="627" class="f" font-size="11" fill="#c9d1d9">128K, MTP, KV on card</text>
+<rect x="744" y="613" width="212" height="20" rx="4" fill="#1c222e" stroke="#2a3241" stroke-width="1" />
+<rect x="744" y="613" width="206.9" height="20" rx="4" fill="url(#mtp)" />
+<text x="752" y="627" class="m" font-size="10.4" font-weight="700" fill="#062033">23,965</text>
+<text x="1074" y="627" class="m" font-size="10.6" font-weight="700" text-anchor="end" fill="#fdba74">595 free</text>
+<text x="586" y="666" class="f" font-size="10" fill="#8b949e">Orange: under 1.1 GB left. Close other programs before using these rows.</text>
+<text x="560" y="704" class="m" font-size="10.4" text-anchor="middle" fill="#8b949e">RX 7900 XTX 24 GB (power +12%, memory 2,598 MHz) · Ryzen 9 7950X · 64 GB DDR5-6000 · Windows 11 · Adrenalin 26.10.1</text>
+</svg>
