@@ -6,6 +6,7 @@
   <a href="#windows-benchmarks">Benchmarks</a> ·
   <a href="#prefill">Prefill</a> ·
   <a href="#long-context-64k-and-128k">128K Context</a> ·
+  <a href="#32k-256k-and-512k-context">512K Context</a> ·
   <a href="#where-a-step-goes">Bottlenecks</a> ·
   <a href="#windows-settings">Settings</a> ·
   <a href="#progress">Progress</a> ·
@@ -17,8 +18,10 @@
 > **Dioptase** is a fork of [Carnelian](https://github.com/android-imdad/Carnelian), which is itself a fork of [Strata](https://github.com/Niko1221/Strata). It records how far one **AMD Radeon RX 7900 XTX** (`gfx1100`, 24 GB) on **Windows 11** can be pushed with **Qwen4-35B-A3B**: every number below was measured on one PC, with its settings and limits next to it. The engine work is Carnelian's and Strata's. This page adds the Windows tuning and the measurements.
 
 <details>
-<summary><b>What's New</b> — 21 December 2026: all experts in VRAM, MTP against DFlash2, 128K context</summary>
+<summary><b>What's New</b> — 21 December 2026: all experts in VRAM, MTP against DFlash2, context up to 512K</summary>
 
+- **21 Dec 2026, 256K and 512K context:**
+  - The daily setup writes at the same speed from 32K to 512K context. A prompt of about 492,000 tokens is read at **5,745 tok/s** and answered at 196 tok/s. ([Tables](#32k-256k-and-512k-context))
 - **21 Dec 2026, all experts in VRAM and 128K context:**
   - All 10,240 experts plus a drafter fit on 24 GB on a clean desktop. Decode steps get **6% shorter** with DFlash2 and **14% shorter** with MTP.
   - The daily server moved from 32K to **128K context** at the same speed.
@@ -298,6 +301,81 @@ Card memory and recall with the largest prompt. The recall test hides three fact
 
 </details>
 
+### 32K, 256K and 512K context
+
+The daily setup on the plain `8efa7e9` build, fresh boot, browsers closed. Only `--max-context` changed. The context size alone hardly changes the speed: steps are about 1% longer at 512K than at 32K. The model found **24 of 24** hidden facts, including all three in a prompt of about 492,000 tokens.
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/context-speed.svg" alt="Speed at 32K, 256K and 512K. BetterBench, daily setup, plain build. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>Speed at 32K, 256K and 512K as text</summary>
+
+| Context | Starts | Step, ms | Tokens per step | Writing, tok/s | First token, ms | Load, s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 32K | 2 | 🟢&nbsp;**10.75–10.83** | 🟢&nbsp;**2.79–2.84** | 🟢&nbsp;**275.7–282.9** | 🟢&nbsp;**160–170** | 🟢&nbsp;**19–21** |
+| 256K | 2 | 10.88–10.95 | 2.77–2.83 | 276.4–280.7 | 162–175 | 21–22 |
+| 512K ◇ | 1 | 10.87 | 2.79 | 277.4 | 180 | 21 |
+
+</details>
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/context-prefill.svg" alt="Prefill at 32K, 256K and 512K. tok/s by prompt size, daily setup, plain build. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>Prefill at 32K, 256K and 512K as text</summary>
+
+| Prefill, tok/s | 32K | 256K | 512K ◇ |
+| --- | ---: | ---: | ---: |
+| ~66 tokens | 🟢&nbsp;**367–388** | 361–367 | 367 |
+| ~2K | 🟢&nbsp;**4,967–5,151** | 4,828–5,000 | 4,774 |
+| ~4K | 🟢&nbsp;**6,356–6,457** | 6,060–6,156 | 6,155 |
+| ~8K | 🟢&nbsp;**6,829–6,883** | 6,716–6,881 | 6,716 |
+| ~16K | 🟢&nbsp;**7,207–7,225** | 7,177–7,203 | 7,144 |
+| ~30K | 🟢&nbsp;**7,560** | 7,436–7,454 | 7,436 |
+| ~122K | — | 7,103–7,111 | — |
+| ~245K | — | 🟢&nbsp;**6,591–6,598** | 6,586 |
+| ~492K | — | — | 5,745 |
+
+</details>
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/context-prompts.svg" alt="First token and writing by prompt size. Daily setup at 32K, 256K and 512K. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>First token and writing by prompt size as text</summary>
+
+| Prompt | First token, 32K, s | First token, 256K, s | First token, 512K, s ◇ | Writing, 32K, tok/s | Writing, 256K, tok/s | Writing, 512K, tok/s ◇ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ~66 tokens | 🟢&nbsp;**0.17** | 0.18 | 0.18 | 209–212 | 🟢&nbsp;**210–213** | 208 |
+| ~4K | 🟢&nbsp;**0.6** | 0.65 | 0.64 | 🟢&nbsp;**259–264** | 242–249 | 239 |
+| ~30K | 🟢&nbsp;**3.7** | 4.2 | 4.2 | 🟢&nbsp;**244–267** | 240–253 | 248 |
+| ~122K | — | 17.2–18.3 | — | — | 233–236 | — |
+| ~245K | — | 🟢&nbsp;**33–37** | 36–37 | — | 197–218 | 🟢&nbsp;**219** |
+| ~492K | — | — | 82–85 | — | — | 196 |
+
+</details>
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/context-memory.svg" alt="Memory at 32K, 256K and 512K. After the longest prompts, on a PC with 63.7 GiB of RAM. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>Memory at 32K, 256K and 512K as text</summary>
+
+| Context | Engine VRAM, MiB | Card peak, MiB | Card free, MiB | Pinned RAM, MiB | Engine RAM, GiB | Free RAM, GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 32K | 🟢&nbsp;**19,211–19,215** | 20,799 | 3,761 | 🟢&nbsp;**18,442** | 🟢&nbsp;**36.0** | 🟢&nbsp;**19.4** |
+| 256K | 19,559–19,563 | 🟢&nbsp;**20,769** | 🟢&nbsp;**3,791** | 21,082 | 43.2–46.4 | 12.7 |
+| 512K ◇ | 19,954–19,958 | 21,115 | 3,445 | 23,722 | 51.4 | 10.1 |
+
+</details>
+
+*A range is the lower and the higher of 2 starts, or of every run of that size for the first token. ◇ marks 1 start: a PC reset cut off the second 512K start. The ~30K prompt was slightly shorter at 32K, so its first token is not a like-for-like win. Free RAM is the lowest reading at the end of a run. It went down to 8.8 GiB during the 512K run.*
+
 ### 30 minutes at 128K
 
 MTP with all experts, 1 start. Three coding tasks repeat, which suits a drafter, so these are not normal writing speeds.
@@ -493,7 +571,8 @@ One decode step with DFlash2, measured with the engine's timers on (12.8 ms with
 | 64K and 128K context | ✅ | 221 to 257 tok/s after a prompt of about 122K tokens |
 | Daily server on 128K | ✅ | Same speed as at 32K |
 | Tried without a gain | ✅ | Merged expert launches, DFlash2 windows 5 and 8, MTP window 4, MTP min-p 0.3 and 0.7 |
-| 32K, 256K and 512K on the daily setup | ⏳ | Next |
+| 256K and 512K context, daily setup | ✅ | 276 to 283 tok/s at every size. 492K tokens read at 5,745 tok/s |
+| Second 512K start | ⏳ | Cut off by a PC reset |
 | All experts on the plain build with desktop apps open | ⏳ | Not measured |
 
 </details>
