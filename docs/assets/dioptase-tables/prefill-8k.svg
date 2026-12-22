@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 595" width="960" height="595" role="img" aria-label="Prefill, 8K prompt. 32K context unless named. The same table follows as text.">
+<defs>
+  <style>.f { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; } .m { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-ligatures: none; }</style>
+  <clipPath id="rc"><rect width="960" height="595" rx="14"/></clipPath>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111622"/></linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b6634"/><stop offset=".55" stop-color="#22b060"/><stop offset="1" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="best" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22b060"/><stop offset="1" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="df2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+  <linearGradient id="mtp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  <linearGradient id="ref" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+  <radialGradient id="gl" cx=".14" cy="0" r=".7"><stop offset="0" stop-color="#22b060" stop-opacity=".2"/><stop offset="1" stop-color="#22b060" stop-opacity="0"/></radialGradient>
+</defs>
+<g clip-path="url(#rc)">
+<rect x="0.0" y="0.0" width="960.0" height="595.0" rx="0" fill="url(#bg)" />
+<rect x="0.0" y="0.0" width="960.0" height="595.0" rx="0" fill="url(#gl)" />
+<rect x="0.0" y="0.0" width="960.0" height="3.5" rx="0" fill="url(#line)" />
+</g>
+<rect x="0.6" y="0.6" width="958.8" height="593.8" rx="13.5" fill="none" stroke="#2a3241" stroke-width="1.2"/>
+<text x="24.0" y="36.0" class="f" font-size="18" font-weight="800" fill="#f0f6fc">Prefill, 8K prompt</text>
+<text x="24.0" y="56.0" class="f" font-size="12.5" fill="#8b949e">32K context unless named</text>
+<rect x="886.6" y="21.0" width="49.4" height="21.0" rx="10.5" fill="#0d2f20" stroke="#22b060"/>
+<text x="911.3" y="35.5" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#7cf5a8">best</text>
+<text x="848.1" y="35.0" class="f" font-size="12" fill="#c9d1d9">MTP</text>
+<rect x="832.1" y="25.5" width="11.0" height="11.0" rx="3" fill="#38bdf8" />
+<text x="768.2" y="35.0" class="f" font-size="12" fill="#c9d1d9">DFlash2</text>
+<rect x="752.2" y="25.5" width="11.0" height="11.0" rx="3" fill="#34d399" />
+<text x="674.7" y="35.0" class="f" font-size="12" fill="#c9d1d9">Reference</text>
+<rect x="658.7" y="25.5" width="11.0" height="11.0" rx="3" fill="#64748b" />
+<rect x="14.0" y="74.0" width="932.0" height="29.0" rx="8" fill="#141c24" />
+<text x="30.0" y="92.8" class="f" font-size="12" font-weight="700" fill="#9fb3a8">Setup, 8K prompt</text>
+<text x="536.0" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">Run</text>
+<text x="733.4" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">Prefill, tok/s</text>
+<text x="924.0" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">Against Strata</text>
+<rect x="30.0" y="115.0" width="4.0" height="18.0" rx="2" fill="#64748b" />
+<text x="44.0" y="128.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Strata 0.1.85, MTP</text>
+<text x="536.0" y="128.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">20 Dec</text>
+<text x="733.4" y="125.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">526</text>
+<rect x="560.0" y="132.5" width="173.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="560.0" y="132.5" width="13.2" height="3.5" rx="1.75" fill="url(#ref)" />
+<text x="924.0" y="125.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1.0×</text>
+<rect x="757.4" y="132.5" width="166.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="757.4" y="132.5" width="12.7" height="3.5" rx="1.75" fill="url(#ref)" />
+<line x1="24" y1="145.0" x2="936" y2="145.0" stroke="#1f2633"/>
+<rect x="30.0" y="157.0" width="4.0" height="18.0" rx="2" fill="#64748b" />
+<text x="44.0" y="170.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Windows branch, template settings</text>
+<text x="536.0" y="170.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">20 Dec</text>
+<text x="733.4" y="167.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">4,465</text>
+<rect x="560.0" y="174.5" width="173.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="560.0" y="174.5" width="112.1" height="3.5" rx="1.75" fill="url(#ref)" />
+<text x="924.0" y="167.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">8.5×</text>
+<rect x="757.4" y="174.5" width="166.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="757.4" y="174.5" width="108.1" height="3.5" rx="1.75" fill="url(#ref)" />
+<line x1="24" y1="187.0" x2="936" y2="187.0" stroke="#1f2633"/>
+<rect x="30.0" y="199.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="212.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Fast, MTP, min-p 0.3</text>
+<text x="536.0" y="212.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">20 Dec</text>
+<text x="733.4" y="209.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1,679</text>
+<rect x="560.0" y="216.5" width="173.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="560.0" y="216.5" width="42.1" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="924.0" y="209.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">3.2×</text>
+<rect x="757.4" y="216.5" width="166.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="757.4" y="216.5" width="40.7" height="3.5" rx="1.75" fill="url(#mtp)" />
+<line x1="24" y1="229.0" x2="936" y2="229.0" stroke="#1f2633"/>
+<rect x="30.0" y="241.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="254.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Fast, MTP, min-p 0.5</text>
+<text x="536.0" y="254.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">20 Dec</text>
+<text x="733.4" y="251.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1,688</text>
+<rect x="560.0" y="258.5" width="173.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="560.0" y="258.5" width="42.4" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="924.0" y="251.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">3.2×</text>
+<rect x="757.4" y="258.5" width="166.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="757.4" y="258.5" width="40.7" height="3.5" rx="1.75" fill="url(#mtp)" />
+<line x1="24" y1="271.0" x2="936" y2="271.0" stroke="#1f2633"/>
+<rect x="30.0" y="283.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="296.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Fast, MTP, min-p 0.3, no CPU share</text>
+<text x="536.0" y="296.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">20 Dec</text>
+<text x="733.4" y="293.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1,761</text>
+<rect x="560.0" y="300.5" width="173.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="560.0" y="300.5" width="44.2" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="924.0" y="293.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">3.3×</text>
+<rect x="757.4" y="300.5" width="166.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="757.4" y="300.5" width="42.0" height="3.5" rx="1.75" fill="url(#mtp)" />
+<line x1="24" y1="313.0" x2="936" y2="313.0" stroke="#1f2633"/>
+<rect x="30.0" y="325.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="338.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Fast, DFlash2, no cap</text>
+<text x="536.0" y="338.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">20 Dec</text>
+<text x="733.4" y="335.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">2,445</text>
+<rect x="560.0" y="342.5" width="173.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="560.0" y="342.5" width="61.4" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="924.0" y="335.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">4.6×</text>
+<rect x="757.4" y="342.5" width="166.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="757.4" y="342.5" width="58.5" height="3.5" rx="1.75" fill="url(#df2)" />
+<line x1="24" y1="355.0" x2="936" y2="355.0" stroke="#1f2633"/>
+<rect x="30.0" y="367.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="380.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Exact, DFlash2</text>
+<text x="536.0" y="380.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">20 Dec</text>
+<text x="733.4" y="377.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">6,648</text>
+<rect x="560.0" y="384.5" width="173.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="560.0" y="384.5" width="166.9" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="924.0" y="377.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">12.6×</text>
+<rect x="757.4" y="384.5" width="166.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="757.4" y="384.5" width="160.2" height="3.5" rx="1.75" fill="url(#df2)" />
+<line x1="24" y1="397.0" x2="936" y2="397.0" stroke="#1f2633"/>
+<rect x="30.0" y="409.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="422.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Exact, MTP, min-p 0.5</text>
+<text x="536.0" y="422.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">20 Dec</text>
+<text x="733.4" y="419.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">6,727</text>
+<rect x="560.0" y="426.5" width="173.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="560.0" y="426.5" width="168.9" height="3.5" rx="1.75" fill="url(#mtp)" />
+<text x="924.0" y="419.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">12.8×</text>
+<rect x="757.4" y="426.5" width="166.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="757.4" y="426.5" width="162.8" height="3.5" rx="1.75" fill="url(#mtp)" />
+<line x1="24" y1="439.0" x2="936" y2="439.0" stroke="#1f2633"/>
+<rect x="30.0" y="456.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="460.3" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Daily setup: Fast, DFlash2, cap</text>
+<text x="44.0" y="479.3" class="f" font-size="14" font-weight="500" fill="#c9d1d9">8,700</text>
+<text x="536.0" y="469.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">20 Dec</text>
+<text x="733.4" y="466.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">6,654</text>
+<rect x="560.0" y="478.5" width="173.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="560.0" y="478.5" width="167.0" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="924.0" y="466.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">12.7×</text>
+<rect x="757.4" y="478.5" width="166.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="757.4" y="478.5" width="161.5" height="3.5" rx="1.75" fill="url(#df2)" />
+<line x1="24" y1="491.0" x2="936" y2="491.0" stroke="#1f2633"/>
+<rect x="30.0" y="503.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="516.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Daily server, DFlash2, 32K context</text>
+<text x="536.0" y="516.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">21 Dec</text>
+<text x="733.4" y="513.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">6,640</text>
+<rect x="560.0" y="520.5" width="173.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="560.0" y="520.5" width="166.7" height="3.5" rx="1.75" fill="url(#df2)" />
+<text x="924.0" y="513.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">12.6×</text>
+<rect x="757.4" y="520.5" width="166.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="757.4" y="520.5" width="160.2" height="3.5" rx="1.75" fill="url(#df2)" />
+<line x1="24" y1="533.0" x2="936" y2="533.0" stroke="#1f2633"/>
+<rect x="14.0" y="535.0" width="932.0" height="38.0" rx="8" fill="#22b060" fill-opacity=".07"/>
+<rect x="30.0" y="545.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="558.8" class="f" font-size="14" font-weight="700" fill="#f0f6fc">Daily server, DFlash2, 128K context</text>
+<text x="536.0" y="558.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">21 Dec</text>
+<rect x="552.0" y="538.0" width="189.4" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="733.4" y="555.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">6,909</text>
+<rect x="560.0" y="562.5" width="173.4" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="560.0" y="562.5" width="173.4" height="3.5" rx="1.75" fill="url(#best)" />
+<rect x="749.4" y="538.0" width="182.6" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="555.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">13.1×</text>
+<rect x="757.4" y="562.5" width="166.6" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="757.4" y="562.5" width="166.6" height="3.5" rx="1.75" fill="url(#best)" />
+</svg>

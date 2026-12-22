@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 585" width="960" height="585" role="img" aria-label="Tried without a gain. Each change against its control run. The same table follows as text.">
+<defs>
+  <style>.f { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; } .m { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-ligatures: none; }</style>
+  <clipPath id="rc"><rect width="960" height="585" rx="14"/></clipPath>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111622"/></linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b6634"/><stop offset=".55" stop-color="#22b060"/><stop offset="1" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="best" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22b060"/><stop offset="1" stop-color="#7cf5a8"/></linearGradient>
+  <linearGradient id="df2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+  <linearGradient id="mtp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  <linearGradient id="ref" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+  <radialGradient id="gl" cx=".14" cy="0" r=".7"><stop offset="0" stop-color="#22b060" stop-opacity=".2"/><stop offset="1" stop-color="#22b060" stop-opacity="0"/></radialGradient>
+</defs>
+<g clip-path="url(#rc)">
+<rect x="0.0" y="0.0" width="960.0" height="585.0" rx="0" fill="url(#bg)" />
+<rect x="0.0" y="0.0" width="960.0" height="585.0" rx="0" fill="url(#gl)" />
+<rect x="0.0" y="0.0" width="960.0" height="3.5" rx="0" fill="url(#line)" />
+</g>
+<rect x="0.6" y="0.6" width="958.8" height="583.8" rx="13.5" fill="none" stroke="#2a3241" stroke-width="1.2"/>
+<text x="24.0" y="36.0" class="f" font-size="18" font-weight="800" fill="#f0f6fc">Tried without a gain</text>
+<text x="24.0" y="56.0" class="f" font-size="12.5" fill="#8b949e">Each change against its control run</text>
+<rect x="886.6" y="21.0" width="49.4" height="21.0" rx="10.5" fill="#0d2f20" stroke="#22b060"/>
+<text x="911.3" y="35.5" class="f" font-size="12" font-weight="700" text-anchor="middle" fill="#7cf5a8">best</text>
+<text x="848.1" y="35.0" class="f" font-size="12" fill="#c9d1d9">MTP</text>
+<rect x="832.1" y="25.5" width="11.0" height="11.0" rx="3" fill="#38bdf8" />
+<text x="768.2" y="35.0" class="f" font-size="12" fill="#c9d1d9">DFlash2</text>
+<rect x="752.2" y="25.5" width="11.0" height="11.0" rx="3" fill="#34d399" />
+<rect x="14.0" y="74.0" width="932.0" height="29.0" rx="8" fill="#141c24" />
+<text x="30.0" y="92.8" class="f" font-size="12" font-weight="700" fill="#9fb3a8">Change</text>
+<text x="437.7" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">Starts</text>
+<text x="715.0" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">Result</text>
+<text x="924.0" y="92.8" class="f" font-size="12" font-weight="700" text-anchor="end" fill="#9fb3a8">Control</text>
+<rect x="30.0" y="115.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="128.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">DFlash2 window 5</text>
+<text x="437.7" y="128.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">3</text>
+<text x="715.0" y="125.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">265.4–273.6 tok/s</text>
+<rect x="461.7" y="132.5" width="253.3" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="461.7" y="132.5" width="243.5" height="3.5" rx="1.75" fill="url(#df2)" />
+<rect x="731.0" y="108.0" width="201.0" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="125.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">273.2–287.4</text>
+<rect x="739.0" y="132.5" width="185.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="739.0" y="132.5" width="185.0" height="3.5" rx="1.75" fill="url(#best)" />
+<line x1="24" y1="145.0" x2="936" y2="145.0" stroke="#1f2633"/>
+<rect x="30.0" y="157.0" width="4.0" height="18.0" rx="2" fill="#34d399" />
+<text x="44.0" y="170.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">DFlash2 window 8</text>
+<text x="437.7" y="170.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">3</text>
+<text x="715.0" y="167.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">261.8–265.3 tok/s</text>
+<rect x="461.7" y="174.5" width="253.3" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="461.7" y="174.5" width="238.2" height="3.5" rx="1.75" fill="url(#df2)" />
+<rect x="731.0" y="150.0" width="201.0" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="167.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">273.2–287.4</text>
+<rect x="739.0" y="174.5" width="185.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="739.0" y="174.5" width="185.0" height="3.5" rx="1.75" fill="url(#best)" />
+<line x1="24" y1="187.0" x2="936" y2="187.0" stroke="#1f2633"/>
+<text x="30.0" y="212.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Merged expert launches †</text>
+<text x="437.7" y="212.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1</text>
+<text x="715.0" y="209.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">296.1 tok/s</text>
+<rect x="461.7" y="216.5" width="253.3" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="461.7" y="216.5" width="252.7" height="3.5" rx="1.75" fill="url(#ref)" />
+<rect x="731.0" y="192.0" width="201.0" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="209.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">295.2–298.3</text>
+<rect x="739.0" y="216.5" width="185.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="739.0" y="216.5" width="185.0" height="3.5" rx="1.75" fill="url(#best)" />
+<line x1="24" y1="229.0" x2="936" y2="229.0" stroke="#1f2633"/>
+<rect x="30.0" y="241.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="254.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">MTP window 4 †</text>
+<text x="437.7" y="254.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1</text>
+<text x="715.0" y="251.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">3.68 ms per token</text>
+<rect x="461.7" y="258.5" width="253.3" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="461.7" y="258.5" width="253.3" height="3.5" rx="1.75" fill="url(#mtp)" />
+<rect x="731.0" y="234.0" width="201.0" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="251.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3.58–3.62</text>
+<rect x="739.0" y="258.5" width="185.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="739.0" y="258.5" width="181.0" height="3.5" rx="1.75" fill="url(#best)" />
+<line x1="24" y1="271.0" x2="936" y2="271.0" stroke="#1f2633"/>
+<rect x="30.0" y="283.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="296.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">MTP min-p 0.3 †</text>
+<text x="437.7" y="296.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1</text>
+<text x="715.0" y="293.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">3.72 ms per token</text>
+<rect x="461.7" y="300.5" width="253.3" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="461.7" y="300.5" width="253.3" height="3.5" rx="1.75" fill="url(#mtp)" />
+<rect x="731.0" y="276.0" width="201.0" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="293.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3.58–3.62</text>
+<rect x="739.0" y="300.5" width="185.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="739.0" y="300.5" width="179.0" height="3.5" rx="1.75" fill="url(#best)" />
+<line x1="24" y1="313.0" x2="936" y2="313.0" stroke="#1f2633"/>
+<rect x="30.0" y="325.0" width="4.0" height="18.0" rx="2" fill="#38bdf8" />
+<text x="44.0" y="338.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">MTP min-p 0.7 †</text>
+<text x="437.7" y="338.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1</text>
+<text x="715.0" y="335.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">3.67 ms per token</text>
+<rect x="461.7" y="342.5" width="253.3" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="461.7" y="342.5" width="253.3" height="3.5" rx="1.75" fill="url(#mtp)" />
+<rect x="731.0" y="318.0" width="201.0" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="335.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">3.58–3.62</text>
+<rect x="739.0" y="342.5" width="185.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="739.0" y="342.5" width="181.4" height="3.5" rx="1.75" fill="url(#best)" />
+<line x1="24" y1="355.0" x2="936" y2="355.0" stroke="#1f2633"/>
+<text x="30.0" y="380.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">VRAM reserve 768 MiB</text>
+<text x="437.7" y="380.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1</text>
+<text x="715.0" y="377.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">230.0 tok/s</text>
+<rect x="461.7" y="384.5" width="253.3" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="461.7" y="384.5" width="245.7" height="3.5" rx="1.75" fill="url(#ref)" />
+<rect x="731.0" y="360.0" width="201.0" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="377.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">237.1</text>
+<rect x="739.0" y="384.5" width="185.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="739.0" y="384.5" width="185.0" height="3.5" rx="1.75" fill="url(#best)" />
+<line x1="24" y1="397.0" x2="936" y2="397.0" stroke="#1f2633"/>
+<text x="30.0" y="422.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Embeddings in VRAM</text>
+<text x="437.7" y="422.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1</text>
+<text x="715.0" y="419.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">240.0 tok/s</text>
+<rect x="461.7" y="426.5" width="253.3" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="461.7" y="426.5" width="242.2" height="3.5" rx="1.75" fill="url(#ref)" />
+<rect x="731.0" y="402.0" width="201.0" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="419.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">251.0</text>
+<rect x="739.0" y="426.5" width="185.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="739.0" y="426.5" width="185.0" height="3.5" rx="1.75" fill="url(#best)" />
+<line x1="24" y1="439.0" x2="936" y2="439.0" stroke="#1f2633"/>
+<text x="30.0" y="464.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Speculation cost rule off</text>
+<text x="437.7" y="464.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">2</text>
+<text x="715.0" y="461.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">233.2 / 226.5 tok/s</text>
+<rect x="461.7" y="468.5" width="253.3" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="461.7" y="468.5" width="232.0" height="3.5" rx="1.75" fill="url(#ref)" />
+<rect x="731.0" y="444.0" width="201.0" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="461.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">251.0</text>
+<rect x="739.0" y="468.5" width="185.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="739.0" y="468.5" width="185.0" height="3.5" rx="1.75" fill="url(#best)" />
+<line x1="24" y1="481.0" x2="936" y2="481.0" stroke="#1f2633"/>
+<text x="30.0" y="506.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">Queue flush at 50 or 200 µs</text>
+<text x="437.7" y="506.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1 each</text>
+<text x="715.0" y="503.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">171–180 tok/s</text>
+<rect x="461.7" y="510.5" width="253.3" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="461.7" y="510.5" width="177.1" height="3.5" rx="1.75" fill="url(#ref)" />
+<rect x="731.0" y="486.0" width="201.0" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="503.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">251.0</text>
+<rect x="739.0" y="510.5" width="185.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="739.0" y="510.5" width="185.0" height="3.5" rx="1.75" fill="url(#best)" />
+<line x1="24" y1="523.0" x2="936" y2="523.0" stroke="#1f2633"/>
+<text x="30.0" y="548.8" class="f" font-size="14" font-weight="500" fill="#c9d1d9">8-bit hyper-connection link</text>
+<text x="437.7" y="548.8" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">1</text>
+<text x="715.0" y="545.5" class="m" font-size="14" font-weight="500" text-anchor="end" fill="#dbe3ea">142.9 tok/s</text>
+<rect x="461.7" y="552.5" width="253.3" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="461.7" y="552.5" width="144.2" height="3.5" rx="1.75" fill="url(#ref)" />
+<rect x="731.0" y="528.0" width="201.0" height="32.0" rx="7" fill="#0d2f20" stroke="#22b060"/>
+<text x="924.0" y="545.5" class="m" font-size="14" font-weight="700" text-anchor="end" fill="#7cf5a8">251.0</text>
+<rect x="739.0" y="552.5" width="185.0" height="3.5" rx="1.75" fill="#1f2937" />
+<rect x="739.0" y="552.5" width="185.0" height="3.5" rx="1.75" fill="url(#best)" />
+</svg>
