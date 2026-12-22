@@ -21,7 +21,7 @@
 <summary><b>What's New</b> — 21 December 2026: all experts in VRAM, MTP against DFlash2, context up to 512K</summary>
 
 - **21 Dec 2026, 256K and 512K context:**
-  - The daily setup writes at the same speed from 32K to 512K context. A prompt of about 492,000 tokens is read at **5,745 tok/s** and answered at 196 tok/s. ([Tables](#32k-256k-and-512k-context))
+  - The daily setup writes at the same speed from 32K to 512K context. A prompt of about 492,000 tokens is read at **5,745 to 5,885 tok/s** and answered at 196 to 210 tok/s. ([Tables](#32k-256k-and-512k-context))
 - **21 Dec 2026, all experts in VRAM and 128K context:**
   - All 10,240 experts plus a drafter fit on 24 GB on a clean desktop. Decode steps get **6% shorter** with DFlash2 and **14% shorter** with MTP.
   - The daily server moved from 32K to **128K context** at the same speed.
@@ -303,7 +303,7 @@ Card memory and recall with the largest prompt. The recall test hides three fact
 
 ### 32K, 256K and 512K context
 
-The daily setup on the plain `8efa7e9` build, fresh boot, browsers closed. Only `--max-context` changed. The context size alone hardly changes the speed: steps are about 1% longer at 512K than at 32K. The model found **24 of 24** hidden facts, including all three in a prompt of about 492,000 tokens.
+The daily setup on the plain `8efa7e9` build, fresh boot, browsers closed. Only `--max-context` changed. The context size alone hardly changes the speed: steps are about 1% longer at 512K than at 32K. The model found **30 of 30** hidden facts, including all three in a prompt of about 492,000 tokens, both times.
 
 <p align="center">
   <img src="docs/assets/dioptase-tables/context-speed.svg" alt="Speed at 32K, 256K and 512K. BetterBench, daily setup, plain build. The same table follows as text." width="100%" />
@@ -316,7 +316,7 @@ The daily setup on the plain `8efa7e9` build, fresh boot, browsers closed. Only 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 32K | 2 | 🟢&nbsp;**10.75–10.83** | 🟢&nbsp;**2.79–2.84** | 🟢&nbsp;**275.7–282.9** | 🟢&nbsp;**160–170** | 🟢&nbsp;**19–21** |
 | 256K | 2 | 10.88–10.95 | 2.77–2.83 | 276.4–280.7 | 162–175 | 21–22 |
-| 512K ◇ | 1 | 10.87 | 2.79 | 277.4 | 180 | 21 |
+| 512K ◇ | 2 | 10.87–10.88 | 2.74–2.79 | 271.7–277.4 | 170–180 | 21 |
 
 </details>
 
@@ -329,15 +329,15 @@ The daily setup on the plain `8efa7e9` build, fresh boot, browsers closed. Only 
 
 | Prefill, tok/s | 32K | 256K | 512K ◇ |
 | --- | ---: | ---: | ---: |
-| ~66 tokens | 🟢&nbsp;**367–388** | 361–367 | 367 |
-| ~2K | 🟢&nbsp;**4,967–5,151** | 4,828–5,000 | 4,774 |
-| ~4K | 🟢&nbsp;**6,356–6,457** | 6,060–6,156 | 6,155 |
-| ~8K | 🟢&nbsp;**6,829–6,883** | 6,716–6,881 | 6,716 |
-| ~16K | 🟢&nbsp;**7,207–7,225** | 7,177–7,203 | 7,144 |
-| ~30K | 🟢&nbsp;**7,560** | 7,436–7,454 | 7,436 |
+| ~66 tokens | 🟢&nbsp;**367–388** | 361–367 | 🟢&nbsp;**367–388** |
+| ~2K | 🟢&nbsp;**4,967–5,151** | 4,828–5,000 | 4,774–4,996 |
+| ~4K | 🟢&nbsp;**6,356–6,457** | 6,060–6,156 | 6,155–6,353 |
+| ~8K | 🟢&nbsp;**6,829–6,883** | 6,716–6,881 | 6,716–6,779 |
+| ~16K | 🟢&nbsp;**7,207–7,225** | 7,177–7,203 | 7,144–7,184 |
+| ~30K | 🟢&nbsp;**7,560** | 7,436–7,454 | 7,436–7,453 |
 | ~122K | — | 7,103–7,111 | — |
-| ~245K | — | 🟢&nbsp;**6,591–6,598** | 6,586 |
-| ~492K | — | — | 5,745 |
+| ~245K | — | 🟢&nbsp;**6,591–6,598** | 6,586–6,590 |
+| ~492K | — | — | 5,745–5,885 |
 
 </details>
 
@@ -350,12 +350,12 @@ The daily setup on the plain `8efa7e9` build, fresh boot, browsers closed. Only 
 
 | Prompt | First token, 32K, s | First token, 256K, s | First token, 512K, s ◇ | Writing, 32K, tok/s | Writing, 256K, tok/s | Writing, 512K, tok/s ◇ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| ~66 tokens | 🟢&nbsp;**0.17** | 0.18 | 0.18 | 209–212 | 🟢&nbsp;**210–213** | 208 |
-| ~4K | 🟢&nbsp;**0.6** | 0.65 | 0.64 | 🟢&nbsp;**259–264** | 242–249 | 239 |
-| ~30K | 🟢&nbsp;**3.7** | 4.2 | 4.2 | 🟢&nbsp;**244–267** | 240–253 | 248 |
+| ~66 tokens | 🟢&nbsp;**0.17** | 0.18 | 0.16–0.21 | 209–212 | 🟢&nbsp;**210–213** | 208–211 |
+| ~4K | 🟢&nbsp;**0.6** | 0.65 | 0.62–0.69 | 🟢&nbsp;**259–264** | 242–249 | 239–244 |
+| ~30K | 🟢&nbsp;**3.7** | 4.2 | 4.1–4.3 | 🟢&nbsp;**244–267** | 240–253 | 248–255 |
 | ~122K | — | 17.2–18.3 | — | — | 233–236 | — |
-| ~245K | — | 🟢&nbsp;**33–37** | 36–37 | — | 197–218 | 🟢&nbsp;**219** |
-| ~492K | — | — | 82–85 | — | — | 196 |
+| ~245K | — | 🟢&nbsp;**33–37** | 36–37 | — | 197–218 | 🟢&nbsp;**215–219** |
+| ~492K | — | — | 79–85 | — | — | 196–210 |
 
 </details>
 
@@ -370,11 +370,11 @@ The daily setup on the plain `8efa7e9` build, fresh boot, browsers closed. Only 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 32K | 🟢&nbsp;**19,211–19,215** | 20,799 | 3,761 | 🟢&nbsp;**18,442** | 🟢&nbsp;**36.0** | 🟢&nbsp;**19.4** |
 | 256K | 19,559–19,563 | 🟢&nbsp;**20,769** | 🟢&nbsp;**3,791** | 21,082 | 43.2–46.4 | 12.7 |
-| 512K ◇ | 19,954–19,958 | 21,115 | 3,445 | 23,722 | 51.4 | 10.1 |
+| 512K ◇ | 19,954–19,958 | 21,678 | 2,882 | 23,722 | 45.5–51.4 | 10.1 |
 
 </details>
 
-*A range is the lower and the higher of 2 starts, or of every run of that size for the first token. ◇ marks 1 start: a PC reset cut off the second 512K start. The ~30K prompt was slightly shorter at 32K, so its first token is not a like-for-like win. Free RAM is the lowest reading at the end of a run. It went down to 8.8 GiB during the 512K run.*
+*A range is the lower and the higher of 2 starts, or of every run of that size for the first token. ◇ The two 512K starts are four hours apart, and the card's tuning was changed in between. A start between them was cut off by a PC reset and is not counted. The ~30K prompt was slightly shorter at 32K, so its first token is not a like-for-like win. Free RAM is the lowest reading at the end of a run. It went down to 8.7 GiB during the 512K runs.*
 
 ### 30 minutes at 128K
 
@@ -571,8 +571,8 @@ One decode step with DFlash2, measured with the engine's timers on (12.8 ms with
 | 64K and 128K context | ✅ | 221 to 257 tok/s after a prompt of about 122K tokens |
 | Daily server on 128K | ✅ | Same speed as at 32K |
 | Tried without a gain | ✅ | Merged expert launches, DFlash2 windows 5 and 8, MTP window 4, MTP min-p 0.3 and 0.7 |
-| 256K and 512K context, daily setup | ✅ | 276 to 283 tok/s at every size. 492K tokens read at 5,745 tok/s |
-| Second 512K start | ⏳ | Cut off by a PC reset |
+| 256K and 512K context, daily setup | ✅ | 272 to 283 tok/s at every size. 492K tokens read at 5,745 to 5,885 tok/s |
+| Second 512K start | ✅ | Repeated after a PC reset. The cause of the reset is not known |
 | All experts on the plain build with desktop apps open | ⏳ | Not measured |
 
 </details>
