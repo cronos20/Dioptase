@@ -3,10 +3,8 @@
 </p>
 
 <p align="center">
+  <a href="#context-and-prefill">Context and Prefill</a> ·
   <a href="#windows-benchmarks">Benchmarks</a> ·
-  <a href="#prefill">Prefill</a> ·
-  <a href="#long-context-64k-and-128k">128K Context</a> ·
-  <a href="#32k-256k-and-512k-context">512K Context</a> ·
   <a href="#vision">Vision</a> ·
   <a href="#where-a-step-goes">Bottlenecks</a> ·
   <a href="#windows-settings">Settings</a> ·
@@ -37,69 +35,88 @@
 
 ---
 
-## Windows Benchmarks
+## Context and Prefill
 
-<p align="center">
-  <img src="docs/assets/dioptase-windows-benchmarks.svg" alt="Dioptase benchmark dashboard: writing speed, step time, speed by prompt size and video memory on one RX 7900 XTX" width="100%" />
-</p>
+Every context size and prefill result in one place, from 32K to 512K.
 
 *RX 7900 XTX 24 GB (power limit +12%, memory 2,598 MHz, not stock) · Ryzen 9 7950X · 64 GB DDR5-6000 · Windows 11 · Adrenalin 26.10.1 · Qwen4-35B-A3B SC117 (abliterated community fine-tune) `UD-IQ4_XS` · BetterBench 26.12.1.1, thinking high, Fast Mode, desktop apps closed.*
 
-> A **green box** marks the best score (🟢 in the text versions): the fastest, the lowest memory use or the most correct. A range counts by its middle value and ties are all marked. The 64K and 128K rows are ranked separately. Rows with close scores can swap places in another run. The bars start at zero.
+> A **green box** marks the best score (🟢 in the text versions): the fastest, the lowest memory use or the most correct. A range counts by its middle value and ties are all marked. The 64K and 128K rows are ranked separately. Rows with close scores can swap places in another run. The bars start at zero. † marks a lab build, explained under the [32K context](#32k-context) table.
 
-### 32K context
+### 32K, 256K and 512K context
+
+The daily setup (DFlash2, window 6, 8,700 experts in VRAM) on the plain `8efa7e9` build, fresh boot, browsers closed. Only `--max-context` changed. The context size alone hardly changes the speed: steps are about 1% longer at 512K than at 32K. The model found **30 of 30** hidden facts, including all three in a prompt of about 492,000 tokens, both times.
 
 <p align="center">
-  <img src="docs/assets/dioptase-tables/32k.svg" alt="32K context. BetterBench median and decode step. The same table follows as text." width="100%" />
+  <img src="docs/assets/dioptase-tables/context-speed.svg" alt="Speed at 32K, 256K and 512K. BetterBench, daily setup, plain build. The same table follows as text." width="100%" />
 </p>
 
 <details>
-<summary>32K context as text</summary>
+<summary>Speed at 32K, 256K and 512K as text</summary>
 
-| Setup | Experts in VRAM | Step, ms | Writing, tok/s | Against Strata | 8K prefill, tok/s | Engine VRAM, MiB |
+| Context | Starts | Step, ms | Tokens per step | Writing, tok/s | First token, ms | Load, s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Strata 0.1.85, MTP *(20 Dec)* | — | — | 145.8 | — | 526 | — |
-| Windows branch, template settings *(20 Dec)* | 9,000 | — | 210.9 | +45% | 4,465 | — |
-| **Daily setup:** DFlash2, window 6 † | 8,700 | 11.03 | 272 | +87% | 🟢&nbsp;**6,654** ‡ | 🟢&nbsp;**19,211** |
-| MTP, window 5 † | 8,700 | 9.98 | 272 | +87% | — | 19,509 |
-| DFlash2, window 6 † | 10,240 (all) | 10.38 | 297 | +104% | — | 21,719 |
-| **MTP, window 5** † | 10,240 (all) | 🟢&nbsp;**9.54** | 🟢&nbsp;**303** | 🟢&nbsp;**+108%** | — | 22,017 |
+| 32K | 2 | 🟢&nbsp;**10.75–10.83** | 🟢&nbsp;**2.79–2.84** | 🟢&nbsp;**275.7–282.9** | 🟢&nbsp;**160–170** | 🟢&nbsp;**19–21** |
+| 256K | 2 | 10.88–10.95 | 2.77–2.83 | 276.4–280.7 | 162–175 | 21–22 |
+| 512K ◇ | 2 | 10.87–10.88 | 2.74–2.79 | 271.7–277.4 | 170–180 | 21 |
 
 </details>
 
-*† Average of 3 fresh server starts, on a lab build: the `windows-7900xtx` code at `8efa7e9` plus optional kernel variants that were switched off. All experts in VRAM is not yet measured on the plain build. Between identical starts the step time moves by about 2% and the BetterBench median by up to 9%, so compare step time first. A dash means not measured in that round. Writing is the BetterBench median. ‡ Measured 20 Dec on the plain build.*
-
 <p align="center">
-  <img src="docs/assets/dioptase-tables/every-start.svg" alt="Every start. 32K context, three fresh server starts per setup. The same table follows as text." width="100%" />
+  <img src="docs/assets/dioptase-tables/context-prefill.svg" alt="Prefill at 32K, 256K and 512K. tok/s by prompt size, daily setup, plain build. The same table follows as text." width="100%" />
 </p>
 
 <details>
-<summary>Every start as text</summary>
+<summary>Prefill at 32K, 256K and 512K as text</summary>
 
-| Setup † | Step ms, start 1 | Start 2 | Start 3 | tok/s, start 1 | Start 2 | Start 3 |
+| Prefill, tok/s | 32K | 256K | 512K ◇ |
+| --- | ---: | ---: | ---: |
+| ~66 tokens | 🟢&nbsp;**367–388** | 361–367 | 🟢&nbsp;**367–388** |
+| ~2K | 🟢&nbsp;**4,967–5,151** | 4,828–5,000 | 4,774–4,996 |
+| ~4K | 🟢&nbsp;**6,356–6,457** | 6,060–6,156 | 6,155–6,353 |
+| ~8K | 🟢&nbsp;**6,829–6,883** | 6,716–6,881 | 6,716–6,779 |
+| ~16K | 🟢&nbsp;**7,207–7,225** | 7,177–7,203 | 7,144–7,184 |
+| ~30K | 🟢&nbsp;**7,560** | 7,436–7,454 | 7,436–7,453 |
+| ~122K | — | 7,103–7,111 | — |
+| ~245K | — | 🟢&nbsp;**6,591–6,598** | 6,586–6,590 |
+| ~492K | — | — | 5,745–5,885 |
+
+</details>
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/context-prompts.svg" alt="First token and writing by prompt size. Daily setup at 32K, 256K and 512K. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>First token and writing by prompt size as text</summary>
+
+| Prompt | First token, 32K, s | First token, 256K, s | First token, 512K, s ◇ | Writing, 32K, tok/s | Writing, 256K, tok/s | Writing, 512K, tok/s ◇ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Daily setup: DFlash2, 8,700 experts | 11.05 | 11.09 | 10.94 | 269.0 | 270.2 | 276.9 |
-| MTP, 8,700 experts | 10.09 | 10.00 | 9.84 | 268.8 | 274.9 | 273.3 |
-| DFlash2, all experts | 10.51 | 10.34 | 10.30 | 297.4 | 295.2 | 298.3 |
-| **MTP, all experts** | 🟢&nbsp;**9.53** | 🟢&nbsp;**9.59** | 🟢&nbsp;**9.49** | 🟢&nbsp;**299.7** | 🟢&nbsp;**298.3** | 🟢&nbsp;**311.8** |
+| ~66 tokens | 🟢&nbsp;**0.17** | 0.18 | 0.16–0.21 | 209–212 | 🟢&nbsp;**210–213** | 208–211 |
+| ~4K | 🟢&nbsp;**0.6** | 0.65 | 0.62–0.69 | 🟢&nbsp;**259–264** | 242–249 | 239–244 |
+| ~30K | 🟢&nbsp;**3.7** | 4.2 | 4.1–4.3 | 🟢&nbsp;**244–267** | 240–253 | 248–255 |
+| ~122K | — | 17.2–18.3 | — | — | 233–236 | — |
+| ~245K | — | 🟢&nbsp;**33–37** | 36–37 | — | 197–218 | 🟢&nbsp;**215–219** |
+| ~492K | — | — | 79–85 | — | — | 196–210 |
 
 </details>
 
 <p align="center">
-  <img src="docs/assets/dioptase-tables/tokens.svg" alt="Tokens per step and a 1,500-token answer. 32K context, average of 3 starts. The same table follows as text." width="100%" />
+  <img src="docs/assets/dioptase-tables/context-memory.svg" alt="Memory at 32K, 256K and 512K. After the longest prompts, on a PC with 63.7 GiB of RAM. The same table follows as text." width="100%" />
 </p>
 
 <details>
-<summary>Tokens per step and a 1,500-token answer as text</summary>
+<summary>Memory at 32K, 256K and 512K as text</summary>
 
-| Setup † | Tokens per step | ms per token | After a long prompt | After a short prompt |
-| --- | ---: | ---: | ---: | ---: |
-| Daily setup: DFlash2, 8,700 experts | 🟢&nbsp;**2.76** | 4.00 | 5.52 s | 6.87 s |
-| MTP, 8,700 experts | 2.54 | 3.93 | 5.25 s | 6.59 s |
-| DFlash2, all experts | 2.75 | 3.77 | 5.38 s | 6.53 s |
-| **MTP, all experts** | 2.65 | 🟢&nbsp;**3.60** | 🟢&nbsp;**5.01 s** | 🟢&nbsp;**5.94 s** |
+| Context | Engine VRAM, MiB | Card peak, MiB | Card free, MiB | Pinned RAM, MiB | Engine RAM, GiB | Free RAM, GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 32K | 🟢&nbsp;**19,211–19,215** | 20,799 | 3,761 | 🟢&nbsp;**18,442** | 🟢&nbsp;**36.0** | 🟢&nbsp;**19.4** |
+| 256K | 19,559–19,563 | 🟢&nbsp;**20,769** | 🟢&nbsp;**3,791** | 21,082 | 43.2–46.4 | 12.7 |
+| 512K ◇ | 19,954–19,958 | 21,678 | 2,882 | 23,722 | 45.5–51.4 | 10.1 |
 
 </details>
+
+*A range is the lower and the higher of 2 starts, or of every run of that size for the first token. ◇ The two 512K starts are four hours apart, and the card's tuning was changed in between. A start between them was cut off by a PC reset and is not counted. The ~30K prompt was slightly shorter at 32K, so its first token is not a like-for-like win. Free RAM is the lowest reading at the end of a run. It went down to 8.7 GiB during the 512K runs.*
 
 ### Prefill
 
@@ -173,59 +190,6 @@ Prefill is how fast the prompt is read before the first token appears. The daily
 </details>
 
 *A range is the lower and the higher of 2 starts, ◇ marks 1 start. "Same prompt again" and the follow-up are fast because the engine keeps the conversation in its cache.*
-
-### Experts on the card
-
-MTP at 32K. 500 experts cost about 815 MiB, and most of the gain arrives only with all of them on the card.
-
-<p align="center">
-  <img src="docs/assets/dioptase-tables/expert-cap.svg" alt="Experts on the card. MTP at 32K. The same table follows as text." width="100%" />
-</p>
-
-<details>
-<summary>Experts on the card as text</summary>
-
-| Experts in VRAM | Starts | Step, ms | ms per token | Long / short answer, s | Engine VRAM, MiB |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 8,700 | 3 | 9.98 | 3.93 | 5.25 / 6.59 | 🟢&nbsp;**19,509** |
-| 9,200 | 1 | 9.83 | 3.92 | 5.11 / 6.78 | 20,323 |
-| 9,700 | 1 | 10.06 | 3.78 | 5.13 / 6.36 | 21,137 |
-| **10,240 (all)** | 3 | 🟢&nbsp;**9.54** | 🟢&nbsp;**3.60** | 🟢&nbsp;**5.01 / 5.94** | 22,017 |
-
-</details>
-
-<p align="center">
-  <img src="docs/assets/dioptase-tables/overflow.svg" alt="What happens when they do not fit. 20 December, DFlash2, 32K. The same table follows as text." width="100%" />
-</p>
-
-<details>
-<summary>What happens when they do not fit as text</summary>
-
-| Run | Over the card's 24,560 MiB | Step, ms | Control, ms | Slower by |
-| --- | ---: | ---: | ---: | ---: |
-| 9,599 of 10,240 experts loaded | about 1,140 MiB | 17.73 | 🟢&nbsp;**11.78** | 51% |
-| All 10,240 loaded | about 1,200 MiB | 16.44 | 🟢&nbsp;**11.76 / 11.81** | about 40% |
-
-</details>
-
-### What a drafter adds
-
-All experts on the card, 32K, 1 start each. The engine's own suffix lookup stayed on in the first row.
-
-<p align="center">
-  <img src="docs/assets/dioptase-tables/drafter.svg" alt="What a drafter adds. All experts on the card, 32K, 1 start each, writing in tok/s. The same table follows as text." width="100%" />
-</p>
-
-<details>
-<summary>What a drafter adds as text</summary>
-
-| Setup † | Short prompt, tok/s | ~3.9K | ~28.6K | Tokens per step | Gain |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| No draft model | 160 | 181 | 177 | 1.02 / 1.26 / 1.31 | — |
-| DFlash2 Q8 | 217 | 265 | 273 | 🟢&nbsp;**2.13** / 2.95 / 2.96 | +36 / +46 / +54% |
-| **MTP** | 🟢&nbsp;**239** | 🟢&nbsp;**298** | 🟢&nbsp;**292** | 2.11 / 🟢&nbsp;**2.96** / 🟢&nbsp;**3.15** | 🟢&nbsp;**+49 / +65 / +65%** |
-
-</details>
 
 ### Long context, 64K and 128K
 
@@ -304,80 +268,51 @@ Card memory and recall with the largest prompt. The recall test hides three fact
 
 </details>
 
-### 32K, 256K and 512K context
+### The daily server, 32K against 128K
 
-The daily setup on the plain `8efa7e9` build, fresh boot, browsers closed. Only `--max-context` changed. The context size alone hardly changes the speed: steps are about 1% longer at 512K than at 32K. The model found **30 of 30** hidden facts, including all three in a prompt of about 492,000 tokens, both times.
+The plain `8efa7e9` build with normal desktop apps open. Only `--max-context` changed. One start each.
 
 <p align="center">
-  <img src="docs/assets/dioptase-tables/context-speed.svg" alt="Speed at 32K, 256K and 512K. BetterBench, daily setup, plain build. The same table follows as text." width="100%" />
+  <img src="docs/assets/dioptase-tables/daily-server.svg" alt="The daily server, 32K against 128K. Plain 8efa7e9 build, desktop apps open, one start each. The same table follows as text." width="100%" />
 </p>
 
 <details>
-<summary>Speed at 32K, 256K and 512K as text</summary>
+<summary>The daily server, 32K against 128K as text</summary>
 
-| Context | Starts | Step, ms | Tokens per step | Writing, tok/s | First token, ms | Load, s |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 32K | 2 | 🟢&nbsp;**10.75–10.83** | 🟢&nbsp;**2.79–2.84** | 🟢&nbsp;**275.7–282.9** | 🟢&nbsp;**160–170** | 🟢&nbsp;**19–21** |
-| 256K | 2 | 10.88–10.95 | 2.77–2.83 | 276.4–280.7 | 162–175 | 21–22 |
-| 512K ◇ | 2 | 10.87–10.88 | 2.74–2.79 | 271.7–277.4 | 170–180 | 21 |
+| Reading | 32K | 128K |
+| --- | ---: | ---: |
+| Decode step, 3 readings | 🟢&nbsp;**10.39 / 10.16 / 10.18 ms** | 10.29 / 10.18 / 10.40 ms |
+| Writing (BetterBench) | 262.4 tok/s | 🟢&nbsp;**274.7 tok/s** |
+| 8K prefill | 6,640 tok/s | 🟢&nbsp;**6,909 tok/s** |
+| Engine VRAM | 🟢&nbsp;**19,215 MiB** | 19,362 MiB |
+| Lowest free RAM | 🟢&nbsp;**9.8 GiB** | 8.1 GiB |
 
 </details>
 
+*These steps come from a short fixed prompt, so do not compare them with the [32K context](#32k-context) table. The differences in step time, writing and reading are within what one start can move. On this server a 121,163-token prompt was read at 7,156 tok/s and answered at 183 tok/s.*
+
+### Decision: 512K with vision
+
+The daily server has run at **512K context with vision** since 21 December 2026. It writes about as fast as at 128K, and the price is about 4 GiB more pinned RAM. That leaves enough RAM on this 64 GB PC. All other settings stay the same.
+
 <p align="center">
-  <img src="docs/assets/dioptase-tables/context-prefill.svg" alt="Prefill at 32K, 256K and 512K. tok/s by prompt size, daily setup, plain build. The same table follows as text." width="100%" />
+  <img src="docs/assets/dioptase-tables/daily-512k.svg" alt="The daily server, 128K against 512K. Both with vision, plain 8efa7e9 build, one start each. The same table follows as text." width="100%" />
 </p>
 
 <details>
-<summary>Prefill at 32K, 256K and 512K as text</summary>
+<summary>The daily server, 128K against 512K as text</summary>
 
-| Prefill, tok/s | 32K | 256K | 512K ◇ |
-| --- | ---: | ---: | ---: |
-| ~66 tokens | 🟢&nbsp;**367–388** | 361–367 | 🟢&nbsp;**367–388** |
-| ~2K | 🟢&nbsp;**4,967–5,151** | 4,828–5,000 | 4,774–4,996 |
-| ~4K | 🟢&nbsp;**6,356–6,457** | 6,060–6,156 | 6,155–6,353 |
-| ~8K | 🟢&nbsp;**6,829–6,883** | 6,716–6,881 | 6,716–6,779 |
-| ~16K | 🟢&nbsp;**7,207–7,225** | 7,177–7,203 | 7,144–7,184 |
-| ~30K | 🟢&nbsp;**7,560** | 7,436–7,454 | 7,436–7,453 |
-| ~122K | — | 7,103–7,111 | — |
-| ~245K | — | 🟢&nbsp;**6,591–6,598** | 6,586–6,590 |
-| ~492K | — | — | 5,745–5,885 |
+| Reading | 128K, vision | 512K, vision |
+| --- | ---: | ---: |
+| Decode step at start | 🟢&nbsp;**9.96 ms** | 10.03 ms |
+| Experts in VRAM | 🟢&nbsp;**8,700** | 🟢&nbsp;**8,700** |
+| Free VRAM after load | 🟢&nbsp;**3,949 MiB** | 3,415 MiB |
+| KV cache in pinned RAM | 🟢&nbsp;**1.29 GiB** | 5.16 GiB |
+| Free RAM, idle | 🟢&nbsp;**19.2 GiB** | 16.7 GiB |
 
 </details>
 
-<p align="center">
-  <img src="docs/assets/dioptase-tables/context-prompts.svg" alt="First token and writing by prompt size. Daily setup at 32K, 256K and 512K. The same table follows as text." width="100%" />
-</p>
-
-<details>
-<summary>First token and writing by prompt size as text</summary>
-
-| Prompt | First token, 32K, s | First token, 256K, s | First token, 512K, s ◇ | Writing, 32K, tok/s | Writing, 256K, tok/s | Writing, 512K, tok/s ◇ |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| ~66 tokens | 🟢&nbsp;**0.17** | 0.18 | 0.16–0.21 | 209–212 | 🟢&nbsp;**210–213** | 208–211 |
-| ~4K | 🟢&nbsp;**0.6** | 0.65 | 0.62–0.69 | 🟢&nbsp;**259–264** | 242–249 | 239–244 |
-| ~30K | 🟢&nbsp;**3.7** | 4.2 | 4.1–4.3 | 🟢&nbsp;**244–267** | 240–253 | 248–255 |
-| ~122K | — | 17.2–18.3 | — | — | 233–236 | — |
-| ~245K | — | 🟢&nbsp;**33–37** | 36–37 | — | 197–218 | 🟢&nbsp;**215–219** |
-| ~492K | — | — | 79–85 | — | — | 196–210 |
-
-</details>
-
-<p align="center">
-  <img src="docs/assets/dioptase-tables/context-memory.svg" alt="Memory at 32K, 256K and 512K. After the longest prompts, on a PC with 63.7 GiB of RAM. The same table follows as text." width="100%" />
-</p>
-
-<details>
-<summary>Memory at 32K, 256K and 512K as text</summary>
-
-| Context | Engine VRAM, MiB | Card peak, MiB | Card free, MiB | Pinned RAM, MiB | Engine RAM, GiB | Free RAM, GiB |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 32K | 🟢&nbsp;**19,211–19,215** | 20,799 | 3,761 | 🟢&nbsp;**18,442** | 🟢&nbsp;**36.0** | 🟢&nbsp;**19.4** |
-| 256K | 19,559–19,563 | 🟢&nbsp;**20,769** | 🟢&nbsp;**3,791** | 21,082 | 43.2–46.4 | 12.7 |
-| 512K ◇ | 19,954–19,958 | 21,678 | 2,882 | 23,722 | 45.5–51.4 | 10.1 |
-
-</details>
-
-*A range is the lower and the higher of 2 starts, or of every run of that size for the first token. ◇ The two 512K starts are four hours apart, and the card's tuning was changed in between. A start between them was cut off by a PC reset and is not counted. The ~30K prompt was slightly shorter at 32K, so its first token is not a like-for-like win. Free RAM is the lowest reading at the end of a run. It went down to 8.7 GiB during the 512K runs.*
+*After the switch, a 32,751-token prompt was read at 7,758 tok/s and its hidden fact was found. A picture question was also answered correctly. Some experts in RAM are an accepted cost: this setup always keeps 1,540 of 10,240 there. If the card overfills, steps get 40 to 52% longer, [measured at 32K](#experts-on-the-card). A 492K prompt was not repeated with vision on.*
 
 ### 30 minutes at 128K
 
@@ -402,28 +337,122 @@ MTP with all experts, 1 start. Three coding tasks repeat, which suits a drafter,
 
 </details>
 
-### The daily server, 32K against 128K
+---
 
-The plain `8efa7e9` build with normal desktop apps open. Only `--max-context` changed. One start each.
+## Windows Benchmarks
+
+Speed at 32K, the drafters, vision and the output checks. Same PC and same marks as above.
 
 <p align="center">
-  <img src="docs/assets/dioptase-tables/daily-server.svg" alt="The daily server, 32K against 128K. Plain 8efa7e9 build, desktop apps open, one start each. The same table follows as text." width="100%" />
+  <img src="docs/assets/dioptase-windows-benchmarks.svg" alt="Dioptase benchmark dashboard: writing speed, step time, speed by prompt size and video memory on one RX 7900 XTX" width="100%" />
+</p>
+
+### 32K context
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/32k.svg" alt="32K context. BetterBench median and decode step. The same table follows as text." width="100%" />
 </p>
 
 <details>
-<summary>The daily server, 32K against 128K as text</summary>
+<summary>32K context as text</summary>
 
-| Reading | 32K | 128K |
-| --- | ---: | ---: |
-| Decode step, 3 readings | 🟢&nbsp;**10.39 / 10.16 / 10.18 ms** | 10.29 / 10.18 / 10.40 ms |
-| Writing (BetterBench) | 262.4 tok/s | 🟢&nbsp;**274.7 tok/s** |
-| 8K prefill | 6,640 tok/s | 🟢&nbsp;**6,909 tok/s** |
-| Engine VRAM | 🟢&nbsp;**19,215 MiB** | 19,362 MiB |
-| Lowest free RAM | 🟢&nbsp;**9.8 GiB** | 8.1 GiB |
+| Setup | Experts in VRAM | Step, ms | Writing, tok/s | Against Strata | 8K prefill, tok/s | Engine VRAM, MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strata 0.1.85, MTP *(20 Dec)* | — | — | 145.8 | — | 526 | — |
+| Windows branch, template settings *(20 Dec)* | 9,000 | — | 210.9 | +45% | 4,465 | — |
+| **Daily setup:** DFlash2, window 6 † | 8,700 | 11.03 | 272 | +87% | 🟢&nbsp;**6,654** ‡ | 🟢&nbsp;**19,211** |
+| MTP, window 5 † | 8,700 | 9.98 | 272 | +87% | — | 19,509 |
+| DFlash2, window 6 † | 10,240 (all) | 10.38 | 297 | +104% | — | 21,719 |
+| **MTP, window 5** † | 10,240 (all) | 🟢&nbsp;**9.54** | 🟢&nbsp;**303** | 🟢&nbsp;**+108%** | — | 22,017 |
 
 </details>
 
-*These steps come from a short fixed prompt, so do not compare them with the 32K table. The differences in step time, writing and reading are within what one start can move. On this server a 121,163-token prompt was read at 7,156 tok/s and answered at 183 tok/s.*
+*† Average of 3 fresh server starts, on a lab build: the `windows-7900xtx` code at `8efa7e9` plus optional kernel variants that were switched off. All experts in VRAM is not yet measured on the plain build. Between identical starts the step time moves by about 2% and the BetterBench median by up to 9%, so compare step time first. A dash means not measured in that round. Writing is the BetterBench median. ‡ Measured 20 Dec on the plain build.*
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/every-start.svg" alt="Every start. 32K context, three fresh server starts per setup. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>Every start as text</summary>
+
+| Setup † | Step ms, start 1 | Start 2 | Start 3 | tok/s, start 1 | Start 2 | Start 3 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Daily setup: DFlash2, 8,700 experts | 11.05 | 11.09 | 10.94 | 269.0 | 270.2 | 276.9 |
+| MTP, 8,700 experts | 10.09 | 10.00 | 9.84 | 268.8 | 274.9 | 273.3 |
+| DFlash2, all experts | 10.51 | 10.34 | 10.30 | 297.4 | 295.2 | 298.3 |
+| **MTP, all experts** | 🟢&nbsp;**9.53** | 🟢&nbsp;**9.59** | 🟢&nbsp;**9.49** | 🟢&nbsp;**299.7** | 🟢&nbsp;**298.3** | 🟢&nbsp;**311.8** |
+
+</details>
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/tokens.svg" alt="Tokens per step and a 1,500-token answer. 32K context, average of 3 starts. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>Tokens per step and a 1,500-token answer as text</summary>
+
+| Setup † | Tokens per step | ms per token | After a long prompt | After a short prompt |
+| --- | ---: | ---: | ---: | ---: |
+| Daily setup: DFlash2, 8,700 experts | 🟢&nbsp;**2.76** | 4.00 | 5.52 s | 6.87 s |
+| MTP, 8,700 experts | 2.54 | 3.93 | 5.25 s | 6.59 s |
+| DFlash2, all experts | 2.75 | 3.77 | 5.38 s | 6.53 s |
+| **MTP, all experts** | 2.65 | 🟢&nbsp;**3.60** | 🟢&nbsp;**5.01 s** | 🟢&nbsp;**5.94 s** |
+
+</details>
+
+### Experts on the card
+
+MTP at 32K. 500 experts cost about 815 MiB, and most of the gain arrives only with all of them on the card.
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/expert-cap.svg" alt="Experts on the card. MTP at 32K. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>Experts on the card as text</summary>
+
+| Experts in VRAM | Starts | Step, ms | ms per token | Long / short answer, s | Engine VRAM, MiB |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 8,700 | 3 | 9.98 | 3.93 | 5.25 / 6.59 | 🟢&nbsp;**19,509** |
+| 9,200 | 1 | 9.83 | 3.92 | 5.11 / 6.78 | 20,323 |
+| 9,700 | 1 | 10.06 | 3.78 | 5.13 / 6.36 | 21,137 |
+| **10,240 (all)** | 3 | 🟢&nbsp;**9.54** | 🟢&nbsp;**3.60** | 🟢&nbsp;**5.01 / 5.94** | 22,017 |
+
+</details>
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/overflow.svg" alt="What happens when they do not fit. 20 December, DFlash2, 32K. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>What happens when they do not fit as text</summary>
+
+| Run | Over the card's 24,560 MiB | Step, ms | Control, ms | Slower by |
+| --- | ---: | ---: | ---: | ---: |
+| 9,599 of 10,240 experts loaded | about 1,140 MiB | 17.73 | 🟢&nbsp;**11.78** | 51% |
+| All 10,240 loaded | about 1,200 MiB | 16.44 | 🟢&nbsp;**11.76 / 11.81** | about 40% |
+
+</details>
+
+### What a drafter adds
+
+All experts on the card, 32K, 1 start each. The engine's own suffix lookup stayed on in the first row.
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/drafter.svg" alt="What a drafter adds. All experts on the card, 32K, 1 start each, writing in tok/s. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>What a drafter adds as text</summary>
+
+| Setup † | Short prompt, tok/s | ~3.9K | ~28.6K | Tokens per step | Gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| No draft model | 160 | 181 | 177 | 1.02 / 1.26 / 1.31 | — |
+| DFlash2 Q8 | 217 | 265 | 273 | 🟢&nbsp;**2.13** / 2.95 / 2.96 | +36 / +46 / +54% |
+| **MTP** | 🟢&nbsp;**239** | 🟢&nbsp;**298** | 🟢&nbsp;**292** | 2.11 / 🟢&nbsp;**2.96** / 🟢&nbsp;**3.15** | 🟢&nbsp;**+49 / +65 / +65%** |
+
+</details>
 
 ### Vision
 
@@ -472,29 +501,6 @@ The daily server also reads pictures. The picture reader runs on the CPU, so all
 </details>
 
 *The reader takes about 0.9 GB of RAM. It is `strata-vision`, built for the CPU from `terminal/tools/vision` of the same code, with the `mmproj-F16.gguf` file of the base model. In the server's config it is one `vision` section: `gpu` false, `max_tokens` 1024, `threads` 16.*
-
-### Decision: 512K with vision
-
-The daily server has run at **512K context with vision** since 21 December 2026. It writes about as fast as at 128K, and the price is about 4 GiB more pinned RAM. That leaves enough RAM on this 64 GB PC. All other settings stay the same.
-
-<p align="center">
-  <img src="docs/assets/dioptase-tables/daily-512k.svg" alt="The daily server, 128K against 512K. Both with vision, plain 8efa7e9 build, one start each. The same table follows as text." width="100%" />
-</p>
-
-<details>
-<summary>The daily server, 128K against 512K as text</summary>
-
-| Reading | 128K, vision | 512K, vision |
-| --- | ---: | ---: |
-| Decode step at start | 🟢&nbsp;**9.96 ms** | 10.03 ms |
-| Experts in VRAM | 🟢&nbsp;**8,700** | 🟢&nbsp;**8,700** |
-| Free VRAM after load | 🟢&nbsp;**3,949 MiB** | 3,415 MiB |
-| KV cache in pinned RAM | 🟢&nbsp;**1.29 GiB** | 5.16 GiB |
-| Free RAM, idle | 🟢&nbsp;**19.2 GiB** | 16.7 GiB |
-
-</details>
-
-*After the switch, a 32,751-token prompt was read at 7,758 tok/s and its hidden fact was found. A picture question was also answered correctly. Some experts in RAM are an accepted cost: this setup always keeps 1,540 of 10,240 there. If the card overfills, steps get 40 to 52% longer, [measured at 32K](#experts-on-the-card). A 492K prompt was not repeated with vision on.*
 
 ### Output checks
 
