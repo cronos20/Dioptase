@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="#benchmarks">Benchmarks</a> ·
+  <a href="#all-benchmarks">Benchmarks</a> ·
   <a href="#32k-256k-and-512k-context">512K Context</a> ·
   <a href="#prefill">Prefill</a> ·
   <a href="#vision">Vision</a> ·
@@ -36,7 +36,7 @@
 
 ---
 
-## Benchmarks
+## All Benchmarks
 
 Every setup and every context size on one card: how fast it writes, how fast it reads a prompt, and what it costs in memory.
 
