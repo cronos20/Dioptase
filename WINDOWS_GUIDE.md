@@ -63,6 +63,14 @@ The template uses the exact settings of the tested build:
 These settings are read only when `build-hip-win` is created. To change one later, delete
 `C:\AI\Carnelian\build-hip-win` first.
 
+Two notes from a build on a second PC (2026-12-20, the build behind the
+[RX 7900 XTX tuning sweep](docs/bench-results/2026-12-20-community-rx7900xtx-windows-sc117-dflash2-tuning/README.md)):
+
+- **Visual Studio 2026 Build Tools work.** The build did not find them by itself there. Setting `STRATA_VS` in the
+  template to `C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools` fixed it.
+- **To limit the compile jobs**, run `set CMAKE_BUILD_PARALLEL_LEVEL=6` in the Command Prompt before the build. That
+  PC built with 6 jobs while another model server stayed loaded.
+
 ## 5. Put the engine where the config looks for it
 
 The config template runs `C:\AI\Carnelian\dist\eng\strata.exe`. Copy the **contents** of
