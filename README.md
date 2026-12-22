@@ -7,6 +7,7 @@
   <a href="#prefill">Prefill</a> ·
   <a href="#long-context-64k-and-128k">128K Context</a> ·
   <a href="#32k-256k-and-512k-context">512K Context</a> ·
+  <a href="#vision">Vision</a> ·
   <a href="#where-a-step-goes">Bottlenecks</a> ·
   <a href="#windows-settings">Settings</a> ·
   <a href="#progress">Progress</a> ·
@@ -18,8 +19,10 @@
 > **Dioptase** is a fork of [Carnelian](https://github.com/android-imdad/Carnelian), which is itself a fork of [Strata](https://github.com/Niko1221/Strata). It records how far one **AMD Radeon RX 7900 XTX** (`gfx1100`, 24 GB) on **Windows 11** can be pushed with **Qwen4-35B-A3B**: every number below was measured on one PC, with its settings and limits next to it. The engine work is Carnelian's and Strata's. This page adds the Windows tuning and the measurements.
 
 <details>
-<summary><b>What's New</b> — 21 December 2026: all experts in VRAM, MTP against DFlash2, context up to 512K</summary>
+<summary><b>What's New</b> — 21 December 2026: 512K context and vision on the daily server, all experts in VRAM, MTP against DFlash2</summary>
 
+- **21 Dec 2026, daily server on 512K with vision:**
+  - The daily server now runs at 512K context and reads pictures: **8 of 8** test questions right, text speed unchanged. ([Vision](#vision), [decision](#decision-512k-with-vision))
 - **21 Dec 2026, 256K and 512K context:**
   - The daily setup writes at the same speed from 32K to 512K context. A prompt of about 492,000 tokens is read at **5,745 to 5,885 tok/s** and answered at 196 to 210 tok/s. ([Tables](#32k-256k-and-512k-context))
 - **21 Dec 2026, all experts in VRAM and 128K context:**
@@ -422,6 +425,77 @@ The plain `8efa7e9` build with normal desktop apps open. Only `--max-context` ch
 
 *These steps come from a short fixed prompt, so do not compare them with the 32K table. The differences in step time, writing and reading are within what one start can move. On this server a 121,163-token prompt was read at 7,156 tok/s and answered at 183 tok/s.*
 
+### Vision
+
+The daily server also reads pictures. The picture reader runs on the CPU, so all the video memory stays with the model. It answered **8 of 8** test questions correctly, and text speed did not change beyond normal variation. Measured on 21 December 2026 on the daily setup with 128K context, one start, thinking high.
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/vision-pictures.svg" alt="Picture tests. Daily setup with vision, 128K, one start. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>Picture tests as text</summary>
+
+| Picture test | Expected | Result | Image tokens | First token, s | Writing, tok/s |
+| --- | --- | :---: | ---: | ---: | ---: |
+| Four coloured squares | 4 colours in the right places | ✅ | 256 | 1.57 | 252 |
+| Screenshot with small text and numbers | 6 lines, word for word | ✅ | 140 | 0.87 | 301 |
+| Bar chart | 5 labels and values | ✅ | 247 | 1.55 | 300 |
+| Count two kinds of shapes | 7 circles, 4 squares | ✅ | 247 | 1.53 | 367 |
+| Small photo collage, 280 × 175 pixels | 3 scenes described | ✅ | 45 | 0.43 | 237 |
+| Two pictures, find the difference | The one changed colour | ✅ | 512 | 1.61 | 308 |
+| Follow-up question on the chart | Highest, lowest, difference | ✅ | cached | 0.18 | 294 |
+| Plain sum right after, 47 × 86 | 4,042 | ✅ | — | 0.14 | 400 |
+
+</details>
+
+*The expected answers were written before the test. First token includes reading the picture. The follow-up reused the picture from the cache.*
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/vision-speed.svg" alt="Text speed with and without vision. Daily setup, 128K, one start each. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>Text speed with and without vision as text</summary>
+
+| Reading | Without vision | With vision |
+| --- | ---: | ---: |
+| Decode step | 9.83–9.94 ms | 🟢&nbsp;**9.82–9.93 ms** |
+| Writing (BetterBench) | 🟢&nbsp;**275.6 tok/s** | 272.0 tok/s |
+| First token, short prompt | 165 ms | 🟢&nbsp;**164 ms** |
+| 2K prefill | 5,003 tok/s | 🟢&nbsp;**5,063 tok/s** |
+| 8K prefill | 6,815 tok/s | 🟢&nbsp;**6,830 tok/s** |
+| 16K prefill | 7,246 tok/s | 🟢&nbsp;**7,253 tok/s** |
+| Free VRAM after load | 🟢&nbsp;**3,973 MiB** | 3,949 MiB |
+| Free RAM | 🟢&nbsp;**20.0 GiB** | 19.2 GiB |
+
+</details>
+
+*The reader takes about 0.9 GB of RAM. It is `strata-vision`, built for the CPU from `terminal/tools/vision` of the same code, with the `mmproj-F16.gguf` file of the base model. In the server's config it is one `vision` section: `gpu` false, `max_tokens` 1024, `threads` 16.*
+
+### Decision: 512K with vision
+
+The daily server has run at **512K context with vision** since 21 December 2026. It writes about as fast as at 128K, and the price is about 4 GiB more pinned RAM. That leaves enough RAM on this 64 GB PC. All other settings stay the same.
+
+<p align="center">
+  <img src="docs/assets/dioptase-tables/daily-512k.svg" alt="The daily server, 128K against 512K. Both with vision, plain 8efa7e9 build, one start each. The same table follows as text." width="100%" />
+</p>
+
+<details>
+<summary>The daily server, 128K against 512K as text</summary>
+
+| Reading | 128K, vision | 512K, vision |
+| --- | ---: | ---: |
+| Decode step at start | 🟢&nbsp;**9.96 ms** | 10.03 ms |
+| Experts in VRAM | 🟢&nbsp;**8,700** | 🟢&nbsp;**8,700** |
+| Free VRAM after load | 🟢&nbsp;**3,949 MiB** | 3,415 MiB |
+| KV cache in pinned RAM | 🟢&nbsp;**1.29 GiB** | 5.16 GiB |
+| Free RAM, idle | 🟢&nbsp;**19.2 GiB** | 16.7 GiB |
+
+</details>
+
+*After the switch, a 32,751-token prompt was read at 7,758 tok/s and its hidden fact was found. A picture question was also answered correctly. Some experts in RAM are an accepted cost: this setup always keeps 1,540 of 10,240 there. If the card overfills, steps get 40 to 52% longer, [measured at 32K](#experts-on-the-card). A 492K prompt was not repeated with vision on.*
+
 ### Output checks
 
 <p align="center">
@@ -542,7 +616,8 @@ One decode step with DFlash2, measured with the engine's timers on (12.8 ms with
 | `STRATA_EXPERT_SLOTS_MAX` | `8700` | not set | The cap protects a desktop in use. All experts need a clean one |
 | `STRATA_XTX_FUSE` | `169225346` | `169225858` | The Windows guide's value for each drafter |
 | `STRATA_PREFILL_CPU_SHARE` | `0` | `0` | Keeps the CPU out of prompt reading |
-| `--max-context` | `131072` | `131072` | 128K at the speed of 32K |
+| `--max-context` | `524288` | `131072` | 512K writes at the speed of 32K. MTP is not measured above 128K |
+| `vision` section | on, CPU | off | Reads pictures and uses no video memory for the reader |
 | `--kv-resident` | `32768` | `32768` | The rest of the KV cache is staged from RAM |
 | `--vram-reserve-mib` | `1024` | `1024` | 768 was slower in one run |
 | `--prefill` | `auto:16384` | `auto:16384` | Plain `auto` is the fallback |
@@ -573,6 +648,8 @@ One decode step with DFlash2, measured with the engine's timers on (12.8 ms with
 | Tried without a gain | ✅ | Merged expert launches, DFlash2 windows 5 and 8, MTP window 4, MTP min-p 0.3 and 0.7 |
 | 256K and 512K context, daily setup | ✅ | 272 to 283 tok/s at every size. 492K tokens read at 5,745 to 5,885 tok/s |
 | Second 512K start | ✅ | Repeated after a PC reset. The cause of the reset is not known |
+| Vision on the daily server | ✅ | 8 of 8 test questions right, text speed unchanged |
+| Daily server on 512K with vision | ✅ | 10.03 ms per step against 9.96 at 128K |
 | All experts on the plain build with desktop apps open | ⏳ | Not measured |
 
 </details>
@@ -585,7 +662,7 @@ One decode step with DFlash2, measured with the engine's timers on (12.8 ms with
 | --- | --- |
 | 1. Use the Windows code | Branch [`windows-7900xtx`](https://github.com/cronos20/Dioptase/tree/windows-7900xtx). The branch you are reading follows Carnelian's Linux line |
 | 2. Build and set up | [`WINDOWS_GUIDE.md`](https://github.com/cronos20/Dioptase/blob/windows-7900xtx/WINDOWS_GUIDE.md) |
-| 3. Apply the daily setup | [`config.json`](https://github.com/cronos20/Dioptase/blob/de11d4a92027f47bb770b26847064d2f2c0dbd89/docs/bench-results/2026-12-20-community-rx7900xtx-windows-sc117-dflash2-tuning/config.json), with `--max-context 131072` for 128K |
+| 3. Apply the daily setup | [`config.json`](https://github.com/cronos20/Dioptase/blob/de11d4a92027f47bb770b26847064d2f2c0dbd89/docs/bench-results/2026-12-20-community-rx7900xtx-windows-sc117-dflash2-tuning/config.json), with `--max-context 524288` for 512K, or `131072` to save about 4 GiB of RAM. For pictures, add the [vision section](#vision) |
 | 4. Try the faster arms | [Configuration table](https://github.com/cronos20/Dioptase/blob/de11d4a92027f47bb770b26847064d2f2c0dbd89/docs/bench-results/2026-12-21-community-rx7900xtx-windows-sc117-all-experts-mtp-128k/README.md#configuration) on the results page |
 
 > [!TIP]
