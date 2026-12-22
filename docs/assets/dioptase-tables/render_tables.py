@@ -3,7 +3,7 @@
 
 The text tables in README.md are the source: edit a table there, then run
     python3 docs/assets/dioptase-tables/render_tables.py
-from the repository root. A cell marked with a green dot becomes the highlighted cell.
+from the repository root. It also draws the poster, see render_poster.py. A cell marked with a green dot becomes the highlighted cell.
 """
 import re
 from html import escape, unescape
@@ -246,6 +246,8 @@ def main():
             body.append([c.strip() for c in l.strip().strip("|").split("|")])
         draw(name, body[0], body[2:], title, sub, bars, cols, breaks)
         print(f"{name}.svg")
+    import render_poster
+    render_poster.main(src)
 
 
 if __name__ == "__main__":
