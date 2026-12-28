@@ -1,0 +1,26 @@
+[
+  {
+    "id": "speed-coding-01",
+    "prompt": "Write a verbose, fully tested Python function named `lru_ttl_cache` that implements an LRU cache with per-entry TTL expiry. Requirements: full type hints, a detailed docstring, O(1) get/put built on collections.OrderedDict, constructor args maxsize and default_ttl, thread safety via threading.Lock, explicit eviction and expiry counters, and a stats() method returning hits, misses, evictions, and expirations. Then write a unittest.TestCase with at least eight tests covering eviction order, TTL expiry using an injectable clock, concurrent access, and stats on an empty cache. Close with a short complexity table and two usage examples."
+  },
+  {
+    "id": "speed-coding-02",
+    "prompt": "Implement a verbose, fully tested Python function named `flatten_nested` that takes an arbitrarily nested list, tuple, or dict and returns a flat list of (path, value) pairs, where path is a tuple of integer indices and string keys. Requirements: type hints, docstring, a max_depth cutoff, a custom separator for dict keys, graceful handling of cycles via an id-based visited set, and a documented error for unsupported leaf types. Then write a unittest.TestCase with at least eight tests including empty containers, deep nesting, mixed dict/list structures, cycles, and the depth cutoff. Finish with a complexity note and three worked examples."
+  },
+  {
+    "id": "speed-business-01",
+    "prompt": "Draft a formal internal status memo, roughly 650 words, announcing a two-week slip in the Q3 billing migration. Include: a one-line subject and header block with To/From/Date, a blunt executive summary, root cause in plain language, the revised milestone table with dates, budget impact, three risks with owners and mitigations, what each of engineering, support, and finance must do this week, and a decision request with a deadline. Use restrained, confident prose, no jargon, and no filler apologies."
+  },
+  {
+    "id": "speed-business-02",
+    "prompt": "Compose a persuasive one-page proposal, about 600 words, to a skeptical CFO for consolidating four overlapping vendor analytics contracts into one. Structure it as: the problem in dollar terms, current spend breakdown, the proposed consolidation, a 12-month payback estimate with stated assumptions, migration plan in three phases, risks and rollback, and a clear ask with a signature block. Anticipate two objections and answer each in a short rebuttal paragraph. Keep it concrete, numeric, and free of marketing fluff."
+  },
+  {
+    "id": "speed-data-01",
+    "prompt": "Produce a single valid JSON array of exactly 40 employee records, no prose before or after. Every object must have these keys in this order: id (EMP-1001 upward, sequential), full_name, department drawn from Engineering, Sales, Support, Finance, Legal; role, manager_id referencing another id in the array or null, salary_usd as an integer, currency always 'USD', hire_date as ISO 8601 between 2015-01-01 and 2024-12-31, remote boolean, office in one of Austin, Berlin, Toronto, Singapore, and performance_rating an integer 1-5. Ensure at least one manager is referenced by three or more reports, at least six records have manager_id null, and no duplicate names."
+  },
+  {
+    "id": "speed-data-02",
+    "prompt": "Generate a pipe-delimited Markdown table with a header row and exactly 30 data rows, plus a short legend beneath it. Columns: region, quarter, units_sold, revenue_usd, returns, return_rate_pct, margin_pct, and status. Regions cycle through NA, EMEA, APAC, LATAM; quarters run 2023-Q1 through 2024-Q4 in order. Numbers must be internally consistent: return_rate_pct equals returns divided by units_sold rounded to one decimal, margin_pct stays between 8 and 45, and status is 'healthy' when margin_pct is at least 25, 'watch' between 15 and 24.9, and 'at_risk' below 15. Right-align numeric columns and show no thousands separators."
+  }
+]

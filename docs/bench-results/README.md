@@ -4,7 +4,7 @@ Raw results and short reports from measurement runs, one folder per run, named b
 the Strata version, hardware and method of its own day, and none is a statement about a later release. Current numbers are in the
 [docs](../README.md) and the [README](../../README.md); how to measure is in [BENCHMARK_PROTOCOL.md](../BENCHMARK_PROTOCOL.md).
 
-This page is built by `python tools/bench_results_index.py` (`--check` fails when a folder is missing from it). 194 folders and 3 loose files, 2735 files in all.
+This page is built by `python tools/bench_results_index.py` (`--check` fails when a folder is missing from it). 195 folders and 3 loose files, 2750 files in all.
 
 
 ## 2026-09
@@ -220,6 +220,7 @@ This page is built by `python tools/bench_results_index.py` (`--check` fails whe
 | [2026-12-09-community-rx-7900-xtx-qwen4-35b-128k](2026-12-09-community-rx-7900-xtx-qwen4-35b-128k/) | Community benchmark on AMD Radeon RX 7900 XTX | 3 |
 | [2026-12-12-community-rx-7900-xtx-qwen4-35b-a3b-gsq-rco-iq3-s](2026-12-12-community-rx-7900-xtx-qwen4-35b-a3b-gsq-rco-iq3-s/) | Community benchmark on AMD Radeon RX 7900 XTX | 2 |
 | [2026-12-15-community-rx-7900-xtx-qwen4-35b-a3b-gsq-rco-iq3-s](2026-12-15-community-rx-7900-xtx-qwen4-35b-a3b-gsq-rco-iq3-s/) | Community benchmark on AMD Radeon RX 7900 XTX | 2 |
+| [2026-12-27-community-rx7900xtx-windows-sc117-16k-1m](2026-12-27-community-rx7900xtx-windows-sc117-16k-1m/) | RX 7900 XTX on Windows · SC117 from 16K to one million input tokens | 15 |
 
 ## Loose files
 
