@@ -1,0 +1,33 @@
+phase,input_tokens,tool,samples,peak_vram_mib,peak_ram_gib,min_available_gib,peak_gpu_temp_c,peak_gpu_w
+main,16384,AIPerf,6,22142,56.3,7.384,40,443
+main,16384,EvalScope,4,22155,55.9,7.787,41,357
+main,32768,AIPerf,7,22143,56.4,7.288,43,461
+main,32768,EvalScope,5,22142,55.9,7.759,43,360
+main,65536,AIPerf,9,22123,56.5,7.116,45,452
+main,65536,EvalScope,6,22107,56.0,7.7,43,362
+main,131072,AIPerf,13,22110,56.5,7.114,46,446
+main,131072,EvalScope,6,22107,56.0,7.614,44,365
+main,262144,AIPerf,20,22121,56.6,7.085,47,448
+main,262144,EvalScope,7,22110,56.1,7.556,44,365
+main,524288,AIPerf,41,22122,56.7,6.968,48,446
+main,524288,EvalScope,8,22146,55.8,7.798,37,368
+main,1000000,AIPerf,91,22161,56.5,7.195,48,463
+main,1000000,EvalScope,9,22147,56.0,7.671,37,381
+main,1048056,AIPerf,97,22165,56.6,7.063,47,454
+main,1048056,EvalScope,10,22149,55.8,7.859,39,378
+fresh repeats,16384,EvalScope,2,22142,55.3,8.368,35,447
+fresh repeats,32768,EvalScope,3,22145,55.5,8.201,37,444
+fresh repeats,65536,EvalScope,5,22167,55.5,8.134,41,449
+fresh repeats,131072,EvalScope,8,22158,55.5,8.124,45,455
+fresh repeats,262144,EvalScope,16,22145,55.6,8.039,47,449
+fresh repeats,524288,EvalScope,34,22145,55.7,7.962,48,447
+fresh repeats,1000000,EvalScope,83,22146,55.8,7.82,48,450
+fresh repeats,1048056,EvalScope,89,22144,55.8,7.851,48,480
+fresh repeats,16384,AIPerf,3,22730,56.3,7.351,31,307
+fresh repeats,32768,AIPerf,3,22709,56.0,7.57,36,446
+fresh repeats,65536,AIPerf,6,22435,56.1,7.641,40,446
+fresh repeats,131072,AIPerf,8,22698,56.2,7.435,44,447
+fresh repeats,262144,AIPerf,16,22731,56.3,7.399,47,466
+fresh repeats,524288,AIPerf,35,22724,56.8,6.845,48,453
+fresh repeats,1000000,AIPerf,86,22452,56.4,7.195,48,455
+fresh repeats,1048056,AIPerf,92,22446,56.6,7.219,47,447

@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="#all-benchmarks">Benchmarks</a> ·
+  <a href="#16k-to-1m-input-tokens">16K to 1M</a> ·
   <a href="#32k-256k-and-512k-context">512K Context</a> ·
   <a href="#prefill">Prefill</a> ·
   <a href="#vision">Vision</a> ·
@@ -18,7 +19,9 @@
 > **Dioptase** is a fork of [Carnelian](https://github.com/android-imdad/Carnelian), which is itself a fork of [Strata](https://github.com/Niko1221/Strata). It records how far one **AMD Radeon RX 7900 XTX** (`gfx1100`, 24 GB) on **Windows 11** can be pushed with **Qwen4-35B-A3B**: every number below was measured on one PC, with its settings and limits next to it. The engine work is Carnelian's and Strata's. This page adds the Windows tuning and the measurements.
 
 <details>
-<summary><b>What's New</b> — 21 December 2026: 512K context and vision on the daily server, all experts in VRAM, MTP against DFlash2</summary>
+<summary><b>What's New</b> — 27 December 2026 · 16K to one million input tokens</summary>
+
+- **27 Dec 2026** — At exactly one million input tokens, SC117 generated **183.5 tok/s**. A separate image and recall test passed at 1,041,518 tokens. [Speed tests](#16k-to-1m-input-tokens) · [Recall and vision](docs/bench-results/2026-12-27-community-rx7900xtx-windows-sc117-16k-1m/README.md#recall-and-vision)
 
 - **21 Dec 2026, daily server on 512K with vision:**
   - The daily server now runs at 512K context and reads pictures: **8 of 8** test questions right, text speed unchanged. ([Vision](#vision), [decision](#decision-512k-with-vision))
@@ -38,7 +41,21 @@
 
 ## All Benchmarks
 
-Every setup and every context size on one card: how fast it writes, how fast it reads a prompt, and what it costs in memory.
+### 16K to 1M input tokens
+
+At **1,000,000 input tokens**, SC117 generated a median **183.5 tok/s**. Individual 512-token replies ranged from **139.7 to 208.8 tok/s**. The first token arrived after **244.41 seconds** for a new prompt and **1.30 seconds** when the server could reuse 999,616 tokens. At the largest input of **1,048,056 tokens**, median generation was **170.7 tok/s**.
+
+<p align="center">
+  <img src="docs/bench-results/2026-12-27-community-rx7900xtx-windows-sc117-16k-1m/speed.svg" alt="Generation speed and time to first token from 16,384 to 1,048,056 input tokens. The linked report includes the data table." width="100%" />
+</p>
+
+NVIDIA AIPerf and EvalScope Perf sent **112 requests** to one RX 7900 XTX on Windows. Each size used the same experimental 1,048,576-token window with YaRN at 4×. The daily server remains at 512K with vision. A separate check returned all 13 requested fields across three million-token prompts, including an image code.
+
+[Full tables and method](docs/bench-results/2026-12-27-community-rx7900xtx-windows-sc117-16k-1m/README.md) · [96 main requests](docs/bench-results/2026-12-27-community-rx7900xtx-windows-sc117-16k-1m/requests.csv) · [16 fresh reads](docs/bench-results/2026-12-27-community-rx7900xtx-windows-sc117-16k-1m/fresh.csv) · [Reproduction steps](docs/bench-results/2026-12-27-community-rx7900xtx-windows-sc117-16k-1m/README.md#verify-and-repeat)
+
+### Earlier runs at 32K to 512K
+
+The December 20–21 tests below varied the configured context window. The new tests above vary the amount of text actually sent. The workloads and GPU settings also differ.
 
 <p align="center">
   <img src="docs/assets/dioptase-tables/all-benchmarks.svg" alt="Poster with every benchmark: writing speed, step time, prefill, first token, video memory and free RAM for 32 runs from 32K to 512K context. The same numbers follow as text." width="100%" />
@@ -391,7 +408,7 @@ The daily server has run at **512K context with vision** since 21 December 2026.
 
 </details>
 
-*After the switch, a 32,751-token prompt was read at 7,758 tok/s and its hidden fact was found. A picture question was also answered correctly. Some experts in RAM are an accepted cost: this setup always keeps 1,540 of 10,240 there. If the card overfills, steps get 40 to 52% longer, [measured at 32K](#experts-on-the-card). A 492K prompt was not repeated with vision on.*
+*After the switch, a 32,751-token prompt was read at 7,758 tok/s and its hidden fact was found. A picture question was also answered correctly. Some experts in RAM are an accepted cost: this setup always keeps 1,540 of 10,240 there. If the card overfills, steps get 40 to 52% longer, [measured at 32K](#experts-on-the-card). The December 21 run ended before a 492K vision test. [A later test](docs/bench-results/2026-12-27-community-rx7900xtx-windows-sc117-16k-1m/README.md#recall-and-vision) returned five row values and an image code correctly at 492,164 input tokens.*
 
 </details>
 
@@ -737,6 +754,8 @@ One decode step with DFlash2, measured with the engine's timers on (12.8 ms with
 ---
 
 ## Windows Settings
+
+The table describes the December 20–21 runs. The [December 27 settings](docs/bench-results/2026-12-27-community-rx7900xtx-windows-sc117-16k-1m/README.md#hardware-and-model) include the experimental 1M window and a different GPU tuning profile.
 
 <p align="center">
   <img src="docs/assets/dioptase-tables/settings.svg" alt="Windows settings. What the daily server runs, and what the fastest arm changes. The same table follows as text." width="100%" />

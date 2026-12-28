@@ -1,0 +1,139 @@
+[
+  {
+    "test": "vision_492k",
+    "window": 524288,
+    "reasoning_effort": "high",
+    "input_tokens": 492164,
+    "output_tokens": 390,
+    "reused_tokens": 0,
+    "total_seconds": 92.2922,
+    "prefill_tps": 5471.0,
+    "engine_tps": 262.3,
+    "finish": "stop",
+    "matched_fields": 6,
+    "expected": {
+      "294808": 164197,
+      "270897": 856623,
+      "920130": 812500,
+      "197150": 819604,
+      "450060": 653567,
+      "image": "JX-3087"
+    },
+    "observed": {
+      "294808": 164197,
+      "270897": 856623,
+      "920130": 812500,
+      "197150": 819604,
+      "450060": 653567,
+      "image": "JX-3087"
+    }
+  },
+  {
+    "test": "smoke",
+    "window": 1048576,
+    "reasoning_effort": "high",
+    "input_tokens": 32410,
+    "output_tokens": 161,
+    "reused_tokens": 0,
+    "total_seconds": 4.9688,
+    "prefill_tps": 7273.8,
+    "engine_tps": 328.2,
+    "finish": "stop",
+    "matched_fields": 5,
+    "expected": {
+      "304832": 762121,
+      "650291": 167897,
+      "827339": 717056,
+      "708875": 449033,
+      "671312": 816663
+    },
+    "observed": {
+      "304832": 762121,
+      "650291": 167897,
+      "827339": 717056,
+      "708875": 449033,
+      "671312": 816663
+    },
+    "messages_sha256": "edecb154f5b66795edc011cb23de7813fd0c0e804f0ccbf1a4f3d1016c083026"
+  },
+  {
+    "test": "vision",
+    "window": 1048576,
+    "reasoning_effort": "high",
+    "input_tokens": 1041518,
+    "output_tokens": 300,
+    "reused_tokens": 0,
+    "total_seconds": 269.587,
+    "prefill_tps": 3902.1,
+    "engine_tps": 195.2,
+    "finish": "stop",
+    "matched_fields": 6,
+    "expected": {
+      "447837": 557450,
+      "774313": 915971,
+      "612189": 245612,
+      "728517": 499010,
+      "926269": 968968,
+      "image": "RK-7642"
+    },
+    "observed": {
+      "447837": 557450,
+      "774313": 915971,
+      "612189": 245612,
+      "728517": 499010,
+      "926269": 968968,
+      "image": "RK-7642"
+    },
+    "messages_sha256": "63a3e355203ddbb0b0296dc5e2773c155b959bf367e4b201049d358a8bca345f"
+  },
+  {
+    "test": "million",
+    "window": 1048576,
+    "reasoning_effort": "high",
+    "input_tokens": 1000220,
+    "output_tokens": 354,
+    "reused_tokens": 0,
+    "total_seconds": 246.7014,
+    "prefill_tps": 4087.2,
+    "engine_tps": 231.7,
+    "finish": "stop",
+    "matched_fields": 5,
+    "expected": {
+      "977221": 160799,
+      "207951": 190192,
+      "744401": 512600,
+      "856215": 560835,
+      "347545": 778537
+    },
+    "observed": {
+      "977221": 160799,
+      "207951": 190192,
+      "744401": 512600,
+      "856215": 560835,
+      "347545": 778537
+    },
+    "messages_sha256": "70d1341bf9c715a155cc9b108762a5dcefdff49a122f0072eab50362651ea570"
+  },
+  {
+    "test": "links",
+    "window": 1048576,
+    "reasoning_effort": "high",
+    "input_tokens": 1011641,
+    "output_tokens": 852,
+    "reused_tokens": 0,
+    "total_seconds": 253.5717,
+    "prefill_tps": 4060.6,
+    "engine_tps": 216.4,
+    "finish": "stop",
+    "matched_fields": 2,
+    "expected": {
+      "738959": 649395,
+      "113696": 795329
+    },
+    "observed": {
+      "738959": 649395,
+      "113696": 795329
+    },
+    "messages_sha256": "0ff0eaa24ae5353cb96d862e5001ec0a86b03e4b015a46b981e98e8b10f3a52e"
+  }
+]
