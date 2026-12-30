@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Dioptase · Stability benchmarks</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142827;--muted:#5f7172;--line:#dde5e3;--green:#00785e;--soft:#e3f5ee;--mono:Consolas,'Liberation Mono',monospace}
+body{margin:0;background:#f4f7f6;color:var(--ink);font:14px/1.5 'Segoe UI',Arial,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #cdd9d6;border-radius:8px;padding:9px 12px;min-width:0}
+button,select,input[type=checkbox],summary{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;line-height:20px;white-space:nowrap}
+button:hover,select:hover{background:#eff6f3;border-color:#a6c0b9}
+button.primary{background:var(--green);color:white;border-color:var(--green);padding:10px 17px}
+.primary:hover{background:#005d47}
+button.plain{padding:5px;border:0;background:transparent;color:var(--green)}
+button.plain:hover{background:var(--soft)}
+svg{display:block;flex-shrink:0}
+a{color:var(--green)}
+header{background:#102725;color:#fff}
+.wrap{width:min(1200px,92%);margin:auto}
+.flex,.pair,.actions,nav,.brand,.item{display:flex;align-items:center;gap:12px}
+.pair{justify-content:space-between}
+.actions{gap:8px;flex-wrap:wrap}
+.brand{font-size:21px;letter-spacing:-.8px;font-weight:650;gap:9px}
+nav{margin-right:auto;margin-left:4%;gap:28px}
+header button{background:none;border:0;padding:0;color:#b9cbc8;font-weight:500;border-radius:0}
+nav button{height:68px;position:relative}
+nav button.active,header button:hover{background:none;color:white}
+nav button.active:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:#51dbac}
+header .data{border:1px solid #45605d;padding:7px 11px;border-radius:7px;color:white}
+main{padding:34px 0 60px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3vw,33px);line-height:1.25;letter-spacing:-1.2px}
+h2{font-size:18px;letter-spacing:-.45px}
+h3{font-size:15px}
+p,small,.muted{color:var(--muted)}
+small,.small{font-size:12px}
+.subtitle{margin-top:8px;gap:10px;flex-wrap:wrap;color:#506764;font-size:14px}
+.subtitle b{font-weight:500}
+.dot{background:#a3b2b0;width:3px;height:3px;border-radius:50%}
+.panels{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;margin:26px 0 20px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;min-width:0;box-shadow:0 2px 3px #17373104}
+.pad{padding:22px 24px}
+.card select,.compact{padding:7px 10px;font-size:13px;font-weight:500}
+.card select{max-width:52%}
+.plot{width:100%;height:218px;overflow:visible;margin-top:8px}
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px;color:#536563;margin-top:5px}
+.key{display:inline-block;width:9px;height:9px;background:var(--green);border-radius:50%;margin-right:5px}
+#gauges{display:grid;gap:21px;margin:25px 0 20px}
+.track{height:9px;border-radius:5px;background:#ebf0ef;position:relative;margin-top:9px}
+.bar{height:100%;border-radius:5px;background:#0c9e7a}
+.tick{position:absolute;top:-3px;width:2px;height:15px;background:#bf4040;box-shadow:0 0 0 1px #fff}
+.warn{background:#df9c2b}
+.bad{background:#c64443}
+.ruler{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.metric{font:600 15px var(--mono)}
+.foot{padding-top:14px;border-top:1px solid var(--line)}
+.scroll{overflow:auto;border-radius:0 0 14px 14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap}
+td,th{padding:15px 17px;border-top:1px solid #e7ecea}
+th{font-size:12px;color:#536663;background:#f8faf9;font-weight:600}
+td:first-child,th:first-child{padding-left:24px}
+td:last-child{text-align:right;padding-right:22px}
+td small{display:block;margin-top:2px}
+tr[data-id]{cursor:pointer}
+tr[data-id]:hover{background:#f6fbf9}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;font-size:12px;font-weight:600;background:#edf1f3;color:#53636b;border-radius:20px}
+.chip:before{content:'';width:6px;height:6px;border-radius:100%;background:currentColor}
+.Pass,.Recorded{background:#e0f6ec;color:#007553}
+.Review{background:#fff2d7;color:#935700}
+.Fail,.Reset{background:#fee9e7;color:#b33735}
+.note{padding:13px 15px;background:#eff6f5;border-radius:8px;margin:14px 0;color:#385b54}
+.note.alert{background:#fff3df;color:#804a13}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three{grid-template-columns:repeat(3,1fr)}
+.full{grid-column:1/-1}
+section+section,.space{margin-top:20px}
+label{display:grid;gap:5px;font-size:13px;font-weight:600}
+label input,label textarea,label select{width:100%;font-weight:400;font-size:14px}
+textarea{resize:vertical;min-height:72px}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--green)}
+dialog{border:0;padding:0;border-radius:16px;width:min(710px,95vw);color:inherit;max-height:92dvh}
+dialog::backdrop{background:#10272480}
+dialog .top,dialog .bottom{padding:17px 24px;background:white;position:sticky;z-index:2}
+dialog .top{top:0;border-bottom:1px solid var(--line)}
+dialog .bottom{bottom:0;border-top:1px solid var(--line)}
+dialog .pad{padding-top:16px}
+dialog h3{margin:20px 0 10px}
+.check{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #e5ecea;font-weight:400}
+.check select{max-width:135px;padding:6px}
+pre{color:#defcf1;background:#142a29;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;font:13px/1.6 var(--mono)}
+details{margin:12px 0}
+summary{font-weight:600}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 22px;background:#152c29;color:white;border-radius:10px;z-index:5}
+#toast:empty{display:none}
+#tip{position:fixed;pointer-events:none;padding:7px 11px;background:#132d29;color:white;box-shadow:0 3px 10px #162c271f;font-size:13px;border-radius:6px}
+[hidden]{display:none!important}
+@media(max-width:920px){
+.panels{grid-template-columns:1fr}
+nav{gap:15px;margin-left:auto}
+header .local{display:none}
+}
+@media(max-width:700px){
+header .wrap{flex-wrap:wrap;padding-top:12px;gap:4px}
+nav{order:3;width:100%;overflow:auto;justify-content:space-between;gap:10px}
+nav button{height:48px;font-size:13px}
+nav svg{display:none}
+main{padding-top:23px}
+.heading{flex-wrap:wrap}
+.pad{padding:17px}
+.panels{margin:18px 0;gap:15px}
+.grid{grid-template-columns:1fr}
+.three{grid-template-columns:repeat(2,1fr)}
+h2{font-size:16px}
+.card select{font-size:12px}
+.check select{max-width:110px}
+dialog .bottom{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap pair">
+<div class="brand">
+<svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true">
+<path fill="#26d59d" d="M16 0 31 9 31 26 16 35 1 26 1 9Z"/>
+<path fill="#90fadb" d="M16 0 31 9 16 17 1 9Z"/>
+<path fill="#068b70" d="M16 17 31 9 31 26 16 35Z"/>
+<path fill="#15433d" d="M16 8 25 13 25 22 16 27 7 22 7 13Z"/>
+<path fill="#51e2b6" d="M16 8 25 13 16 18 7 13Z"/>
+<path fill="#00ab7b" d="M7 13 16 18 16 27 7 22Z"/>
+</svg>Dioptase</div>
+<nav></nav>
+<div class="actions"><button class="data" data-go="data">Data</button></div>
+</div>
+</header>
+<main class="wrap"></main>
+<dialog></dialog>
+<div id="toast" role="status"></div><div id="tip" hidden></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const main=$('main'), modal=$('dialog');
+const paths={
+ Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ 'Test matrix':'M3 4h18v16H3z M3 10h18 M3 15h18 M10 4v16',
+ Runbook:'M4 5l7 7-7 7 M13 19h8',
+ Criteria:'M9 3h6v4H9z M8 5H5v16h14V5h-3 M8 14l3 3 5-6',
+ data:'M4 6C4 1 20 1 20 6S4 11 4 6V18C4 23 20 23 20 18V6 M4 12C4 17 20 17 20 12',
+ plus:'M5 12h14 M12 5v14',arrow:'M9 6l6 6-6 6',close:'M6 6l12 12 M6 18L18 6',
+ copy:'M9 9h12v12H9z M15 6V3H3v12h3',
+ gpu:'M3 5h18v13H3z M5 21h9 M7 9h5v5H7z M16 9h2 M16 12h2',
+ upload:'M12 16V3 M7 8l5-5 5 5 M4 15v6h16v-6',
+ edit:'M4 16l12-12 4 4-12 12H4z M14 6l4 4'
+};
+const icon=k=>'<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=x=>x==null||x===''?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:3});
+const options=(list,v)=>list.map(([k,label])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(label)}</option>`).join('');
+const button=(go,t,ic='',cls='')=>`<button type="button" data-go="${esc(go)}" class="${cls}">${ic?icon(ic):''}${esc(t)}</button>`;
+const badge=s=>`<span class="chip ${s}">${s}</span>`;
+const tabs=['Overview','Test matrix','Runbook','Criteria'];
+const modes={A:'Text only',B:'CPU reader',C:'Text + image'};
+const ramp='8192,32751,245000,492000';
+const order=['1A','1B','1C','2B','2C','2A','3C','3A','3B','4C'];
+const floors=[['v','Free VRAM','MiB',2560,2048,1536],['r','Available RAM','GiB',14,8,6],['c','Commit headroom','GiB',12,8,6]];
+const metrics={prefill:['Prefill','tok/s'],ttft:['First token','s'],decode:['Decode','tok/s']};
+const curves={
+ prefill:[[66,367,388],[2000,4774,4996],[4000,6155,6353],[8000,6716,6779],[16000,7144,7184],[30000,7436,7453],[245000,6586,6590],[492000,5745,5885]],
+ ttft:[[66,.16,.21],[4000,.62,.69],[30000,4.1,4.3],[245000,36,37],[492000,79,85]],
+ decode:[[66,208,211],[4000,239,244],[30000,248,255],[245000,215,219],[492000,196,210]]
+};
+const base=[
+ {id:'text',label:'512K text · 2 starts',date:'2026-12-21',prompt:492000,arm:'A',v:2882,r:8.7,
+  detail:'Both recovered all three facts. The two completed starts were four hours apart with a GPU tuning change between them. Exact settings per attempt are unavailable. Whole-card peak 21,678 of 24,560 MiB. Available RAM ended at 10.1 GiB after a low of 8.7 GiB.'},
+ {id:'vision',label:'512K vision check',date:'2026-12-21',prompt:32751,arm:'B',prefill:7758,v:3415,r:16.7,
+  detail:'One hidden fact recovered at 32,751 tokens. A separate image question passed. The 3,415 MiB and 16.7 GiB readings are idle values after load. No 492K mixed request was reported on December 21. On December 27 a separate 492,164-input-token image-plus-lookups probe passed 6/6; that is not a matched stability campaign.'},
+ {id:'reset',label:'Interrupted start',date:'2026-12-21',detail:'A PC reset interrupted an attempt between the two completed 512K text starts. Exact time, tuning, prompt length and cause are unknown. Excluded from speed comparisons.'}
+];
+const storageKey='dioptase-xtx-v1';
+let db={version:1,runs:[],cells:order.map(id=>({id,arm:id[1],block:id[0],targets:ramp})),checks:{},
+ profile:'stock01',repo:'C:\\AI\\Carnelian',folder:'C:\\AI\\DioptaseBench',config:'config-daily-512k-vision.json'};
+let page=0,metric='prefill',selection='text',filter='all',cell='1A',timer,local=true;
+function toast(s){
+ $('#toast').textContent=s;
+ clearTimeout(timer);
+ timer=setTimeout(()=>$('#toast').textContent='',4000);
+}
+function persist(){
+ try{localStorage.setItem(storageKey,JSON.stringify(db));local=true}
+ catch{local=false;toast('Storage unavailable. Export your data before closing.')}
+}
+function targets(s){
+ if(typeof s!=='string'||!/^\d+(,\d+){0,11}$/.test(s))return null;
+ const a=s.split(',').map(Number);
+ return a.every((n,i)=>n>=1024&&n<=512884&&(!i||n>a[i-1]))?a:null;
+}
+const last=c=>targets(c.targets).at(-1);
+const runId=c=>db.profile+'-'+c.block+c.arm;
+const all=()=>[...db.runs,...base];
+const lookup=id=>all().find(x=>x.id===id);
+const checkList=a=>[
+ ['complete','CLIENT_COMPLETE, normal streams and 60 s recovery'],
+ ['facts','All three codes in order at each length, exact JSON'],
+ ...(a==='C'?[['mixed','Correct four colors on each mixed request']]:[['empty','Empty fourth array on each text probe']]),
+ ...(a!=='A'?[['image','Fresh short grid correct, CPU reader stayed loaded']]:[]),
+ ['math','47 × 86 returned 4042 after each cycle'],
+ ['timing','All requests met 180 s first token and 240 s total'],
+ ['input','Counts, cache, hashes and controls verified'],
+ ['health','Sensor coverage, Windows logs and tuning reviewed clean']
+];
+function assess(r){
+ if(r===base[2])return ['Reset',r.detail];
+ if(base.includes(r))return ['Recorded',r.detail];
+ let missing=[],fail=[],review=[];
+ if(r.incident==='reset')return ['Reset','Stop testing. Preserve logs and review Windows events.'];
+ if(r.incident==='fault')fail.push('system or client fault');
+ if(r.incident!=='none')missing.push('incident review');
+ for(const [k,name,,start,warn,stop] of floors){
+   if(r[k]==null)missing.push(name);
+   else if(r[k]<stop)fail.push(name+' below stop');
+   else if(r[k]<warn)review.push(name+' below caution');
+   if(r['idle'+k]==null)missing.push(name+' preflight');
+   else if(r['idle'+k]<start)fail.push(name+' below preflight');
+ }
+ for(const [key,label] of checkList(r.arm)){
+   if(r[key]==='fail')fail.push(label);
+   if(r[key]!=='pass')missing.push(label);
+ }
+ for(const [k,[name]] of Object.entries(metrics)){
+   if(r[k]==null)missing.push(name);
+   else if(r[k]<=0||(k==='ttft'&&r[k]>180))fail.push(name);
+ }
+ if(!targets(r.targets))missing.push('valid targets');
+ if(r.total==null||r.actual==null||r.count==null||r.cache==null)missing.push('usage, calibration, cache and latency');
+ if(r.total!=null&&(r.total>240||r.total<r.ttft||r.total<=0))fail.push('response time');
+ if(r.cache>128||r.actual>514048||(r.actual!=null&&r.cache>r.actual))fail.push('cache or context budget');
+ if(r.count!=null&&Math.abs(r.count-r.prompt)>64)review.push('text calibration');
+ if(r.actual!=null&&r.count!=null){
+   const d=r.actual-r.count;
+   if(r.arm==='C'?(d<32||d>1100):Math.abs(d)>32)review.push('prompt usage');
+ }
+ if(!r.tuning?.trim()||!r.build?.trim())missing.push('build or tuning');
+ if(r.block==='4'){
+   if([r.minutes,r.cycles,r.dv,r.dr].some(x=>x==null))missing.push('soak evidence');
+   if((r.minutes!=null&&r.minutes<30)||(r.cycles!=null&&r.cycles<10))fail.push('short soak');
+   if(r.dv< -512||r.dr< -1)review.push('soak memory loss');
+ }
+ if(fail.length)return ['Fail',fail.join(' · ')];
+ if(review.length)return ['Review',review.join(' · ')];
+ if(missing.length)return ['Pending','Still needed — '+missing.join(' · ')];
+ return ['Pass','Individual start only. Review the full profile separately.'];
+}
+
+function render(){
+ $('#tip').hidden=true;
+ $('nav').innerHTML=tabs.map((t,i)=>button('page'+i,t,t,i===page?'active':'')).join('');
+ $('.data').innerHTML=icon('data')+(local?'Local data':'Export now');
+ const titles=['Stability benchmarks','Test matrix','Command checklist','Pass criteria'];
+ const sub=['Windows 11','512K context','Qwen4-35B-A3B'].map(t=>'<span class="dot"></span>'+t).join('');
+ main.innerHTML=`<div class="pair heading"><div><h1>${titles[page]}</h1><div class="flex subtitle">${icon('gpu')}<b>RX 7900 XTX</b>${sub}</div></div>
+ <div class="actions">${page===0?button('import','Import logs','upload')+button('new','New run','plus','primary'):page===1?button('editProfile','Profile settings','edit')+button('cell','Add test','plus','primary'):page===2?button('editProfile','Edit paths','edit'):button('page2','Open runbook','Runbook')}</div></div>`;
+ [overview,matrix,runbook,criteria][page]();
+}
+function overview(){
+ const selected=lookup(selection)||base[0];
+ main.insertAdjacentHTML('beforeend',`
+ <div class="panels">
+ <section class="card pad">
+ <div class="pair"><h2>Prompt performance</h2><select id="metric" aria-label="Chart metric">${options(Object.entries(metrics).map(([k,[n,u]])=>[k,n+' ('+u+')']),metric)}</select></div>
+ <div class="legend"><span><i class="key"></i>Dec 21 baseline · text</span><span><i class="key" style="background:#6372d6"></i>Vision loaded</span>${db.runs.length?'<span><i class="key" style="background:#cf7116"></i>Later runs</span>':''}</div>
+ <svg class="plot" role="img" aria-label="Performance by approximate prompt size"></svg>
+ <div class="pair muted small foot"><span>Prompt tokens · log scale</span>${button('compare','Compare runs →','','plain')}</div>
+ </section>
+ <div class="card pad"><div class="pair"><h2>Memory headroom</h2><select id="memory" aria-label="Memory source">${options(all().filter(x=>x.id!=='reset').map(x=>[x.id,x===base[0]?'Dec 21 · text':x===base[1]?'Dec 21 · vision':x.id]),selected.id)}</select></div>
+ <div id="gauges">${floors.map(([k,n,u,start,w,s])=>{
+ const v=selected[k],max=Math.max(start*1.4,v||0);
+ return `<div><div class="pair"><span>${n}</span><span class="metric">${v==null?'No data':num(v)+' '+u}</span></div>
+ <div class="track"><div class="bar ${v<s?'bad':v<w?'warn':''}" style="width:${100*(v||0)/max}%"></div><i class="tick" style="left:${100*s/max}%"></i><i class="tick warn" style="left:${100*w/max}%"></i></div>
+ <div class="ruler"><span>Stop &lt; ${num(s)}</span><span>Caution &lt; ${num(w)}</span></div></div>`;
+ }).join('')}</div>
+ <div class="foot small muted">${selected===base[1]?'Idle after load':selected===base[0]?'Recorded minima · 2 text starts':'Recorded minima · '+esc(selected.id)} · ${button('page3','View limits →','','plain')}</div></div></div>
+ <section class="card"><div class="pair pad"><div class="flex"><h2>Run history</h2><small id="count"></small></div>
+ <select id="filter" aria-label="Filter runs">${options([['all','All runs'],['base','December 21'],['later','Later runs'],...Object.entries(modes),...['Pass','Fail','Reset','Pending','Review'].map(x=>[x,x])],filter)}</select></div>
+ <div class="scroll"><table><thead><tr><th>Run</th><th>Prompt</th><th>Vision</th><th>Prefill · tok/s</th><th>First token · s</th><th>Decode · tok/s</th><th>Result</th><th></th></tr></thead><tbody></tbody></table></div></section>
+ <p class="space small">The December 21 baseline groups two completed starts. The interrupted start is excluded from performance figures. <a target="_blank" rel="noopener" href="https://github.com/cronos20/Dioptase/blob/ee26f6e06aabf022ee5286b73e4d6e86edfe0edb/README.md#32k-256k-and-512k-context">Source tables ↗</a></p>`);
+ $('#metric').onchange=e=>{metric=e.target.value;plot()};
+ $('#memory').onchange=e=>{selection=e.target.value;render()};
+ $('#filter').onchange=e=>{filter=e.target.value;historyRows()};
+ historyRows();plot();
+}
+function value(r,k){
+ if(r===base[0]&&curves[k])return curves[k].at(-1).slice(1).map(num).join('–');
+ return num(r[k]);
+}
+function historyRows(){
+ const rows=all().filter(r=>filter==='all'||(filter==='base'&&base.includes(r))||(filter==='later'&&!base.includes(r))||r.arm===filter||assess(r)[0]===filter);
+ $('#count').textContent=rows.length+' records';
+ $('tbody').innerHTML=rows.map(r=>`<tr data-id="${esc(r.id)}"><td><button type="button" class="plain" data-go="view:${esc(r.id)}">${esc(r.label||r.id)}</button>
+ <small>${new Date(r.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</small></td>
+ <td>${r===base[0]?'≈492,000':num(r.prompt)}</td><td>${r.arm?modes[r.arm]:'Unknown'}</td>
+ ${Object.keys(metrics).map(k=>'<td>'+value(r,k)+'</td>').join('')}<td>${badge(assess(r)[0])}</td><td>${icon('arrow')}</td></tr>`).join('')||'<tr><td colspan="8" style="text-align:center">No matching runs.</td></tr>';
+}
+function plot(){
+ const svg=$('.plot');if(!svg)return;
+ const w=svg.clientWidth,h=svg.clientHeight,curve=curves[metric],ticks=[66,2000,8000,30000,245000,492000];
+ const points=[base[1],...db.runs].filter(r=>r[metric]>0&&!['Fail','Reset'].includes(assess(r)[0]));
+ const max=Math.max(...curve.map(a=>a[2]),...points.map(r=>r[metric]));
+ const step=Math.pow(10,Math.floor(Math.log10(max/4)));
+ const top=Math.ceil(max/4/step)*step*4;
+ const x=n=>42+(w-68)*Math.log(n/66)/Math.log(524288/66),y=n=>h-34-(h-52)*n/top;
+ const coord=([n,l,u])=>x(n)+','+y((l+u)/2);
+ const line=curve.map(coord).join(' ');
+ const note=(px,py,t,anchor='middle')=>`<text x="${px}" y="${py}" text-anchor="${anchor}" font-size="11" fill="#5d7170">${t}</text>`;
+ const mark=(n,v,t,color,rad)=>`<circle cx="${x(n)}" cy="${y(v)}" r="${rad}" stroke="white" stroke-width="2" fill="${color}" tabindex="0" data-tip="${esc(t)}" aria-label="${esc(t)}"/>`;
+ svg.innerHTML=`<defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#19bd8d" stop-opacity=".24"/><stop offset="1" stop-color="#19bd8d" stop-opacity=".02"/></linearGradient></defs>`+
+ [0,1,2,3,4].map(i=>{let v=i*top/4;return note(32,y(v)+4,v>=1000?v/1000+'k':v,'end')+`<path d="M42 ${y(v)}H${w-20}" stroke="#dee8e5" stroke-dasharray="4 4"/>`}).join('')+
+ ticks.filter(n=>w>460||![8000,245000].includes(n)).map(n=>note(x(n),h-11,n===66?'66':n/1000+'K')).join('')+
+ `<polygon points="${x(66)},${y(0)} ${line} ${x(492000)},${y(0)}" fill="url(#fade)"/><polyline points="${line}" stroke="#009675" fill="none" stroke-width="2.7" stroke-linejoin="round"/>`+
+ curve.map(([n,l,u])=>mark(n,(l+u)/2,num(n)+' · '+num(l)+'–'+num(u)+' '+metrics[metric][1],'#00866a',5)).join('')+
+ points.map(r=>mark(r.prompt,r[metric],(r.label||r.id)+' · '+num(r.prompt)+' · '+num(r[metric])+' '+metrics[metric][1],r===base[1]?'#6372d6':'#cf7116',6)).join('');
+ svg.querySelectorAll('circle').forEach(el=>{
+   el.onmouseenter=el.onfocus=()=>{const b=el.getBoundingClientRect(),t=$('#tip');t.textContent=el.dataset.tip;t.hidden=false;t.style.top=(b.top-40)+'px';t.style.left=Math.max(4,Math.min(innerWidth-t.offsetWidth-4,b.x-t.offsetWidth/2))+'px'};
+   el.onmouseleave=el.onblur=()=>$('#tip').hidden=true;
+ });
+}
+window.addEventListener('resize',plot);
+function show(title,body,submit,caption='Save',extra=''){
+ modal.innerHTML=`<form><div class="pair top"><h2>${esc(title)}</h2><button type="button" class="plain" aria-label="Close" data-go="close">${icon('close')}</button></div>
+ <div class="pad">${body}<p role="alert" id="error" style="color:#ae352e"></p></div>
+ ${submit?`<div class="pair bottom">${extra||button('close','Cancel')}<button class="primary">${caption}</button></div>`:''}</form>`;
+ $('form').onsubmit=e=>{
+  e.preventDefault();if(!submit)return;
+  try{submit(Object.fromEntries(new FormData(e.target)));persist();modal.close();render()}
+  catch(err){$('#error').textContent=err.message;$('#error').scrollIntoView({block:'center'})}
+ };
+ modal.showModal();modal.scrollTop=0;
+}
+function compare(){
+ const items=all().filter(x=>x!==base[2]).map(r=>[r.id,r.label||r.id]);
+ show('Compare runs',`<div class="grid"><label>Reference<select id="left">${options(items,'text')}</select></label><label>Comparison<select id="right">${options(items,db.runs[0]?.id||'vision')}</select></label></div><div id="diff"></div>`);
+ function diff(){
+  const a=lookup($('#left').value),b=lookup($('#right').value);
+  const rows=[['prompt','Text target'],['actual','Total tokens'],['prefill','Prefill · tok/s'],['ttft','First token · s'],['decode','Decode · tok/s'],['v','Free VRAM · MiB'],['r','RAM · GiB'],['c','Commit · GiB']];
+  $('#diff').innerHTML=`<div class="note">${modes[a.arm]} → ${modes[b.arm]} · ${esc(a.tuning||'Tuning unknown')} → ${esc(b.tuning||'Tuning unknown')}</div>
+  <div class="scroll"><table><tr><th>Metric</th><th>From</th><th>To</th><th>Change</th></tr>${rows.map(([k,t])=>{
+    const bounds=r=>r===base[0]&&curves[k]?curves[k].at(-1).slice(1):[r[k],r[k]];
+    const [l,u]=bounds(a),[m,n]=bounds(b);
+    const change=a===b||l==null||m==null?'—':[...new Set([m-u,n-l].map(d=>(d>0?'+':'')+num(d)))].join(' to ');
+    return `<tr><td>${t}</td><td>${value(a,k)}</td><td>${value(b,k)}</td><td>${change}</td></tr>`;
+  }).join('')}</table></div><p class="space">Changes use the full reference range. December 21 vision memory is idle only. Different prompts, builds, tuning and reader modes can affect timing. Use matched blocks for decisions.</p>`;
+ }
+ $('#left').onchange=$('#right').onchange=diff;diff();
+}
+
+const field=(r,k,t,type='text',more='')=>`<label>${esc(t)}<input name="${k}" type="${type}" value="${esc(r[k])}" ${more}></label>`;
+const select=(r,k,t,opts)=>`<label>${t}<select name="${k}">${options(opts,r[k])}</select></label>`;
+const armOptions=Object.entries(modes).map(([k,t])=>[k,k+' · '+t]);
+const blocks=['1','2','3','4'].map(x=>[x,x==='4'?'4 · Soak':x]);
+const validProfile=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{1,48}$/.test(s);
+function profile(){
+ show('Profile settings',`<div class="grid">${field(db,'profile','Campaign label','text','required pattern="[A-Za-z0-9_\\-]{1,48}"')}
+ ${field(db,'config','Vision config in terminal','text','required')}
+ ${field(db,'repo','Windows server checkout','text','required')}
+ ${field(db,'folder','Benchmark folder','text','required')}</div>
+ <p class="note">Start with stock01. Use a new label for each tuning or build change. Settings update commands for future runs. Keep your API key out of these fields.</p>`,v=>{
+ if(!validProfile(v.profile))throw Error('Use letters, digits, hyphens and underscores.');
+ if(['folder','repo','config'].some(k=>v[k]!==db[k]))db.checks={};
+ Object.assign(db,v);
+ });
+}
+function matrix(){
+ const done=db.cells.filter(c=>lookup(runId(c))?.targets===c.targets&&assess(lookup(runId(c)))[0]==='Pass').length;
+ main.insertAdjacentHTML('beforeend',`<section class="space card"><div class="pair pad"><h2>${esc(db.profile)}</h2><span>${done} / ${db.cells.length} starts passed</span></div>
+ <div class="scroll"><table><thead><tr><th>Block</th><th>Vision mode</th><th>Prompt targets</th><th>Decision</th><th>Actions</th></tr></thead><tbody>
+ ${db.cells.map(c=>{
+ const r=lookup(runId(c));
+ return `<tr><td>${c.block==='4'?'4 · Soak':c.block}</td><td><b>${c.arm}</b> · ${modes[c.arm]}</td><td>${targets(c.targets).map(num).join(' → ')}</td><td>${r&&r.targets===c.targets?badge(assess(r)[0]):badge('Planned')}</td>
+ <td>${button('cell:'+c.id,'Edit','','plain')} ${button('book:'+c.id,'Checklist','Runbook','compact')} ${r?button('view:'+r.id,'Result','','compact'):button('record:'+c.id,'Record','','compact')}</td></tr>`;
+ }).join('')}</tbody></table></div></section>
+ <div class="note">A leaves the reader off. B loads it for text and tests a separate image afterward. C sends a fresh grid with every prompt. Block 4 requires C and follows review of all nine starts. Custom ramps are exploratory. Use a fresh profile label for a changed setup.</div>`);
+}
+function editCell(c){
+ const initial=c||{arm:'A',block:'1',targets:ramp};
+ show(c?'Edit test':'Add test',`<div class="grid">${select(initial,'block','Block',blocks)}${select(initial,'arm','Vision',armOptions)}</div>
+ <div class="space">${field(initial,'targets','Text targets in ascending order','text','required')}</div><p class="note">Enter 1–12 comma-separated counts from 1,024 to 512,884. The last target is measured for comparison. Each block can contain each arm once.</p>`,v=>{
+ v.targets=v.targets.replace(/\s/g,'');
+ if(!targets(v.targets)||(v.block==='4'&&v.arm!=='C'))throw Error('Check the target list. Block 4 is C only.');
+ v.id=v.block+v.arm;
+ if(db.cells.some(x=>x!==c&&x.id===v.id))throw Error('This block already contains that arm. Edit its row instead.');
+ if(c)db.cells[db.cells.indexOf(c)]=v;else db.cells.push(v);
+ db.cells.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+ cell=v.id;
+ },'Save test',c?button('remove:'+c.id,'Remove test'):'');
+}
+const ps=s=>"'"+s.replace(/['‘’]/g,"''")+"'";
+const restart=String.raw`$day = (Get-Date).Date
+(Get-CimInstance Win32_OperatingSystem).LastBootUpTime
+Get-WinEvent -FilterHashtable @{
+  LogName='System'
+  Id=12,41,1074,6005,6008
+  StartTime=$day
+  EndTime=$day.AddDays(1)
+} | Where-Object {
+  $_.ProviderName -in 'Microsoft-Windows-Kernel-General','Microsoft-Windows-Kernel-Power','User32','EventLog'
+} | Sort-Object TimeCreated | Format-List TimeCreated,Id,ProviderName,Message`;
+function commands(c){
+ return [
+ ['Set up both PowerShell windows','Use the same values in both. Configure the working paths above. Keep any DIOPTASE_KEY in the local environment.',`Set-Location -LiteralPath ${ps(db.folder)}
+$repo = ${ps(db.repo)}
+$terminal = Join-Path $repo 'terminal'
+$py = Join-Path $repo '.venv\\Scripts\\python.exe'
+$cfg = Join-Path $terminal ${ps(db.config)}
+$profile = ${ps(db.profile)}
+$block = ${c.block}
+$arm = '${c.arm}'
+$id = "$profile-$block$arm"`],
+ ['Verify the installation','Once per campaign before the settling reboot. Archive the exact tuning, driver and hashes privately. Reapply step 1 after a reboot.',String.raw`& $py .\selftest.py
+git -C $repo rev-parse HEAD
+git -C $repo status --short
+Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion
+$c = Get-Content -Raw $cfg | ConvertFrom-Json
+$paths = @($cfg, $c.exe, $c.vision.exe, $c.vision.mmproj, $c.vision.model)
+$paths += $c.args | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf }
+$paths | Sort-Object -Unique | Get-FileHash -Algorithm SHA256 | Export-Csv ".\$profile-hashes.csv" -NoTypeInformation`],
+ ['Start a fresh server · window 1','Save work, stop the daily server, close GPU apps and start independent one-second sensor logging. Reboot before each block and settle for 15 minutes. Between starts wait ≥2 minutes and cool to within 3 °C of the block start.',String.raw`& $py .\dioptase.py server $profile $block $arm --terminal $terminal --config $cfg`],
+ ['Check the controls · window 2','Wait for loading. Verify one server, 8,700 slots, no fallback, loaded true, max_context 524288 and images '+(c.arm==='A'?'false.':'true with the CPU reader resident.'),String.raw`Get-Content ".\runs\$id\console.log" -Tail 25
+Get-Content ".\runs\$id\engine.log" -Tail 50
+Get-Process -Name 'strata*' | Select-Object Name,Id,StartTime,WorkingSet64
+Invoke-RestMethod http://127.0.0.1:18080/health`],
+ ['Run the probes · window 2','Stay present. Monitor memory and hardware logs. Stop on faults. Ctrl+C in window 1 on STOP or CLIENT_COMPLETE and confirm server exit.',`& $py .\\dioptase.py run $profile $block $arm --targets '${c.targets}'`],
+ ['Preserve evidence · window 2','After shutdown or reboot, restore the variables and export events before more load. Preserve the whole run folder. Import events.jsonl and memory.jsonl together in Overview.',String.raw`.\events.ps1 -Run $id
+& $py .\report.py $profile`]
+ ];
+}
+function runbook(){
+ const c=db.cells.find(x=>x.id===cell)||db.cells[0];
+ if(!c){main.insertAdjacentHTML('beforeend','<div class="note">Add a test in the matrix to generate commands.</div>');return}
+ cell=c.id;
+ const key=runId(c)+'_'+c.targets,done=db.checks[key]||[];
+ const steps=commands(c);
+ main.insertAdjacentHTML('beforeend',`<section class="space card pad"><div class="pair"><h2>${esc(db.profile)}</h2><select id="which" aria-label="Choose test">${options(db.cells.map(x=>[x.id,x.id+' · '+modes[x.arm]]),cell)}</select></div>
+ <div class="note ${lookup(runId(c))?'alert':''}">${lookup(runId(c))?'Run ID already recorded. Use a fresh profile for another start. ':''}Run these commands locally on Windows. Check each step when done. No command runs from this page.</div>
+ <details><summary>Check today’s Windows restarts</summary><p>Uses the PC’s local date. Event 12 indicates a system start. Inspect the previous shutdown time in 6008. Event 41 alone cannot establish cause. Change $day to Get-Date '2026-12-21' to inspect the baseline day.</p><pre>${esc(restart)}</pre>${button('copy','Copy command','copy','compact')}</details>
+ <div class="pair"><b id="progress"></b>${button('record:'+cell,'Record result','plus','compact')}</div></section>
+ ${steps.map(([title,note,code],i)=>`<section class="card pad"><div class="pair"><label class="flex"><input type="checkbox" value="${i}" ${done.includes(i)?'checked':''}>${i+1}. ${esc(title)}</label>${button('copy','Copy','copy','compact')}</div><p class="space">${esc(note)}</p><pre>${esc(code)}</pre></section>`).join('')}`);
+ const update=()=>$('#progress').textContent=done.length+' / '+steps.length+' steps complete';
+ update();
+ $('#which').onchange=e=>{cell=e.target.value;render()};
+ main.querySelectorAll('input').forEach(el=>el.onchange=()=>{
+  const i=Number(el.value);
+  if(el.checked)done.push(i);else done.splice(done.indexOf(i),1);
+  db.checks[key]=done;persist();update();
+ });
+}
+function criteria(){
+ main.insertAdjacentHTML('beforeend',`<section class="card space"><div class="pad"><h2>Memory limits</h2><p>Proposed test margins. Use whole-card free memory and physical RAM. Commit headroom equals the system limit minus committed memory.</p></div>
+ <div class="scroll"><table><tr><th>Resource</th><th>5 post-load samples</th><th>Caution</th><th>Stop</th></tr>${floors.map(([,n,u,a,b,c])=>`<tr><td>${n} · ${u}</td><td>≥ ${num(a)}</td><td>&lt; ${num(b)}</td><td>&lt; ${num(c)}</td></tr>`).join('')}</table></div></section>
+ ${[
+ ['Before each start','Use a fresh process, fixed driver, build and tuning, and one request at a time. Keep CPU, RAM, pagefile, display and cooling constant. Begin at GPU defaults. Use a separate campaign for the saved daily profile. Check the exported tuning after every reboot.'],
+ ['Pass a start','Meet all five preflight samples and every stop floor. Recover the three codes at 5%, 50% and 95% in order. Require exact JSON with an empty fourth array in A/B or four grid colors in reading order in C. Require the separate image in B/C and 47 × 86 = 4042 after each sequence. Complete each stream normally within 240 s with a first token by 180 s and positive rates. Finish 60 s idle and review system logs.'],
+ ['Validate inputs','Calibrate each text target within 64 tokens. A and B must match within the block and be within 32 of calibration. Verify matching text hashes, C adding 32–1,100 tokens over B, prompt_n + cache_n matching usage, cache ≤128, 2,048 output tokens and an 8,192 guard. Missing counters, mismatches or telemetry gaps over 5 s without independent coverage prevent qualification.'],
+ ['Fail or stop','Stop for a floor breach, failed answer, OOM, HTTP fault, hang, restart, reader exit, display recovery, WHEA error, sustained spill or paging stalls, thermal warnings or lost monitoring. Preserve all logs. After a reset check Reliability Monitor and Windows events before another start. Incorrect output alone does not establish a hardware cause.'],
+ ['Review the profile','Require all nine balanced starts and an independent block 4 C soak lasting ≥30 minutes and ≥10 additional cycles. Review any caution. Withhold approval if the last three cycle minima have a median drop greater than 512 MiB VRAM or 1 GiB RAM versus the first three. A single Pass applies only to that start.'],
+ ['Compare speed separately','Use report.py for three matched 492K blocks. Review median B/A or C/B ratios below 0.90× prefill, above 1.15× first-token latency or below 0.85× decode. The December 21 chart shows range midpoints. Hover or focus a point for the range. Historical ranges provide context only.']
+ ].map(([title,body])=>`<section class="card pad"><h2>${title}</h2><p style="margin-top:8px">${body}</p></section>`).join('')}`);
+}
+
+const numbers=['actual','count','cache','prefill','ttft','decode','total','v','r','c','idlev','idler','idlec','cycles','minutes','dv','dr'];
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+function editor(r,existing=false,original=r){
+ if(base.includes(r)){
+  show(r.label,`<div class="pair">${badge(assess(r)[0])}<small>December 21, 2026 · 8efa7e9</small></div><p class="note">${esc(r.detail)}</p>${r.id==='reset'?button('page2','Check Windows events','Runbook'):button('compare','Compare runs')}</div>`);return;
+ }
+ const measure=(k,t)=>field(r,k,t,'number','step="'+(['count','actual','cache','cycles'].includes(k)?'1':'any')+'" '+(['dv','dr'].includes(k)?'':'min="0"'));
+ const states=[['','Pending'],['pass','Pass'],['fail','Fail']];
+ show(existing?'Edit run':'Record run',`<div class="grid">
+ ${field(r,'date','Local date','date','required')}${field(r,'profile','Profile','text','required')}
+ ${select(r,'block','Block',blocks)}${select(r,'arm','Vision',armOptions)}
+ ${field(r,'targets','Text targets · last one scored','text','required')}${field(r,'build','Build and driver')}
+ </div>
+ <h3>GPU tuning and incidents</h3>
+ <label>Power, clocks, voltage, timing and changes<textarea name="tuning" placeholder="Record the actual settings for this start">${esc(r.tuning)}</textarea></label>
+ <div class="grid space">${select(r,'incident','System events',[['','Unreviewed'],['none','No faults'],['reset','PC reset'],['fault','Other fault / STOP']])}${field(r,'time','Incident time · local','time','step="1"')}</div>
+ <h3>Final ramp request</h3>
+ <div class="grid three">${[['count','Calibrated text'],['actual','Total prompt'],['cache','Cached tokens'],['prefill','Prefill · tok/s'],['ttft','First token · s'],['decode','Decode · tok/s'],['total','Response · s']].map(a=>measure(...a)).join('')}</div>
+ <h3>Memory minima</h3><p>Use the lowest of five post-load samples, then the lowest readings during the run.</p>
+ ${['idle',''].map(p=>`<h3>${p?'Post-load':'During run'}</h3><div class="grid three">${floors.map(([k,n,u])=>measure(p+k,n+' · '+u)).join('')}</div>`).join('')}
+ <div id="soak"><h3>Soak</h3><div class="grid">${[['minutes','Minutes'],['cycles','Additional cycles'],['dv','VRAM change · MiB'],['dr','RAM change · GiB']].map(a=>measure(...a)).join('')}</div></div>
+ <h3>Correctness and controls</h3><div id="checks"></div>
+ <label class="space">Notes and evidence<textarea name="notes">${esc(r.notes)}</textarea></label>
+ <div id="verdict" class="note"></div>`,v=>{
+ const row=parse(v);
+ if(!validProfile(row.profile)||!targets(row.targets)||!order.includes(row.block+row.arm))throw Error('Check profile and increasing prompt targets. Block 4 requires C.');
+ if(db.runs.some(x=>x.id===row.id&&x!==original))throw Error('That ID exists. Use a fresh campaign label.');
+ if(existing)db.runs[db.runs.indexOf(original)]=row;else db.runs.unshift(row);
+ selection=row.id;page=0;filter='all';toast(row.id+' saved · '+assess(row)[0]);
+ },'Save run',existing?button('delete:'+r.id,'Delete run'):'');
+ function parse(v){
+  v.id=v.profile+'-'+v.block+v.arm;
+  v.targets=v.targets.replace(/\s/g,'');
+  v.prompt=targets(v.targets)?.at(-1);
+  for(const k of numbers)v[k]=v[k]===''?null:Number(v[k]);
+  return v;
+ }
+ const form=$('form');
+ function verdict(){
+  const [state,why]=assess(parse(Object.fromEntries(new FormData(form))));
+  $('#verdict').innerHTML=badge(state)+' '+esc(why);
+  $('#soak').hidden=form.elements.block.value!=='4';
+ }
+ function checks(){
+  $('#checks').innerHTML=checkList(form.elements.arm.value).map(([k,t])=>`<label class="check">${t}<select name="${k}">${options(states,r[k])}</select></label>`).join('');
+  verdict();
+ }
+ form.elements.arm.onchange=checks;form.oninput=verdict;checks();
+}
+function newRun(c){
+ c=c||db.cells.find(x=>!lookup(runId(x)))||db.cells[0]||{arm:'A',block:'1',targets:ramp};
+ const old=lookup(runId(c));
+ if(old&&arguments.length)return editor(old,true);
+ editor({date:today(),profile:db.profile,arm:c.arm,block:c.block,targets:c.targets});
+}
+function importLogs(){
+ show('Import a Windows start',`<p>Choose events.jsonl and memory.jsonl together from one run folder. For an interrupted start, the event log alone is enough. Review the draft before saving.</p>
+ <label class="space">Run logs<input type="file" multiple id="logs" accept=".jsonl"></label>`);
+ $('#logs').onchange=async e=>{
+ try{
+ const files=[...e.target.files];
+ const rows=async name=>{
+  const f=files.find(x=>x.name===name);
+  return f?(await f.text()).trim().split(/\r?\n/).filter(Boolean).map(x=>JSON.parse(x)):[];
+ };
+ const log=await rows('events.jsonl'),mem=await rows('memory.jsonl');
+ const r=readLogs(log,mem),id=r.profile+'-'+r.block+r.arm;
+ const old=lookup(id);
+ if(old){
+   if(!confirm('Update '+id+' from logs? Review before saving.'))return;
+   Object.assign(r,{id,build:old.build,tuning:old.tuning,notes:old.notes+'\n'+r.notes});
+   if(old.incident==='reset'||old.incident==='fault'){r.incident=old.incident;r.time=old.time}
+   editor(r,true,old);
+ }else editor(r);
+ }catch(err){$('#error').textContent=err.message}
+ };
+}
+function readLogs(log,mem){
+ const first=log[0],find=event=>log.find(x=>x.event===event);
+ if(first?.event!=='START'||!validProfile(first.profile)||!order.includes(String(first.block)+first.arm))throw Error('Choose an events.jsonl from this benchmark.');
+ const id=first.profile+'-'+first.block+first.arm;
+ const list=find('CLIENT_START')?.targets?.join(',')||ramp;
+ if(!targets(list))throw Error('Invalid prompt targets.');
+ const prompt=targets(list).at(-1),stage='b'+first.block+'-'+prompt;
+ const res=log.find(x=>x.event==='RESPONSE'&&x.stage===stage);
+ const req=log.find(x=>x.event==='REQUEST'&&x.stage===stage);
+ const soak=find('SOAK_END'),stop=find('STOP');
+ const date=new Date(first.utc);
+ const r={profile:first.profile,block:String(first.block),arm:first.arm,targets:list,
+ date:new Date(date-date.getTimezoneOffset()*60000).toISOString().slice(0,10),
+ actual:res?.usage?.prompt_tokens,count:req?.text_estimate,cache:res?.timings?.cache_n,
+ prefill:res?.timings?.prompt_per_second,decode:res?.timings?.predicted_per_second,
+ total:res?.elapsed_s,ttft:res?.first_s,cycles:soak?.cycles,minutes:soak?soak.seconds/60:null,
+ incident:stop?'fault':'',complete:stop?'fail':find('CLIENT_COMPLETE')?'pass':'',
+ notes:id+' · '+first.utc+' · '+log.filter(x=>x.event==='CHECKED').length+' checked probes. '+(stop?.reason||'')};
+ if(mem.some(x=>x.run_id&&x.run_id!==id||Date.parse(x.utc)<Date.parse(first.utc)))throw Error('Memory samples do not match this run.');
+ const idle=mem.filter(x=>x.stage==='idle');
+ for(const [k,n] of [['v','free_mib'],['r','available_gib'],['c','commit_left_gib']]){
+  if(mem.some(x=>!Number.isFinite(x[n])))throw Error('Incomplete memory sample.');
+  if(mem.length)r[k]=mem.reduce((v,x)=>Math.min(v,x[n]),Infinity);
+  if(idle.length>=5)r['idle'+k]=Math.min(...idle.map(x=>x[n]));
+  const cycles=log.filter(x=>x.event==='CHECKED'&&x.stage.startsWith('soak-')).map(x=>x.stage);
+  if(cycles.length>=10&&k!=='c'){
+    const mins=cycles.map(stage=>Math.min(...mem.filter(x=>x.stage===stage).map(x=>x[n])));
+    const median=a=>a.sort((a,b)=>a-b)[1];
+    if(mins.every(Number.isFinite))r['d'+k]=median(mins.slice(-3))-median(mins.slice(0,3));
+  }
+ }
+ if(mem.some((x,i)=>i&&Date.parse(x.utc)-Date.parse(mem[i-1].utc)>5000))r.notes+=' Gap over 5 s. Verify independent coverage.';
+ if(!mem.length)r.notes+=' Memory evidence missing.';
+ if(!find('CLIENT_COMPLETE'))r.notes+=' No CLIENT_COMPLETE. Keep this attempt unqualified.';
+ if(stop||!find('CLIENT_COMPLETE'))r.complete=stop?'fail':'';
+ if(first.arm!=='A'&&!find('CLIENT_START'))r.notes+=' Confirm the planned targets against your checklist.';
+ return r;
+}
+function validate(d){
+ const strings=x=>x&&typeof x==='object'&&Object.values(x).every(v=>v===null||['string','number'].includes(typeof v));
+ if(d?.version!==1||!validProfile(d.profile)||!['repo','config','folder'].every(k=>typeof d[k]==='string'&&!/[\r\n]/.test(d[k]))||
+ !Array.isArray(d.runs)||!Array.isArray(d.cells)||!d.checks||Array.isArray(d.checks)||typeof d.checks!=='object'||Object.values(d.checks).some(x=>!Array.isArray(x)||!x.every(Number.isInteger)))throw Error('Invalid Dioptase backup.');
+ for(const list of [d.cells,d.runs]){
+  if(new Set(list.map(r=>r.id)).size!==list.length)throw Error('Duplicate IDs.');
+  for(const r of list){
+   if(!strings(r)||typeof r.block!=='string'||typeof r.arm!=='string'||!order.includes(r.block+r.arm)||!targets(r.targets))throw Error('Invalid test row.');
+   if(list===d.cells?r.id!==r.block+r.arm:!validProfile(r.profile)||r.id!==r.profile+'-'+r.block+r.arm||
+   r.prompt!==last(r)||!numbers.every(k=>r[k]===null||Number.isFinite(r[k]))||typeof r.tuning!=='string'||typeof r.build!=='string')throw Error('Invalid record.');
+  }
+ }
+ return d;
+}
+function data(){
+ show('Local data',`<p>Results, paths, test plans and checklist progress stay in this browser. Export regularly and before moving the page. Keep backups private. GitHub receives no run data.</p>
+ <div class="space">${button('export','Export JSON','data','primary')}</div>
+ <label class="space">Restore a Dioptase JSON backup<input type="file" id="backup" accept=".json"></label>`);
+ $('#backup').onchange=async e=>{
+  try{
+   const d=validate(JSON.parse(await e.target.files[0].text()));
+   if(confirm('Replace local entries with '+d.runs.length+' saved runs and '+d.cells.length+' tests?')){
+    db=d;selection='text';filter='all';persist();modal.close();render();
+   }
+  }catch(err){$('#error').textContent=err.message}
+ };
+}
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-go],tr[data-id]');
+ if(!el)return;
+ const [act,id]=(el.dataset.go||'view:'+el.dataset.id).split(':');
+ const c=db.cells.find(x=>x.id===id);
+ if(act.startsWith('page')||act==='book'){
+  modal.close();page=act==='book'?2:Number(act.slice(-1));if(c)cell=c.id;
+  render();window.scrollTo(0,0);return;
+ }
+ switch(act){
+ case 'close':modal.close();break;
+ case 'new':newRun();break;
+ case 'record':newRun(c);break;
+ case 'view':editor(lookup(id),true);break;
+ case 'compare':compare();break;
+ case 'cell':editCell(c);break;
+ case 'editProfile':profile();break;
+ case 'data':data();break;
+ case 'import':importLogs();break;
+ case 'export':{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));
+  a.download='dioptase-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);break;
+ }
+ case 'delete':case 'remove':
+  if(confirm('Delete '+id+' from this browser?')){
+   const k=act==='delete'?'runs':'cells';db[k]=db[k].filter(x=>x.id!==id);
+   if(selection===id)selection='text';persist();modal.close();render();
+  }break;
+ case 'copy':{
+  const pre=el.closest('section,details').querySelector('pre');
+  try{await navigator.clipboard.writeText(pre.textContent);toast('Copied to clipboard')}
+  catch{const range=document.createRange();range.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(range);toast('Command selected. Press Ctrl+C.')}
+ }
+ }
+});
+try{
+ const saved=localStorage.getItem(storageKey);
+ if(saved){db=validate(JSON.parse(saved));selection=db.runs[0]?.id||'text'}
+}catch{local=false;toast('Could not read local data. Restore your last backup.')}
+render();
+</script>
+</body>
+</html>
