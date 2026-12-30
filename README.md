@@ -6,6 +6,7 @@
   <a href="#all-benchmarks">Benchmarks</a> ·
   <a href="#16k-to-1m-input-tokens">16K to 1M</a> ·
   <a href="#32k-256k-and-512k-context">512K Context</a> ·
+  <a href="tools/dioptase/README.md">Stability tracker</a> ·
   <a href="#prefill">Prefill</a> ·
   <a href="#vision">Vision</a> ·
   <a href="#where-a-step-goes">Bottlenecks</a> ·
